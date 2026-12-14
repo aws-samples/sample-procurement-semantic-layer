@@ -1,0 +1,15 @@
+This sample does not include third-party code. At install or deploy time it downloads the components below.
+Each is used under its own license.
+
+Python packages (pip, from the requirements.txt files):
+- bedrock-agentcore (Apache-2.0), https://pypi.org/project/bedrock-agentcore/
+- boto3 (Apache-2.0), https://pypi.org/project/boto3/
+- mcp (MIT), https://pypi.org/project/mcp/
+- openpyxl (MIT), https://pypi.org/project/openpyxl/
+- pandas (BSD-3-Clause), https://pypi.org/project/pandas/
+- pyarrow (Apache-2.0), https://pypi.org/project/pyarrow/
+- pyyaml (MIT), https://pypi.org/project/pyyaml/
+- strands-agents (Apache-2.0), https://pypi.org/project/strands-agents/
+
+Context Ontology Accelerator (Apache-2.0), https://github.com/aws/context-ontology-accelerator
+  Cloned at deploy time by longterm/coa (CDK app with its own third-party dependencies, listed in its repository).

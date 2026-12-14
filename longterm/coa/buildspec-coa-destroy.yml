@@ -1,0 +1,39 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Deletes the Context Ontology Accelerator (COA) platform stacks with COA's own teardown
+# script (scripts/destroy.sh). Same CodeBuild setup as buildspec-coa-deploy.yml.
+# destroy.sh exit 3 = AgentCore still holds ENIs (released up to ~8 h later): start the
+# build again later to finish the network stack.
+version: 0.2
+env:
+  variables:
+    COA_TAG: v0.3.10
+    NODE_VERSION: 22.23.5
+    AWS_DEFAULT_REGION: us-east-1
+    CDK_DEFAULT_REGION: us-east-1
+    SCL_DESTROY_DELETE_GUARDDUTY_ENDPOINT: "1"
+phases:
+  install:
+    runtime-versions:
+      java: corretto21
+      python: 3.12
+    commands:
+      - |
+        if [ "$COA_HOST_ARCH" = arm64 ]; then NODE_ARCH=arm64; else NODE_ARCH=x64; fi
+        curl -sSL "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-${NODE_ARCH}.tar.xz" -o /tmp/node.tar.xz
+      - mkdir -p /opt/node && tar -xJf /tmp/node.tar.xz -C /opt/node --strip-components=1
+      - export PATH=/opt/node/bin:$PATH && node --version
+      - pip install -q "uv>=0.13.4"
+  build:
+    commands:
+      - export PATH=/opt/node/bin:$PATH
+      - git clone -q --depth 1 --branch "$COA_TAG" https://github.com/aws/context-ontology-accelerator.git coa
+      - cd coa
+      - ./scripts/install-pnpm.sh
+      - ./scripts/smithy-generate.sh
+      - pnpm install --frozen-lockfile
+      - |
+        set +e
+        ./scripts/destroy.sh dev; rc=$?
+        if [ "$rc" = 3 ]; then echo "DEFERRED: AgentCore ENIs still attached. Start this build again in a few hours."; rc=0; fi
+        exit $rc

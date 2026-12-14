@@ -1,0 +1,50 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+version: 2.0
+
+defaultLocaleCode: en-US
+localeCodes:
+  - en-US
+
+additionalLinks:
+  - title: Context Ontology Accelerator on GitHub
+    link: https://github.com/aws/context-ontology-accelerator
+  - title: Amazon Quick topics
+    link: https://docs.aws.amazon.com/quick/latest/userguide/topics.html
+  - title: Amazon Bedrock AgentCore
+    link: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html
+
+awsAccountConfig:
+  accountSources:
+    - workshop_studio
+  participantRole:
+    iamPolicies:
+      - static/iam/participant-policy.json
+  regionConfiguration:
+    minAccessibleRegions: 1
+    maxAccessibleRegions: 1
+    accessibleRegions:
+      required:
+        - us-east-1
+    deployableRegions:
+      required:
+        - us-east-1
+
+infrastructure:
+  cloudformationTemplates:
+    - templateLocation: static/cfn/workshop.yaml
+      label: procurement-workshop
+      parameters:
+        - templateParameter: SignInRole
+          defaultValue: "{{.ParticipantRoleName}}"
+        - templateParameter: QuickSessionName
+          defaultValue: "{{.ParticipantAssumedRoleSessionName}}"
+        - templateParameter: AdminEmail
+          defaultValue: "participant@example.com"
+        - templateParameter: SourceLocation
+          defaultValue: "{{.AssetsBucketName}}/{{.AssetsBucketPrefix}}procurement-workshop-src.zip"
+      participantVisibleStackOutputs:
+        - CoaConsoleUrl
+        - WebAppUrl
+        - QuickUrl
+        - Passwords

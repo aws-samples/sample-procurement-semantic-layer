@@ -1,0 +1,20 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# AWS CodeBuild: runs on every push to main (see day0/pipeline/setup_pipeline.py).
+# make deploy = stop if Quick screen edits are not in git, then build, test and deploy the Day 0 demo.
+version: 0.2
+
+env:
+  variables:
+    AWS_REGION: us-east-1
+    QUICK_OWNERS: Admin/<your Quick user name>
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.11
+    commands:
+      - pip install -q -r day0/requirements.txt
+  build:
+    commands:
+      - make -C day0 deploy PY=python

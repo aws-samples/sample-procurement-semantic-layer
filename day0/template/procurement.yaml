@@ -1,0 +1,228 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Procurement semantic template (Day 0).
+# Single source of truth. Deploy scripts read this file to create:
+#   - Glue table and column comments
+#   - Athena Gold views (metrics and named filters)
+#   - Amazon Quick semantic model (descriptions, synonyms, semantic types, instructions)
+name: procurement_analytics
+description: >-
+  Procurement analytics model for analysing spend, supplier performance, contract
+  compliance and payment behaviour. Built from purchase orders and supplier invoices,
+  with dimensions for time, business unit, supplier, category and contract.
+
+tables:
+  dim_calendar:
+    description: Calendar dimension, one row per day, with calendar and fiscal (July-June) periods.
+    columns:
+      calendar_date: {type: date, description: Calendar day., role: time}
+      year: {type: int, description: Calendar year.}
+      quarter: {type: string, description: Calendar quarter (Q1-Q4).}
+      month: {type: int, description: Month number (1-12).}
+      month_name: {type: string, description: Month name.}
+      year_month: {type: string, description: Year and month as YYYY-MM.}
+      fiscal_year: {type: string, description: Fiscal year July-June, labelled by end year (FY2015 = Jul 2014 - Jun 2015)., synonyms: [FY, financial year]}
+      weekday: {type: string, description: Day of the week.}
+
+  dim_company:
+    description: Business units (companies / departments) that buy goods and services.
+    columns:
+      company_key: {type: string, description: Key that identifies the business unit.}
+      company_name: {type: string, description: Business unit name., synonyms: [business unit, department, company, BU, entity]}
+      company_group: {type: string, description: Group of business units (Health and Corrections, Environment and Infrastructure, Administration and Services)., synonyms: [division, segment]}
+
+  dim_supplier:
+    description: Suppliers (vendors) with diversity flags and payment terms.
+    columns:
+      supplier_key: {type: string, description: Key that identifies the supplier.}
+      supplier_name: {type: string, description: Supplier legal name., synonyms: [vendor, seller, provider]}
+      zip_code: {type: string, description: Supplier ZIP code., semantic_type: ZIP_CODE}
+      is_small_business: {type: boolean, description: True if the supplier is a certified small business., synonyms: [SB, small business]}
+      is_micro_business: {type: boolean, description: True if the supplier is a certified micro business., synonyms: [MB]}
+      is_disabled_veteran_business: {type: boolean, description: True if the supplier is a disabled veteran business enterprise., synonyms: [DVBE]}
+      payment_terms: {type: string, description: Agreed payment terms (Net 30 / Net 45 / Net 60).}
+      payment_terms_days: {type: int, description: Agreed payment terms in days.}
+
+  dim_category:
+    description: Spend taxonomy based on UNSPSC (segment > family > class > commodity).
+    columns:
+      category_key: {type: string, description: UNSPSC commodity code (0 = unclassified).}
+      commodity: {type: string, description: UNSPSC commodity, the most detailed level., synonyms: [item category, commodity]}
+      class_name: {type: string, description: UNSPSC class., synonyms: [sub-category]}
+      family: {type: string, description: UNSPSC family., synonyms: [category family]}
+      segment: {type: string, description: UNSPSC segment, the top level of the taxonomy., synonyms: [category, spend category, spend area]}
+
+  dim_contract:
+    description: Contracts (framework agreements). The row NONE stands for off-contract (maverick) purchases.
+    columns:
+      contract_key: {type: string, description: Key that identifies the contract. NONE means no contract.}
+      contract_number: {type: string, description: Contract (agreement) number., synonyms: [agreement, framework agreement, LPA]}
+      contract_type: {type: string, description: How the contract was awarded (statewide contract, competitive, cooperative...).}
+      supplier_key: {type: string, description: Supplier of the contract.}
+      start_date: {type: date, description: Contract start date.}
+      end_date: {type: date, description: Contract end date.}
+
+  fact_order:
+    description: Purchase order lines. One row per PO line with quantity, unit price and amount.
+    columns:
+      order_line_id: {type: string, description: Unique purchase order line id.}
+      po_number: {type: string, description: Purchase order number., synonyms: [PO, order number]}
+      order_date: {type: date, description: Date the order was placed., role: time, synonyms: [PO date, purchase date]}
+      company_key: {type: string, description: Ordering business unit.}
+      supplier_key: {type: string, description: Supplier.}
+      category_key: {type: string, description: UNSPSC commodity code.}
+      contract_key: {type: string, description: Contract used (NONE = off-contract).}
+      acquisition_type: {type: string, description: Goods or services, IT or non-IT.}
+      acquisition_method: {type: string, description: Sourcing method used for the purchase.}
+      item_name: {type: string, description: Item or service purchased.}
+      order_quantity: {type: decimal, description: Quantity ordered.}
+      order_unit_price: {type: decimal, description: Unit price on the purchase order (USD).}
+      order_amount: {type: decimal, description: Order line amount in USD (quantity x unit price)., synonyms: [PO value, order value, committed spend]}
+      is_purchase_card: {type: boolean, description: True if paid with a purchasing card (P-card)., synonyms: [P-card, CalCard]}
+
+  fact_invoice:
+    description: >-
+      Supplier invoice lines. One row per invoice line linked to a PO line. Spend, payment
+      and price-variance metrics are calculated from this table.
+    columns:
+      invoice_line_id: {type: string, description: Unique invoice line id.}
+      invoice_number: {type: string, description: Supplier invoice number.}
+      order_line_id: {type: string, description: PO line being invoiced.}
+      po_number: {type: string, description: Purchase order number.}
+      invoice_date: {type: date, description: Invoice date., role: time}
+      due_date: {type: date, description: Payment due date (invoice date + payment terms).}
+      payment_date: {type: date, description: Date the invoice was paid (empty if not paid).}
+      company_key: {type: string, description: Business unit.}
+      supplier_key: {type: string, description: Supplier.}
+      category_key: {type: string, description: UNSPSC commodity code.}
+      contract_key: {type: string, description: Contract (NONE = off-contract).}
+      invoice_quantity: {type: decimal, description: Quantity invoiced.}
+      invoice_unit_price: {type: decimal, description: Unit price invoiced (USD).}
+      invoice_amount: {type: decimal, description: Invoice line amount in USD.}
+      po_amount_matched: {type: decimal, description: PO amount matched to this invoice line (USD).}
+      invoice_status: {type: string, description: Paid, Open or Cancelled.}
+
+relationships:
+  - {from: fact_order.company_key, to: dim_company.company_key}
+  - {from: fact_order.supplier_key, to: dim_supplier.supplier_key}
+  - {from: fact_order.category_key, to: dim_category.category_key}
+  - {from: fact_order.contract_key, to: dim_contract.contract_key}
+  - {from: fact_order.order_date, to: dim_calendar.calendar_date}
+  - {from: fact_invoice.order_line_id, to: fact_order.order_line_id}
+  - {from: fact_invoice.company_key, to: dim_company.company_key}
+  - {from: fact_invoice.supplier_key, to: dim_supplier.supplier_key}
+  - {from: fact_invoice.category_key, to: dim_category.category_key}
+  - {from: fact_invoice.contract_key, to: dim_contract.contract_key}
+  - {from: fact_invoice.invoice_date, to: dim_calendar.calendar_date}
+
+# Named filters are applied inside the Gold views, so every consumer gets the same rule.
+named_filters:
+  valid_spend: {expression: "invoice_status <> 'Cancelled'", description: Spend always excludes cancelled invoices.}
+  paid: {expression: "invoice_status = 'Paid'", description: Invoices that have been paid.}
+  on_contract: {expression: "contract_key <> 'NONE'", description: Spend made under a contract.}
+  off_contract: {expression: "contract_key = 'NONE'", description: Spend made without a contract (maverick spend).}
+  late_payment: {expression: "invoice_status = 'Paid' AND payment_date > due_date", description: Invoices paid after the due date.}
+
+# Metrics: one definition, used by the Gold views and described to Quick.
+# `sql` is the aggregate over the Gold view gold_spend. COA runs it as the governed Tier 1 metric.
+metrics:
+  SPEND:
+    expression: sum(invoice_amount) filtered by valid_spend
+    sql: SUM(spend_amount)
+    description: Total invoiced spend in USD, excluding cancelled invoices.
+    synonyms: [spend, total spend, cost, expenditure, amount spent]
+  INVOICE_COUNT:
+    expression: count(distinct invoice_number) filtered by valid_spend
+    sql: COUNT(DISTINCT valid_invoice_number)
+    description: Number of distinct invoices, excluding cancelled ones.
+    synonyms: [number of invoices, invoice volume]
+  QUANTITY:
+    expression: sum(invoice_quantity) filtered by valid_spend
+    sql: SUM(spend_quantity)
+    description: Total quantity invoiced.
+  PRICE:
+    expression: SPEND / QUANTITY
+    sql: SUM(spend_amount) / NULLIF(SUM(spend_quantity), 0)
+    description: Average unit price (spend divided by quantity).
+    synonyms: [average price, unit price]
+  DAYS_TO_PAY:
+    expression: avg(payment_date - invoice_date) filtered by paid
+    sql: AVG(days_to_pay)
+    description: Average days from invoice date to payment date, paid invoices only.
+    synonyms: [DPO, payment days, days payable]
+  ON_TIME_PAYMENT_RATE:
+    expression: share of paid invoices with payment_date <= due_date
+    sql: AVG(paid_on_time_flag)
+    description: Percentage of paid invoices paid on or before the due date.
+    synonyms: [on-time rate, payment compliance]
+  CONTRACT_COVERAGE:
+    expression: SPEND filtered by on_contract / SPEND
+    sql: SUM(on_contract_spend) / NULLIF(SUM(spend_amount), 0)
+    description: Percentage of spend made under a contract.
+    synonyms: [contract compliance, spend under contract, on-contract rate]
+  MAVERICK_SPEND:
+    expression: SPEND filtered by off_contract
+    sql: SUM(maverick_spend)
+    description: Spend made without a contract.
+    synonyms: [off-contract spend, rogue spend]
+  PRICE_VARIANCE:
+    expression: sum(invoice_amount - po_amount_matched) filtered by valid_spend
+    sql: SUM(price_variance_amount)
+    description: Amount invoiced above (positive) or below (negative) the PO price, in USD.
+    synonyms: [invoice price variance, IPV, overbilling]
+  SUPPLIER_COUNT:
+    expression: count(distinct supplier_key) filtered by valid_spend
+    sql: COUNT(DISTINCT CASE WHEN spend_amount > 0 THEN supplier_name END)
+    description: Number of distinct suppliers with spend.
+    synonyms: [number of suppliers, vendor count]
+
+# Gold views exposed to Amazon Quick. `from` reuses a table column's description and synonyms.
+gold_views:
+  gold_spend:
+    label: Procurement spend
+    description: >-
+      One row per supplier invoice line, with business unit, supplier, category, contract
+      and time attributes joined in. Use it for spend, supplier, contract compliance and
+      payment questions. All amounts are USD.
+    columns:
+      invoice_line_id: {from: fact_invoice.invoice_line_id}
+      invoice_number: {from: fact_invoice.invoice_number}
+      po_number: {from: fact_invoice.po_number}
+      invoice_status: {from: fact_invoice.invoice_status}
+      invoice_date: {from: fact_invoice.invoice_date}
+      due_date: {from: fact_invoice.due_date}
+      payment_date: {from: fact_invoice.payment_date}
+      invoice_year: {description: Calendar year of the invoice date.}
+      invoice_quarter: {description: Calendar quarter of the invoice date.}
+      invoice_month: {description: Invoice month as YYYY-MM.}
+      fiscal_year: {from: dim_calendar.fiscal_year}
+      business_unit: {from: dim_company.company_name}
+      business_unit_group: {from: dim_company.company_group}
+      supplier_name: {from: dim_supplier.supplier_name}
+      payment_terms: {from: dim_supplier.payment_terms}
+      is_small_business: {from: dim_supplier.is_small_business}
+      is_disabled_veteran_business: {from: dim_supplier.is_disabled_veteran_business}
+      category: {from: dim_category.segment}
+      category_family: {from: dim_category.family}
+      category_class: {from: dim_category.class_name}
+      commodity: {from: dim_category.commodity}
+      contract_number: {from: dim_contract.contract_number}
+      contract_type: {from: dim_contract.contract_type}
+      acquisition_type: {from: fact_order.acquisition_type}
+      acquisition_method: {from: fact_order.acquisition_method}
+      item_name: {from: fact_order.item_name}
+      is_purchase_card: {from: fact_order.is_purchase_card}
+      spend_amount: {metric: SPEND, description: Invoice amount counted as spend (0 for cancelled invoices). SPEND = SUM(spend_amount).}
+      spend_quantity: {metric: QUANTITY, description: Quantity counted as spend (0 for cancelled invoices). QUANTITY = SUM(spend_quantity).}
+      valid_invoice_number: {metric: INVOICE_COUNT, description: Invoice number for non-cancelled invoices. INVOICE_COUNT = COUNT DISTINCT(valid_invoice_number).}
+      on_contract_spend: {metric: CONTRACT_COVERAGE, description: Spend made under a contract. CONTRACT_COVERAGE = SUM(on_contract_spend) / SUM(spend_amount).}
+      maverick_spend: {metric: MAVERICK_SPEND, description: Spend made without a contract. MAVERICK_SPEND = SUM(maverick_spend).}
+      contract_status: {description: On contract or Off contract., synonyms: [contract compliance, maverick]}
+      days_to_pay: {metric: DAYS_TO_PAY, description: Days from invoice date to payment date, paid invoices only (empty otherwise). DAYS_TO_PAY = AVG(days_to_pay).}
+      paid_on_time_flag: {metric: ON_TIME_PAYMENT_RATE, description: 1 if a paid invoice was paid by its due date, 0 if late, empty if not paid. ON_TIME_PAYMENT_RATE = AVG(paid_on_time_flag).}
+      payment_timeliness: {description: "Paid on time, Paid late, Not paid yet or Cancelled.", synonyms: [late payment, payment status]}
+      price_variance_amount: {metric: PRICE_VARIANCE, description: Invoice amount minus matched PO amount (positive = billed above PO price). PRICE_VARIANCE = SUM(price_variance_amount).}
+      invoice_amount: {from: fact_invoice.invoice_amount, description: Raw invoice line amount including cancelled invoices. Do not use for spend; use spend_amount.}
+      invoice_quantity: {from: fact_invoice.invoice_quantity}
+      invoice_unit_price: {from: fact_invoice.invoice_unit_price}
+      po_amount_matched: {from: fact_invoice.po_amount_matched}

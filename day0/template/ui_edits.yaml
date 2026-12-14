@@ -1,0 +1,7 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Machine-written by deploy/export_ui_edits.py: edits made in the Amazon Quick screens.
+dataset:
+  extra_instructions:
+  - 'Business term - Strategic supplier: a supplier with SPEND above USD 20 million over the whole period. Count strategic
+    suppliers with COUNT DISTINCT(supplier_name).'

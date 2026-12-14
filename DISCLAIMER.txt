@@ -1,0 +1,18 @@
+This AWS sample is provided for demonstration and educational purposes only.
+It is not intended for production use without modification.
+
+AWS makes no representations or warranties about the suitability of this software,
+either express or implied, including but not limited to merchantability, fitness
+for a particular purpose, or non-infringement. AWS will not be liable for any
+damages of any kind arising from the use of this software.
+
+Before deploying in a production environment, you are responsible for verifying and complying with the
+AWS Shared Responsibility Model (https://aws.amazon.com/compliance/shared-responsibility-model/) and any applicable policy and regulation, such as:
+
+- Reviewing and hardening all IAM permissions according to the principle of least privilege for your environment
+- Enabling and configuring the security controls your organization requires (encryption, logging, monitoring, alerting)
+- Replacing the sample procurement data with your own data, following your data protection rules
+- Running a security review before you connect real business data
+
+AI answers (Amazon Quick chat, the procurement agent, COA) can be wrong. Check results against the source data
+before you use them for a business decision.

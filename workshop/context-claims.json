@@ -1,0 +1,740 @@
+[
+ {
+  "id": "c01",
+  "text": "AWS Context is a managed service: AWS hosts the MCP server and you deploy nothing.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/mcp-server.html",
+  "source_quote": "AWS hosts the server; you don’t deploy anything.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c02",
+  "text": "AWS Context does not move data out of the source systems; it indexes metadata and documents.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/what-is-service.html",
+  "source_quote": "AWS Context doesn’t move your data out of its source systems.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c03",
+  "text": "Agentic operations are billed at $0.04 per agent-unit.",
+  "product": "AWS Context",
+  "source_url": "https://aws.amazon.com/data/context/pricing/",
+  "source_quote": "Context graph agentic operations $0.04 per agent-unit",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c04",
+  "text": "Graph storage is billed at $5 per GB-month.",
+  "product": "AWS Context",
+  "source_url": "https://aws.amazon.com/data/context/pricing/",
+  "source_quote": "Context graph storage (in-memory) $5 per GB-month",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c05",
+  "text": "Graph storage is free for graphs built from supported AWS structured data services.",
+  "product": "AWS Context",
+  "source_url": "https://aws.amazon.com/data/context/pricing/",
+  "source_quote": "Storage for graphs built from supported AWS structured data services is free.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c06",
+  "text": "COA is deployed into your own AWS account.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/deploying.md",
+  "source_quote": "This guide walks you through deploying Context Ontology Accelerator into your AWS account.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c07",
+  "text": "One COA deployment runs in one AWS account and one Region.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/deploying.md",
+  "source_quote": "Context Ontology Accelerator deploys into a single AWS account and region.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c08",
+  "text": "COA uses Amazon OpenSearch Serverless, which is available in fewer Regions than managed OpenSearch.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/deploying.md",
+  "source_quote": "Serverless is available in fewer regions than managed OpenSearch",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c09",
+  "text": "COA is open source.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/README.md",
+  "source_quote": "An open-source semantic context layer for AWS",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c10",
+  "text": "COA is licensed under Apache License 2.0.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/README.md",
+  "source_quote": "This project is licensed under the Apache License 2.0",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c11",
+  "text": "AWS Context is available in us-east-1, us-west-2 and eu-west-1.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/what-is-supported-regions.html",
+  "source_quote": "AWS Context is available in the US East (N. Virginia), US West (Oregon), and Europe (Ireland) AWS Regions.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c12",
+  "text": "Each data source, AWS Glue connection and knowledge base must be in the same Region as the Agent Context.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/what-is-cross-region.html",
+  "source_quote": "must be in the same AWS Region as the Agent Context.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c13",
+  "text": "The Quick integration is available in the same three Regions.",
+  "product": "AWS Context",
+  "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-in-aws-quick/",
+  "source_quote": "US East (N. Virginia), US West (Oregon), and Europe (Ireland)",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c14",
+  "text": "The Glue Data Catalog source needs Glue auto-discovery turned on for the account.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/glue-data-catalog-source.html",
+  "source_quote": "Turn on auto-discovery in AWS Glue for your account.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c15",
+  "text": "Redshift, RDS, DynamoDB, Snowflake and Databricks are queried through agentic retrieval; ExecuteSql reads Glue Data Catalog connections only.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/query-tables-with-executesql.html",
+  "source_quote": "To query Amazon Redshift, Amazon Relational Database Service (Amazon RDS), Amazon DynamoDB, Snowflake, or Databricks, use agentic retrieval.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c16",
+  "text": "AWS Context supports Databricks Unity Catalog and Snowflake through AWS Glue connections.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/third-party-catalogs.html",
+  "source_quote": "AWS Context supports Databricks Unity Catalog and Snowflake as third-party sources.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c17",
+  "text": "On 1 December 2026, ontologies, learning from agent feedback, and the Databricks and Snowflake connections are in preview.",
+  "product": "AWS Context",
+  "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/",
+  "source_quote": "Ontologies, learning from agent feedback, and connections to Amazon SageMaker AI, AWS Streaming services, Databricks, Snowflake and more are available in preview.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c18",
+  "text": "Documents reach AWS Context only through Amazon Bedrock Managed Knowledge Bases.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/unstructured-sources.html",
+  "source_quote": "AWS Context connects to documents and to application content, such as Salesforce records, through Amazon Bedrock Managed Knowledge Bases.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c19",
+  "text": "For documents, AWS Context copies each document's ACL onto its graph nodes.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/source-acls.html",
+  "source_quote": "For an unstructured source, it copies each document",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c20",
+  "text": "For structured sources, AWS Context records no ACL and leaves enforcement to the source at query time.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/source-acls.html",
+  "source_quote": "For a structured source, it records no ACL and leaves enforcement to the source when a query reads data.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c21",
+  "text": "COA reads documents from Amazon S3 through its own ingestion pipeline.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
+  "source_quote": "You upload documents to Amazon S3 or submit an S3 bucket configuration through the Sources API",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c22",
+  "text": "COA runs OCR on scanned PDFs with Amazon Textract.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
+  "source_quote": "Scanned PDFs are rendered at 300 DPI and sent to Amazon Textract for OCR.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c23",
+  "text": "COA writes document embeddings to Amazon OpenSearch Serverless and the lexical graph to Amazon Neptune.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
+  "source_quote": "writes the embeddings to Amazon OpenSearch Serverless",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c24",
+  "text": "COA registers Glue databases, JDBC databases, Databricks SQL Warehouses and custom Athena connectors.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
+  "source_quote": "an AWS Glue database, a JDBC database, a Databricks SQL Warehouse, or a custom Athena connector",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c25",
+  "text": "COA queries Snowflake through Athena federation.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/sources.md",
+  "source_quote": "Snowflake | Athena federated only",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c26",
+  "text": "A Glue database must already be queryable in Athena when COA onboards it.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/sources.md",
+  "source_quote": "must be already queryable in athena at onboard time",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c27",
+  "text": "AWS Context ontology upload takes a Turtle (.ttl) file.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/ontology-formal-files.html",
+  "source_quote": "Upload your ontology as a Turtle file",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c28",
+  "text": "RDF/XML or JSON-LD ontologies must be exported to Turtle before upload.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/ontology-formal-files.html",
+  "source_quote": "export it to Turtle from your ontology tool, such as Protégé, before you upload it.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c29",
+  "text": "Ontology limit for an Agent Context: 2 MB file, 2,048 classes.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/ontology-byo-limits.html",
+  "source_quote": "Limit Maximum File size 2 MB (2,000,000 bytes) Classes 2,048",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c30",
+  "text": "Up to 400 ontologies per account.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/ontology-byo-limits.html",
+  "source_quote": "Ontologies per account 400",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c31",
+  "text": "Smaller limits apply for document extraction: 400 KB file, 128 classes.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/ontology-byo-limits.html",
+  "source_quote": "File size 400 KB (400,000 bytes) Classes 128",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c32",
+  "text": "A file that uses owl:imports cannot be uploaded.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/ontology-prepare-file.html",
+  "source_quote": "A file that uses owl:imports",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c33",
+  "text": "COA ontology upload accepts Turtle, RDF/XML, OWL/XML and JSON-LD.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/ontologies.md",
+  "source_quote": "(formats: Turtle",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c34",
+  "text": "COA stores ontologies in OWL/Turtle format.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/ontologies.md",
+  "source_quote": "Context Ontology Accelerator stores ontologies in OWL/Turtle format",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c35",
+  "text": "Catalog connections use a built-in ontology; a custom ontology applies to extraction from knowledge base connections.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/ontology-entry-points.html",
+  "source_quote": "Catalog connections, such as an AWS Glue Data Catalog, are ingested from their schema with a built-in ontology.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c36",
+  "text": "Grounding links tables to classes and columns to properties with MAPPED_TO relationships.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/ontology-grounding-how-it-works.html",
+  "source_quote": "A MAPPED_TO relationship from a table to a class, or from a column to a property.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c37",
+  "text": "Under the default curation policy a grounding proposal is rejected automatically if not reviewed within 14 days.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/ontology-grounding-how-it-works.html",
+  "source_quote": "Under the default curation policy, AWS Context rejects a grounding proposal automatically",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c38",
+  "text": "COA induction from tables proposes classes plus R2RML mappings.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
+  "source_quote": "The proposal contains the matched classes, the novel classes, and R2RML mappings",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c39",
+  "text": "AWS Context can draft an ontology from documents.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/ontology-induce.html",
+  "source_quote": "If documents that describe your business domain are available but you don’t have an ontology yet, you can use AWS Context to draft one.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c40",
+  "text": "COA has a document induction strategy (unstructured_lexical_graph) that produces classes without R2RML.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/ontologies.md",
+  "source_quote": "unstructured_lexical_graph",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c41",
+  "text": "AWS Context links structured and unstructured sub-graphs through shared ontology types.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/how-it-works-linking.html",
+  "source_quote": "Linking connects the structured and unstructured sub-graphs into one consolidated graph.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c42",
+  "text": "COA has an optional document-to-table bridge strategy.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/ontologies.md",
+  "source_quote": "links the two halves and copies that meaning onto the tables and columns",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c43",
+  "text": "The shared ontology entity types include governed metrics and validated question-and-SQL examples.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/ontology-data.html",
+  "source_quote": "business concepts, governed metrics, question patterns, validated question-and-SQL examples, skills",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c44",
+  "text": "The retrieval agent uses a metric formula or verified query as written, then writes one read-only SQL query.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/how-aws-context-answers-questions-over-structured-data.html",
+  "source_quote": "A metric formula or verified query is used exactly as written.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c45",
+  "text": "AWS Context ingests metric definitions from Snowflake semantic views.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/snowflake-horizon.html",
+  "source_quote": "AWS Context ingests metric definitions from semantic views in Snowflake.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c46",
+  "text": "A COA metric holds SQL for one or more dialects.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
+  "source_quote": "A metric specifies a name, a description, SQL expressions for one or more SQL dialects",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c47",
+  "text": "COA Tier 1 matches a question to a governed metric by name or synonym.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
+  "source_quote": "Matches the question to a governed metric by exact name or synonym",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c48",
+  "text": "COA Tier 1 runs the metric SQL without an LLM call.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
+  "source_quote": "It makes no LLM call.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c49",
+  "text": "AWS Context reads skos:altLabel values as terms for retrieval.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/agentic-retrieval-custom-ontology.html",
+  "source_quote": "skos:altLabel",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c50",
+  "text": "AWS Context accepts data dictionaries and query examples as customization tasks.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/context-customization.html",
+  "source_quote": "Upload query examples Upload data dictionaries",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c51",
+  "text": "COA enrichment generates descriptions, synonyms, glossary terms and tags.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
+  "source_quote": "uses an Amazon Bedrock model to generate business-friendly descriptions, synonyms, glossary terms, and tags",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c52",
+  "text": "AWS Context answers over tables by writing one read-only SQL query and running it against the source.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/how-aws-context-answers-questions-over-structured-data.html",
+  "source_quote": "It writes one read-only SQL query and runs it against the source.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c53",
+  "text": "ExecuteSql runs one read-only SQL statement over Glue Data Catalog tables.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/query-tables-with-executesql.html",
+  "source_quote": "ExecuteSql runs one read-only SQL statement over the AWS Glue Data Catalog tables",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c54",
+  "text": "COA Tier 2 generates SQL from the ontology and falls back to SPARQL translated to SQL with R2RML.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
+  "source_quote": "By default it generates SQL from your ontology (NL-to-SQL) and falls back to NL-to-SPARQL, which Ontop translates to SQL through the R2RML mappings.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c55",
+  "text": "AWS Context reads SHACL shapes in the uploaded ontology as rules for retrieval.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/agentic-retrieval-custom-ontology.html",
+  "source_quote": "SHACL shapes",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c56",
+  "text": "AWS Context applies ontology rules as guidance on a best-effort basis.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/ontology-business-rules-preserved.html",
+  "source_quote": "it applies your rules as guidance, on a best-effort basis.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c57",
+  "text": "COA ontology documentation describes constraints as rules and cardinality.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/ontologies.md",
+  "source_quote": "rules and cardinality (e.g.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c58",
+  "text": "Lake Formation governs data access when a query runs.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/source-acls-structured-lake-formation.html",
+  "source_quote": "AWS Lake Formation governs the data behind those nodes when a query runs.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c59",
+  "text": "Catalog metadata nodes from a Glue connection are public to readers of the Agent Context.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/source-acls-structured-lake-formation.html",
+  "source_quote": "Database, table, and column nodes built from a GLUE_DATA_CATALOG connection are public.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c60",
+  "text": "IAM policies and the Agent Context resource policy govern metadata visibility.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/source-acls-structured-metadata-vs-data.html",
+  "source_quote": "IAM policies and the Agent Context",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c61",
+  "text": "COA uses Cedar policies per role for namespace actions.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
+  "source_quote": "Cedar policies, stored per role, decide which namespace actions a caller may perform.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c62",
+  "text": "COA's SQL firewall rejects queries that project columns on a profile's column denylist.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
+  "source_quote": "Columns on the profile's column denylist can't be projected.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c63",
+  "text": "Curation policies decide whether a change is applied, sent to an expert for review, or discarded.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/what-is-service.html",
+  "source_quote": "Curation policies decide whether AWS Context applies each change, sends it to an expert for review, or discards it.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c64",
+  "text": "COA data stewards review enriched tables and columns and approve or reject them.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
+  "source_quote": "Data stewards review the enriched tables and columns and approve or reject them.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c65",
+  "text": "The AWS Context feedback loop is in Public Preview.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/feedback-loop.html",
+  "source_quote": "The feedback loop is in Public Preview.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c66",
+  "text": "Trace analysis extracts reusable knowledge such as skills from agent traces.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/feedback-loop.html",
+  "source_quote": "Trace analysis reads the traces and extracts reusable knowledge from them, such as skills.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c67",
+  "text": "AWS Context evaluations run a set of scenarios scored by Amazon Bedrock AgentCore evaluators.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/evaluating-context.html",
+  "source_quote": "You give an evaluation a set of scenarios",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c68",
+  "text": "The AWS Context MCP endpoint uses MCP Streamable HTTP.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/mcp-server.html",
+  "source_quote": "It uses MCP Streamable HTTP",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c69",
+  "text": "COA runs an MCP server with 15 tools by default on AgentCore Runtime.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/agent-access.md",
+  "source_quote": "exposing 15 tools by",
+  "checked_on": "2026-12-08"
+ },
+ {
+  "id": "c70",
+  "text": "AWS Quick can use an Agent Context as a knowledge source.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/use-aws-context-from-quick.html",
+  "source_quote": "AWS Quick can use an Agent Context as a knowledge source",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c71",
+  "text": "Quick can consume agent context from AWS Context (What's New, 1 December 2026).",
+  "product": "AWS Context",
+  "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-in-aws-quick/",
+  "source_quote": "AWS Quick can now consume agent context from AWS Context",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c72",
+  "text": "The AWS Context console has Chat with context.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/gs-sample-question.html",
+  "source_quote": "choose Chat with context",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c73",
+  "text": "COA has a built-in Playground chat.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/serve.md",
+  "source_quote": "The built-in Playground provides an interactive chat interface:",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c74",
+  "text": "AWS Context is customized through configuration (ontology, query examples, dictionaries, retrieval instructions), not code.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/context-customization.html",
+  "source_quote": "Customize retrieval instructions",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c75",
+  "text": "Redshift, DynamoDB, Aurora PostgreSQL and RDS for Oracle are queried through a Glue connection.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/aws-native-structured-sources.html",
+  "source_quote": "Amazon Redshift, DynamoDB, Aurora PostgreSQL, and RDS for Oracle – Agents discover and query the data through an AWS Glue connection.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c76",
+  "text": "Lake Formation applies column-level and row-level filters when a query runs.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/source-acls-structured-lake-formation.html",
+  "source_quote": "AWS Lake Formation applies its permissions, including column-level and row-level filters.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c77",
+  "text": "COA agents act with the user's OIDC token; there are no separate machine-to-machine credentials.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/agent-access.md",
+  "source_quote": "there are no separate machine-to-machine credentials.",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c78",
+  "text": "AWS Context adds an identifying property to a class that has none.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/ontology-prepare-file.html",
+  "source_quote": "Give each class a property, such as customerId or id",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c79",
+  "text": "The knowledge base connectors bring document ACLs.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/unstructured-sources.html",
+  "source_quote": "Document ACLs from your connectors",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c80",
+  "text": "AWS Context imports owl:hasKey, disjoint classes and custom annotation properties without special handling.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/agentic-retrieval-custom-ontology.html",
+  "source_quote": "property chains, keys ( owl:hasKey ), disjoint classes, and custom annotation properties",
+  "checked_on": "2026-12-04"
+ },
+ {
+  "id": "c81",
+  "text": "Total spend, AWS Context alone: 3,890,228,815 USD (sums fact_invoice.invoice_amount, includes cancelled).",
+  "product": "AWS Context",
+  "source_url": "https://github.com/aws-samples/sample-procurement-semantic-layer (workshop Lab 12 run, 2026-12-01, one run)",
+  "source_quote": null,
+  "claim_type": "measurement",
+  "note": "one run, 1 Dec 2026, us-east-1; parent will update after Lab 12 rerun Updated by the Lab 12 run of 2026-12-01: see lab12 results.json.",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "id": "c82",
+  "text": "Total spend, AWS Context with the workshop definitions: 3,806,379,404.24 USD.",
+  "product": "AWS Context",
+  "source_url": "https://github.com/aws-samples/sample-procurement-semantic-layer (workshop Lab 12 run, 2026-12-01, one run)",
+  "source_quote": null,
+  "claim_type": "measurement",
+  "note": "one run Updated by the Lab 12 run of 2026-12-01: see lab12 results.json.",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "id": "c83",
+  "text": "Total spend, COA: 3.81 billion USD.",
+  "product": "COA",
+  "source_url": "https://github.com/aws-samples/sample-procurement-semantic-layer (workshop Lab 12 run, 2026-12-01, one run)",
+  "source_quote": null,
+  "claim_type": "measurement",
+  "note": "one run Updated by the Lab 12 run of 2026-12-01: see lab12 results.json.",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "id": "c84",
+  "text": "Early payment discount contracts: AWS Context alone 9 of 10; with definitions 10 of 10; COA 10.",
+  "product": "AWS Context",
+  "source_url": "https://github.com/aws-samples/sample-procurement-semantic-layer (workshop Lab 12 run, 2026-12-01, one run)",
+  "source_quote": null,
+  "claim_type": "measurement",
+  "note": "one run Updated by the Lab 12 run of 2026-12-01: see lab12 results.json.",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "id": "c85",
+  "text": "Late payment: AWS Context 11 of 20 contracts checked (both variants); COA 17 of 20 late.",
+  "product": "AWS Context",
+  "source_url": "https://github.com/aws-samples/sample-procurement-semantic-layer (workshop Lab 12 run, 2026-12-01, one run)",
+  "source_quote": null,
+  "claim_type": "measurement",
+  "note": "one run Updated by the Lab 12 run of 2026-12-01: see lab12 results.json.",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "id": "c86",
+  "text": "The COA workshop ontology imported into AWS Context as PUBLISHED with 18 warnings and 0 errors; owl:hasKey, owl:Restriction and coa:* annotations were dropped.",
+  "product": "AWS Context",
+  "source_url": "https://github.com/aws-samples/sample-procurement-semantic-layer (workshop Lab 12 run, 2026-12-01, one run)",
+  "source_quote": null,
+  "claim_type": "measurement",
+  "note": "one run, create-ontology response",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "id": "c87",
+  "text": "No metric API is described in the AWS Context user guide at the time of writing.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/what-is.html",
+  "source_quote": null,
+  "claim_type": "absence",
+  "note": "absence: search the user guide table of contents for a metric API; re-check on page ontology-data.html",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "id": "c88",
+  "text": "No page of the AWS Context user guide mentions COA or a migration path.",
+  "product": "AWS Context",
+  "source_url": "https://docs.aws.amazon.com/context/latest/userguide/what-is.html",
+  "source_quote": null,
+  "claim_type": "absence",
+  "note": "absence: search the user guide for 'Context Ontology Accelerator'",
+  "checked_on": "2026-12-01"
+ },
+ {
+  "id": "c89",
+  "text": "The COA documentation does not mention feedback loop, evaluations or Amazon Quick integration, and lists no ontology size limit.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/tree/main/external-docs/content",
+  "source_quote": null,
+  "claim_type": "absence",
+  "note": "absence: grep the files in external-docs/content (SHACL is now described in rules.md since v0.4.0, see c90)",
+  "checked_on": "2026-12-08"
+ },
+ {
+  "id": "c90",
+  "text": "COA rules are compiled to SHACL: value rules to SHACL core shapes, cross-field rules to SHACL-AF.",
+  "product": "COA",
+  "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/rules.md",
+  "source_quote": "cross-field rules to SHACL-AF",
+  "checked_on": "2026-12-08"
+ }
+]

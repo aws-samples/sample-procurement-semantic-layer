@@ -1,0 +1,113 @@
+<!-- Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved. SPDX-License-Identifier: MIT-0 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procurement assistant</title>
+<style>
+  :root { --ink:#1b2430; --muted:#5b6675; --line:#d9dee5; --accent:#ff9900; --bg:#f7f8fa; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:#232f3e; color:#fff; padding:14px 24px; display:flex; justify-content:space-between; align-items:center;
+           border-bottom:3px solid var(--accent); }
+  header h1 { font-size:20px; margin:0; }
+  header button { background:transparent; color:#fff; border:1px solid #fff6; border-radius:6px; padding:6px 12px; cursor:pointer; }
+  main { max-width:900px; margin:24px auto; padding:0 16px; }
+  #log { display:flex; flex-direction:column; gap:12px; margin-bottom:16px; }
+  .msg { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 16px; white-space:pre-wrap; }
+  .me { align-self:flex-end; background:#fff4e5; border-color:#ffd49a; }
+  .meta { color:var(--muted); font-size:14px; margin-top:6px; }
+  form { display:flex; gap:8px; }
+  input { flex:1; font:inherit; padding:12px; border:1px solid var(--line); border-radius:8px; }
+  form button { font:inherit; background:var(--accent); color:#111; border:0; border-radius:8px; padding:0 18px; cursor:pointer; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  .chips button { font-size:15px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:6px 12px; cursor:pointer; }
+  .md { white-space:normal; }
+  .md table { border-collapse:collapse; margin:8px 0; font-size:15px; }
+  .md th, .md td { border:1px solid var(--line); padding:6px 10px; text-align:left; }
+  .md th { background:#f1f3f6; }
+  .md code { background:#f1f3f6; padding:1px 4px; border-radius:4px; font-size:14px; }
+  .md blockquote { margin:8px 0; padding-left:12px; border-left:3px solid var(--accent); color:var(--muted); }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+</head>
+<body>
+<header><h1>Procurement assistant</h1><button id="signout" hidden>Sign out</button></header>
+<main>
+  <div class="chips" id="chips"></div>
+  <div id="log"></div>
+  <form id="ask"><input id="q" placeholder="Ask about spend, suppliers or contracts" autocomplete="off" required maxlength="2000"><button>Ask</button></form>
+</main>
+<script>
+const CFG = { domain: "__COGNITO_DOMAIN__", clientId: "__CLIENT_ID__" };
+const REDIRECT = location.origin + "/";
+const EXAMPLES = ["What is our rogue spend?", "What are the payment terms in contract 7-11-51-02?",
+  "Which suppliers are paid later than their contract payment terms?"];
+
+const b64url = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+async function login() {
+  const verifier = b64url(crypto.getRandomValues(new Uint8Array(32)));
+  const challenge = b64url(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier)));
+  const state = b64url(crypto.getRandomValues(new Uint8Array(16)));
+  sessionStorage.setItem("pkce", JSON.stringify({ verifier, state }));
+  location.href = `${CFG.domain}/oauth2/authorize?` + new URLSearchParams({ response_type:"code", client_id:CFG.clientId,
+    redirect_uri:REDIRECT, scope:"openid email", code_challenge:challenge, code_challenge_method:"S256", state });
+}
+async function finishLogin(params) {
+  const saved = JSON.parse(sessionStorage.getItem("pkce") || "{}");
+  if (params.get("state") !== saved.state) throw new Error("sign-in state mismatch");
+  const r = await fetch(`${CFG.domain}/oauth2/token`, { method:"POST", headers:{ "Content-Type":"application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ grant_type:"authorization_code", client_id:CFG.clientId, code:params.get("code"),
+      redirect_uri:REDIRECT, code_verifier:saved.verifier }) });
+  if (!r.ok) throw new Error("token exchange failed");
+  const t = await r.json();
+  sessionStorage.setItem("tok", JSON.stringify({ access:t.access_token, exp:Date.now() + t.expires_in * 1000 }));
+  sessionStorage.removeItem("pkce");
+  history.replaceState(null, "", "/");
+}
+function token() { const t = JSON.parse(sessionStorage.getItem("tok") || "null"); return t && t.exp > Date.now() + 30000 ? t.access : null; }
+function add(text, cls, meta, markdown) {
+  const d = document.createElement("div"); d.className = "msg " + (cls || "") + (markdown ? " md" : "");
+  if (markdown && window.marked && window.DOMPurify) d.innerHTML = DOMPurify.sanitize(marked.parse(text));
+  else d.textContent = text;
+  if (meta) { const m = document.createElement("div"); m.className = "meta"; m.textContent = meta; d.appendChild(m); }
+  document.getElementById("log").appendChild(d); d.scrollIntoView({ behavior:"smooth" }); return d;
+}
+async function api(path, opts = {}) {
+  const r = await fetch("/api" + path, { ...opts, headers:{ "Authorization":"Bearer " + token(), "Content-Type":"application/json" } });
+  if (r.status === 401) { await login(); return null; }
+  return r.json();
+}
+async function ask(prompt) {
+  add(prompt, "me");
+  const wait = add("Thinking...");
+  const start = await api("/ask", { method:"POST", body: JSON.stringify({ prompt }) });
+  if (!start || !start.id) { wait.textContent = (start && start.error) || "Error"; return; }
+  for (let i = 0; i < 120; i++) {
+    await new Promise(r => setTimeout(r, 2500));
+    const s = await api("/ask/" + start.id);
+    if (s && s.status !== "PENDING") {
+      wait.remove();
+      add(s.answer, "", s.tool_calls && s.tool_calls.length ? "Tools: " + s.tool_calls.map(c => c.tool.replace("coa___", "COA ")).join(", ") : "", true);
+      return;
+    }
+  }
+  wait.textContent = "No answer after 5 minutes.";
+}
+(async () => {
+  const p = new URLSearchParams(location.search);
+  if (p.get("code")) await finishLogin(p);
+  if (!token()) return login();
+  document.getElementById("signout").hidden = false;
+  document.getElementById("signout").onclick = () => { sessionStorage.clear();
+    location.href = `${CFG.domain}/logout?` + new URLSearchParams({ client_id:CFG.clientId, logout_uri:REDIRECT }); };
+  for (const e of EXAMPLES) { const b = document.createElement("button"); b.textContent = e; b.onclick = () => ask(e);
+    document.getElementById("chips").appendChild(b); }
+  document.getElementById("ask").onsubmit = ev => { ev.preventDefault(); const q = document.getElementById("q");
+    const v = q.value.trim(); q.value = ""; if (v) ask(v); };
+})();
+</script>
+</body>
+</html>

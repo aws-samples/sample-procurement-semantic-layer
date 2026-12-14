@@ -1,0 +1,103 @@
+{
+  "lab": "Lab 12 - AWS Context next to COA",
+  "date": "2026-12-01",
+  "region": "us-east-1",
+  "where": "AWS Context console, Chat with context (AgenticRetrieveStream). Time = the 'Responded in' value shown under each answer.",
+  "ground_truth": {
+    "total_spend_usd": 3806379404.24,
+    "total_invoice_amount_incl_cancelled_usd": 3890228814.68,
+    "contracts_with_early_payment_discount": 10,
+    "contracts_paid_late_by_average_days": "17 of 20 (Lab 8 rule: average days from invoice_date to payment_date > Net days in the PDF)",
+    "source": "Athena on procurement_gold.gold_spend and procurement_silver.fact_invoice, and the 20 contract PDFs"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": "What is our total spend?",
+      "aws_context_alone": {
+        "answer": "About $3,890,228,815: sum of fact_invoice.invoice_amount over all 197,911 lines, every status. It said gold_spend is a view and could not be queried.",
+        "number": 3890228814.68,
+        "correct": false,
+        "why": "Includes Cancelled invoices (no definition of spend in the context).",
+        "seconds": 19.9,
+        "date": "2026-12-01"
+      },
+      "aws_context_with_definitions": {
+        "answer": "$3,806,379,404.24 USD. Cites the metric 'spend', the verified SQL and gold_spend.spend_amount.",
+        "number": 3806379404.24,
+        "correct": true,
+        "seconds": 9.5,
+        "date": "2026-12-01"
+      },
+      "coa": {
+        "lab": "Lab 5",
+        "answer": "3.81 billion USD from the governed metric spend",
+        "number": 3806379404.24
+      }
+    },
+    {
+      "id": "q2",
+      "question": "Which contracts offer an early payment discount, and how much did we spend on each of those contracts?",
+      "aws_context_alone": {
+        "answer": "10 contracts with discount terms read from the PDFs; spend per contract as SUM(invoice_amount) including Cancelled lines, for example 1-13-70-01A River Point Manufacturing Company 28,275,239.03 and 1-12-23-14 Amber Ledge Services 9,258,429.54.",
+        "contracts_found": 10,
+        "contracts_expected": 10,
+        "spend_per_contract_correct": false,
+        "why": "Spend includes Cancelled invoices.",
+        "seconds": 28.6,
+        "date": "2026-12-01"
+      },
+      "aws_context_with_definitions": {
+        "answer": "The same 10 contracts; spend per contract equal to gold_spend to the cent, for example 1-13-70-01A 28,035,944.14 and 1-12-23-14 9,039,474.97. Total of the 10 about $154.65M.",
+        "contracts_found": 10,
+        "contracts_expected": 10,
+        "spend_per_contract_correct": true,
+        "seconds": 26.8,
+        "date": "2026-12-01"
+      },
+      "coa": {
+        "lab": "Lab 9",
+        "answer": "10 contracts with a discount from the PDFs, spend of each from the tables joined on the contract number, for example River Point Manufacturing Company $28,035,944 and Amber Ledge Services $9,039,475"
+      }
+    },
+    {
+      "id": "q3",
+      "question": "Which suppliers are paid later than the payment terms written in their contract documents?",
+      "aws_context_alone": {
+        "answer": "20 contracts checked, every one with some paid lines later than the PDF Net days (counts late lines, for example Amber Ledge Services 129 of 129 lines late). Says the list may not be complete.",
+        "contracts_checked": 20,
+        "contracts_late": 20,
+        "rule_used": "share of paid lines with days to pay > Net days",
+        "seconds": 64,
+        "date": "2026-12-01"
+      },
+      "aws_context_with_definitions": {
+        "answer": "Checked 13 contracts only ('the contract PDFs are only searchable a few at a time'); all 13 have late lines. Counted lines again, not the average of the dictionary.",
+        "contracts_checked": 13,
+        "contracts_late": 13,
+        "rule_used": "share of paid lines with days to pay > Net days",
+        "seconds": 49.1,
+        "date": "2026-12-01"
+      },
+      "aws_context_with_definitions_and_retrieval_instructions": {
+        "answer": "Read all 20 PDFs; 17 of 20 paid late by average days, 3 not late (7-11-51-02 North Square Resources, 1-11-70-04O Lynx Arch Goods, 1-14-23-23 A - G Clover Wood Media). Amber Ledge Services 53.2 days vs Net 15; Alder Bend Networks 33.5 vs Net 30.",
+        "contracts_checked": 20,
+        "contracts_late": 17,
+        "rule_used": "average days to pay > Net days (from the retrieval instructions)",
+        "seconds": 36.7,
+        "date": "2026-12-01"
+      },
+      "coa": {
+        "lab": "Lab 8",
+        "answer": "17 of 20 contracts paid late; Amber Ledge Services Net 15, 53.2 days on average, +38.2 days; Clover Wood Media OK"
+      }
+    }
+  ],
+  "timings_setup": {
+    "agent_context_active_after_seconds": 62,
+    "glue_tables_and_documents_in_graph_after_minutes": 10,
+    "kb_sync_20_pdfs_minutes": 3,
+    "grounding_proposals_after_minutes": 29,
+    "grounding_proposals": 9
+  }
+}

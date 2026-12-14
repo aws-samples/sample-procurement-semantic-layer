@@ -1,0 +1,450 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  Procurement semantic layer workshop. One click deploys everything in this account: sample data,
+  Amazon Quick datasets and dashboard, the Context Ontology Accelerator (COA), AgentCore Gateway,
+  the procurement agent and the web app. Takes about 1.5 hours. The stack stays in progress until
+  the deploy is done, then shows the addresses in Outputs. Deleting the stack deletes everything
+  the deploy created (deploy/destroy_all.py), which takes from about 1 hour to several hours.
+
+Rules:
+  UsEast1Only:
+    Assertions:
+      - Assert: !Equals [!Ref "AWS::Region", us-east-1]
+        AssertDescription: Create this stack in US East (N. Virginia) us-east-1.
+
+Parameters:
+  SignInRole:
+    Type: String
+    Default: Admin
+    Description: Name of the IAM role you use to sign in to the AWS console (not the full ARN).
+  QuickSessionName:
+    Type: String
+    Description: Your session name in that role. The console shows it in the top right corner as RoleName/SessionName.
+    MinLength: 1
+  AdminEmail:
+    Type: String
+    Description: Your email address. It becomes the COA administrator and your Amazon Quick user email.
+    AllowedPattern: "[^@ ]+@[^@ ]+\\.[^@ ]+"
+  SourceLocation:
+    Type: String
+    Default: https://github.com/aws-samples/sample-procurement-semantic-layer
+    Description: The workshop code. A public GitHub repository address, or an Amazon S3 object as bucket/key.zip.
+
+Conditions:
+  SourceIsGitHub: !Equals [!Select [0, !Split ["://", !Ref SourceLocation]], https]
+
+Resources:
+  # SECURITY NOTE: this role has AdministratorAccess because the deploy and destroy create and delete
+  # IAM roles, Lake Formation grants, Amazon Quick assets, COA (its own CDK app with a VPC and
+  # container images) and AgentCore resources. Use this template only in a disposable workshop or
+  # sandbox account. Do not reuse this role in production: replace it with a least-privilege policy.
+  # The inline DenyOutsideWorkshop policy blocks account, organization and IAM user actions the deploy never needs.
+  BuildRole:
+    Type: AWS::IAM::Role
+    Properties:
+      Description: Runs the workshop deploy and destroy. Administrator access, for a disposable workshop or sandbox account only.
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: {Service: codebuild.amazonaws.com}
+            Action: sts:AssumeRole
+            Condition: {StringEquals: {"aws:SourceAccount": !Ref "AWS::AccountId"}}
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AdministratorAccess
+      Policies:
+        - PolicyName: DenyOutsideWorkshop
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Deny
+                Action:
+                  - organizations:*
+                  - account:*
+                  - iam:CreateUser
+                  - iam:CreateAccessKey
+                  - iam:CreateLoginProfile
+                Resource: "*"
+
+  DoneHandle:
+    Type: AWS::CloudFormation::WaitConditionHandle
+
+  Deploy:
+    Type: AWS::CodeBuild::Project
+    Properties:
+      Name: !Sub "${AWS::StackName}-deploy"
+      Description: Deploys the procurement semantic layer workshop
+      ServiceRole: !GetAtt BuildRole.Arn
+      TimeoutInMinutes: 480
+      Artifacts: {Type: NO_ARTIFACTS}
+      Source:
+        Type: !If [SourceIsGitHub, GITHUB, S3]
+        Location: !Ref SourceLocation
+        BuildSpec: |
+          version: 0.2
+          phases:
+            install:
+              runtime-versions:
+                python: 3.12
+              commands:
+                - python -m pip install -q -r day0/requirements.txt reportlab
+                # a separate command: together with the pinned packages pip picks an empty 0.0.1 version of the toolkit
+                - python -m pip install -q bedrock-agentcore-starter-toolkit uv
+            build:
+              commands:
+                - python deploy/run_all.py
+            post_build:
+              commands:
+                - python deploy/run_all.py --signal
+      Environment:
+        Type: LINUX_CONTAINER
+        ComputeType: BUILD_GENERAL1_LARGE
+        Image: aws/codebuild/amazonlinux-x86_64-standard:5.0
+        PrivilegedMode: true
+        EnvironmentVariables:
+          - {Name: SIGN_IN_ROLE, Value: !Ref SignInRole}
+          - {Name: QUICK_SESSION, Value: !Ref QuickSessionName}
+          - {Name: ADMIN_EMAIL, Value: !Ref AdminEmail}
+          - {Name: WAIT_HANDLE_URL, Value: !Ref DoneHandle}
+      LogsConfig:
+        CloudWatchLogs: {Status: ENABLED, GroupName: !Sub "/codebuild/${AWS::StackName}-deploy"}
+
+  StartRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - {Effect: Allow, Principal: {Service: lambda.amazonaws.com}, Action: "sts:AssumeRole"}
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: start-build
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - {Effect: Allow, Action: "codebuild:StartBuild", Resource: !GetAtt Deploy.Arn}
+              - {Effect: Allow, Action: "ssm:GetParameter", Resource: !Sub "arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/procurement-lt/web/url"}
+              - {Effect: Allow, Action: "cloudformation:DescribeStacks", Resource: !Sub "arn:${AWS::Partition}:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/coa-dev-web/*"}
+
+  StartFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: python3.12
+      Handler: index.handler
+      Timeout: 60
+      Role: !GetAtt StartRole.Arn
+      Code:
+        ZipFile: |
+          import json, urllib.request
+          import boto3
+
+          def respond(event, context, status, data=None, reason=""):
+              body = json.dumps({"Status": status, "Reason": reason or "See CloudWatch log " + context.log_stream_name,
+                                 "PhysicalResourceId": event.get("PhysicalResourceId") or context.log_stream_name,
+                                 "StackId": event["StackId"], "RequestId": event["RequestId"],
+                                 "LogicalResourceId": event["LogicalResourceId"], "Data": data or {}}).encode()
+              req = urllib.request.Request(event["ResponseURL"], data=body, method="PUT", headers={"Content-Type": ""})
+              urllib.request.urlopen(req, timeout=30).read()
+
+          def handler(event, context):
+              try:
+                  data = {}
+                  props = event["ResourceProperties"]
+                  if event["RequestType"] == "Create" and props["Action"] == "Start":
+                      b = boto3.client("codebuild").start_build(projectName=props["Project"])
+                      data = {"BuildId": b["build"]["id"]}
+                  elif event["RequestType"] == "Create" and props["Action"] == "Lookup":
+                      web = boto3.client("ssm").get_parameter(Name="/procurement-lt/web/url")["Parameter"]["Value"]
+                      outs = boto3.client("cloudformation").describe_stacks(StackName="coa-dev-web")["Stacks"][0]["Outputs"]
+                      coa = next(o["OutputValue"] for o in outs if o["OutputKey"].startswith("PublicUIWebsiteURL"))
+                      data = {"WebAppUrl": web, "CoaConsoleUrl": coa}
+                  respond(event, context, "SUCCESS", data)
+              except Exception as exc:
+                  respond(event, context, "FAILED", reason=str(exc)[:900])
+
+  # When the deploy build ends in FAILED or STOPPED before its last step (for example when the source
+  # cannot be downloaded), the step that signals the stack never runs and the stack would wait for the
+  # full timeout of DeployDone. This rule and function send the failure signal at once.
+  FailSignalRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - {Effect: Allow, Principal: {Service: lambda.amazonaws.com}, Action: "sts:AssumeRole"}
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+
+  FailSignalFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: python3.12
+      Handler: index.handler
+      Timeout: 30
+      Role: !GetAtt FailSignalRole.Arn
+      Environment:
+        Variables:
+          WAIT_HANDLE_URL: !Ref DoneHandle
+      Code:
+        ZipFile: |
+          import json, os, urllib.request
+
+          def handler(event, context):
+              detail = event.get("detail", {})
+              build_id = detail.get("build-id", "").split("/")[-1]
+              body = json.dumps({"Status": "FAILURE", "Reason": "The deploy build ended as " + detail.get("build-status", "FAILED"),
+                                 "UniqueId": "deploy-" + build_id, "Data": "see the CodeBuild project log"}).encode()
+              req = urllib.request.Request(os.environ["WAIT_HANDLE_URL"], data=body, method="PUT", headers={"Content-Type": ""})
+              urllib.request.urlopen(req, timeout=20).read()
+
+  FailSignalRule:
+    Type: AWS::Events::Rule
+    Properties:
+      EventPattern:
+        source: [aws.codebuild]
+        detail-type: ["CodeBuild Build State Change"]
+        detail:
+          build-status: [FAILED, STOPPED]
+          project-name: [!Ref Deploy]
+      Targets:
+        - {Id: signal, Arn: !GetAtt FailSignalFunction.Arn}
+
+  FailSignalPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref FailSignalFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt FailSignalRule.Arn
+
+  StartDeploy:
+    Type: Custom::StartBuild
+    DependsOn: [TeardownStart, FailSignalPermission]
+    Properties:
+      ServiceToken: !GetAtt StartFunction.Arn
+      Action: Start
+      Project: !Ref Deploy
+
+  # ---------------------------------------------------------------------------------------------
+  # Teardown. Deleting the stack runs deploy/destroy_all.py in CodeBuild (project Destroy) and waits
+  # for it before CloudFormation deletes the build role and the projects. The deploy created its
+  # resources with scripts, so CloudFormation does not know them and cannot delete them itself.
+  #
+  # How it waits: CloudFormation gives one custom resource at most 1 hour (ServiceTimeout 3600), and
+  # COA's own teardown can take hours (AgentCore releases the network interfaces of COA's runtimes up
+  # to about 8 hours after they are deleted). So the wait is a chain of 10 custom resources that
+  # CloudFormation deletes one after another (each DependsOn the next). TeardownStart starts the
+  # build. Each one then waits up to 55 minutes for that build: the Lambda function polls for
+  # 14 minutes and invokes itself again with the same event until the build ends or the 55 minutes
+  # are over. Then the next one waits. Total: about 9 hours, more than the 8-hour limit of the build. When the build fails, or is still
+  # running after the last wait, the stack goes to DELETE_FAILED with the reason, and nothing of
+  # the stack is deleted yet: delete the stack again and the chain starts or joins a build again.
+  # The gates are created before the deploy starts, so a failed create also cleans up on rollback.
+  # ---------------------------------------------------------------------------------------------
+  DestroyLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/codebuild/${AWS::StackName}-destroy"
+      RetentionInDays: 30
+
+  Destroy:
+    Type: AWS::CodeBuild::Project
+    Properties:
+      Name: !Sub "${AWS::StackName}-destroy"
+      Description: Deletes everything the workshop deploy created (deploy/destroy_all.py). Runs when you delete the stack.
+      ServiceRole: !GetAtt BuildRole.Arn
+      TimeoutInMinutes: 480
+      Artifacts: {Type: NO_ARTIFACTS}
+      Source:
+        Type: !If [SourceIsGitHub, GITHUB, S3]
+        Location: !Ref SourceLocation
+        BuildSpec: |
+          version: 0.2
+          phases:
+            install:
+              runtime-versions:
+                python: 3.12
+              commands:
+                - python -m pip install -q -U boto3 pyyaml
+            build:
+              commands:
+                - python deploy/destroy_all.py
+      Environment:
+        Type: LINUX_CONTAINER
+        ComputeType: BUILD_GENERAL1_SMALL
+        Image: aws/codebuild/amazonlinux-x86_64-standard:5.0
+        EnvironmentVariables:
+          - {Name: STACK_NAME, Value: !Ref "AWS::StackName"}
+          # COA's wait for AgentCore, so the whole build stays inside its 8-hour limit
+          - {Name: COA_MAX_WAIT_HOURS, Value: "7"}
+      LogsConfig:
+        CloudWatchLogs: {Status: ENABLED, GroupName: !Ref DestroyLogs}
+
+  TeardownRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - {Effect: Allow, Principal: {Service: lambda.amazonaws.com}, Action: "sts:AssumeRole"}
+      Policies:
+        - PolicyName: teardown
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [codebuild:StartBuild, codebuild:BatchGetBuilds, codebuild:ListBuildsForProject]
+                Resource: !GetAtt Destroy.Arn
+              - Effect: Allow
+                Action: lambda:InvokeFunction
+                Resource: !Sub "arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:function:${AWS::StackName}-teardown"
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt TeardownLogs.Arn
+
+  TeardownLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-teardown"
+      RetentionInDays: 30
+
+  TeardownFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-teardown"
+      Description: On stack delete, runs the Destroy build and waits for it (see the comment in the template)
+      Runtime: python3.12
+      Handler: index.handler
+      Timeout: 900
+      Role: !GetAtt TeardownRole.Arn
+      LoggingConfig: {LogGroup: !Ref TeardownLogs}
+      Code:
+        ZipFile: |
+          import json, time, urllib.request
+          import boto3
+
+          cb, lam = boto3.client("codebuild"), boto3.client("lambda")
+          BUDGET = 3300  # seconds one gate waits; CloudFormation allows 3600 (ServiceTimeout)
+
+          def respond(event, status, reason):
+              print(status, reason)
+              body = json.dumps({"Status": status, "Reason": reason[:900], "StackId": event["StackId"],
+                                 "PhysicalResourceId": event.get("PhysicalResourceId") or event["LogicalResourceId"],
+                                 "RequestId": event["RequestId"], "LogicalResourceId": event["LogicalResourceId"]}).encode()
+              req = urllib.request.Request(event["ResponseURL"], data=body, method="PUT", headers={"Content-Type": ""})
+              urllib.request.urlopen(req, timeout=30).read()
+
+          def handler(event, context):
+              try:
+                  if event["RequestType"] != "Delete":
+                      return respond(event, "SUCCESS", "nothing to do before the stack is deleted")
+                  props = event["ResourceProperties"]
+                  project = props["Project"]
+                  if "BuildId" not in event:
+                      ids = cb.list_builds_for_project(projectName=project, sortOrder="DESCENDING")["ids"][:1]
+                      last = cb.batch_get_builds(ids=ids)["builds"][0] if ids else None
+                      if last and last["buildStatus"] == "IN_PROGRESS":
+                          bid = last["id"]
+                      elif props["Action"] == "Start" or not last or last["buildStatus"] != "SUCCEEDED":
+                          bid = cb.start_build(projectName=project)["build"]["id"]
+                      else:
+                          return respond(event, "SUCCESS", "teardown finished: " + last["id"])
+                      event["BuildId"], event["Deadline"] = bid, time.time() + BUDGET
+                      print("waiting for", bid)
+                  bid = event["BuildId"]
+                  while context.get_remaining_time_in_millis() > 60000:
+                      st = cb.batch_get_builds(ids=[bid])["builds"][0]["buildStatus"]
+                      if st == "SUCCEEDED":
+                          return respond(event, "SUCCESS", "teardown finished: " + bid)
+                      if st != "IN_PROGRESS":
+                          return respond(event, "FAILED", f"The teardown build {bid} ended {st}. Read its log in CodeBuild "
+                                         f"project {project}, then delete the stack again.")
+                      if time.time() > event["Deadline"]:
+                          if props.get("Last") == "true":
+                              return respond(event, "FAILED", f"The teardown build {bid} is still running. Delete the stack "
+                                             "again when it has finished (CodeBuild project " + project + ").")
+                          return respond(event, "SUCCESS", "teardown still running, the next step waits: " + bid)
+                      time.sleep(30)
+                  lam.invoke(FunctionName=context.function_name, InvocationType="Event", Payload=json.dumps(event).encode())
+              except Exception as exc:
+                  respond(event, "FAILED", "teardown: " + str(exc))
+
+  TeardownStart:
+    Type: Custom::Teardown
+    DependsOn: TeardownWait1
+    Properties: {ServiceToken: !GetAtt TeardownFunction.Arn, ServiceTimeout: 3600, Project: !Ref Destroy, Action: Start}
+  TeardownWait1:
+    Type: Custom::Teardown
+    DependsOn: TeardownWait2
+    Properties: {ServiceToken: !GetAtt TeardownFunction.Arn, ServiceTimeout: 3600, Project: !Ref Destroy, Action: Wait}
+  TeardownWait2:
+    Type: Custom::Teardown
+    DependsOn: TeardownWait3
+    Properties: {ServiceToken: !GetAtt TeardownFunction.Arn, ServiceTimeout: 3600, Project: !Ref Destroy, Action: Wait}
+  TeardownWait3:
+    Type: Custom::Teardown
+    DependsOn: TeardownWait4
+    Properties: {ServiceToken: !GetAtt TeardownFunction.Arn, ServiceTimeout: 3600, Project: !Ref Destroy, Action: Wait}
+  TeardownWait4:
+    Type: Custom::Teardown
+    DependsOn: TeardownWait5
+    Properties: {ServiceToken: !GetAtt TeardownFunction.Arn, ServiceTimeout: 3600, Project: !Ref Destroy, Action: Wait}
+  TeardownWait5:
+    Type: Custom::Teardown
+    DependsOn: TeardownWait6
+    Properties: {ServiceToken: !GetAtt TeardownFunction.Arn, ServiceTimeout: 3600, Project: !Ref Destroy, Action: Wait}
+  TeardownWait6:
+    Type: Custom::Teardown
+    DependsOn: TeardownWait7
+    Properties: {ServiceToken: !GetAtt TeardownFunction.Arn, ServiceTimeout: 3600, Project: !Ref Destroy, Action: Wait}
+  TeardownWait7:
+    Type: Custom::Teardown
+    DependsOn: TeardownWait8
+    Properties: {ServiceToken: !GetAtt TeardownFunction.Arn, ServiceTimeout: 3600, Project: !Ref Destroy, Action: Wait}
+  TeardownWait8:
+    Type: Custom::Teardown
+    DependsOn: TeardownWait9
+    Properties: {ServiceToken: !GetAtt TeardownFunction.Arn, ServiceTimeout: 3600, Project: !Ref Destroy, Action: Wait}
+  TeardownWait9:
+    Type: Custom::Teardown
+    # Deleted last of the chain, before the projects, the roles and the functions it needs.
+    DependsOn: [Deploy, StartFunction, TeardownLogs, DestroyLogs]
+    Properties: {ServiceToken: !GetAtt TeardownFunction.Arn, ServiceTimeout: 3600, Project: !Ref Destroy, Action: Wait, Last: "true"}
+
+  DeployDone:
+    Type: AWS::CloudFormation::WaitCondition
+    DependsOn: StartDeploy
+    Properties:
+      Handle: !Ref DoneHandle
+      Timeout: "21600"
+      Count: 1
+
+  Addresses:
+    Type: Custom::Lookup
+    DependsOn: DeployDone
+    Properties:
+      ServiceToken: !GetAtt StartFunction.Arn
+      Action: Lookup
+
+Outputs:
+  WebAppUrl:
+    Description: Web app. Sign in as analyst@procurement-demo.example. The password is in the secret procurement-lt/users/analyst.
+    Value: !GetAtt Addresses.WebAppUrl
+  CoaConsoleUrl:
+    Description: COA console. Sign in as steward@procurement-demo.example. The password is in the secret procurement-lt/users/steward.
+    Value: !GetAtt Addresses.CoaConsoleUrl
+  QuickUrl:
+    Description: Amazon Quick. Sign in to the AWS console with the role you named in the parameters, then open this address.
+    Value: !Sub "https://${AWS::Region}.quicksight.aws.amazon.com/sn/start"
+  Passwords:
+    Description: Where the passwords of the two users are (AWS Secrets Manager, choose Retrieve secret value)
+    Value: !Sub "https://${AWS::Region}.console.aws.amazon.com/secretsmanager/listsecrets?region=${AWS::Region}"
+  DeployLog:
+    Description: Log of the deploy (CodeBuild project)
+    Value: !Sub "https://${AWS::Region}.console.aws.amazon.com/codesuite/codebuild/projects/${Deploy}/history"
+  TeardownLog:
+    Description: Log of the teardown that runs when you delete the stack (CodeBuild project)
+    Value: !Sub "https://${AWS::Region}.console.aws.amazon.com/codesuite/codebuild/projects/${Destroy}/history"

@@ -1,0 +1,74 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Deploys the Context Ontology Accelerator (COA) platform stacks with COA's own scripts.
+# Runs in CodeBuild (x86_64 or arm64 host, set by COA_HOST_ARCH; privileged). Images of the
+# other CPU build under QEMU inside the build container, not on a workstation.
+version: 0.2
+env:
+  variables:
+    COA_TAG: v0.3.10
+    NODE_VERSION: 22.23.5
+    AWS_DEFAULT_REGION: us-east-1
+    CDK_DEFAULT_REGION: us-east-1
+    SCL_AOSS_MIN_OCU: "2"
+phases:
+  install:
+    runtime-versions:
+      java: corretto21
+      python: 3.12
+    commands:
+      - |
+        if [ "$COA_HOST_ARCH" = arm64 ]; then NODE_ARCH=arm64; else NODE_ARCH=x64; fi
+        curl -sSL "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-${NODE_ARCH}.tar.xz" -o /tmp/node.tar.xz
+      - mkdir -p /opt/node && tar -xJf /tmp/node.tar.xz -C /opt/node --strip-components=1
+      - export PATH=/opt/node/bin:$PATH && node --version
+      - pip install -q "uv>=0.13.4"
+      # The arm64 emulation (QEMU) builds the container images of COA. The tonistiigi/binfmt image gives the
+      # fast emulation: the images build in about 25 minutes. The copy in Amazon ECR Public has an older QEMU and
+      # the same build took 2 hours, so it is used only when Docker Hub refuses the pull (its limit on anonymous
+      # pulls is per address, and the address of a build is shared).
+      - |
+        if [ "$COA_HOST_ARCH" = arm64 ]; then EMU=amd64; else EMU=arm64; fi
+        for attempt in 1 2 3 4 5; do
+          docker run --privileged --rm tonistiigi/binfmt --install "$EMU" && break
+          docker run --privileged --rm public.ecr.aws/eks-distro-build-tooling/binfmt-misc:qemu-v9.2.2 --install "$EMU" && break
+          if [ "$attempt" = 5 ]; then echo "could not install the $EMU emulation"; exit 1; fi
+          echo "$EMU emulation install failed (attempt $attempt of 5), trying again in 90 seconds"; sleep 90
+        done
+        docker run --rm --platform "linux/$EMU" public.ecr.aws/docker/library/alpine uname -m
+  build:
+    commands:
+      - export PATH=/opt/node/bin:$PATH
+      - git clone -q --depth 1 --branch "$COA_TAG" https://github.com/aws/context-ontology-accelerator.git coa
+      - cd coa
+      # CDK tags each image with a hash of its source files, so an unchanged COA tag reuses
+      # the old image and never picks up OS security fixes (Mirador CONTAINER_REMEDIATION).
+      # A dated line in every Dockerfile changes that hash, so each deploy rebuilds the images
+      # and their `yum/dnf update --releasever=latest` step installs the current patches.
+      - |
+        for f in $(find packages connectors -name Dockerfile -not -path '*/tests/*' -not -path '*/node_modules/*' 2>/dev/null); do
+          printf '\n# os-patch-rebuild %s\n' "$CODEBUILD_BUILD_ID" >> "$f"; echo "rebuild marker: $f"
+        done
+      - ./scripts/install-pnpm.sh
+      - ./scripts/smithy-generate.sh
+      - npx -y aws-cdk@2 bootstrap "aws://$(aws sts get-caller-identity --query Account --output text)/$AWS_DEFAULT_REGION"
+      # AWS creates its managed key alias/aws/dynamodb the first time a table uses it. In a new account the
+      # COA stack coa-dev-authnz can create its table in the same second and fail with "Key ... does not
+      # exist". A table that uses the key once, before the deploy, creates it in time.
+      - |
+        if ! aws dynamodb describe-table --table-name coa-key-warmup >/dev/null 2>&1; then
+          aws dynamodb create-table --table-name coa-key-warmup --attribute-definitions AttributeName=k,AttributeType=S \
+            --key-schema AttributeName=k,KeyType=HASH --billing-mode PAY_PER_REQUEST \
+            --sse-specification Enabled=true,SSEType=KMS >/dev/null
+        fi
+        aws dynamodb wait table-exists --table-name coa-key-warmup
+        aws dynamodb delete-table --table-name coa-key-warmup >/dev/null
+        aws dynamodb wait table-not-exists --table-name coa-key-warmup
+      # A stack that fails on its first creation is deleted and created again by the next deploy, so one
+      # failed attempt (a one-time error in a new account) does not cost the whole build.
+      - |
+        for attempt in 1 2 3; do
+          ./scripts/deploy.sh dev && break
+          if [ "$attempt" = 3 ]; then echo "COA deploy failed 3 times"; exit 1; fi
+          echo "COA deploy failed (attempt $attempt of 3), trying again in 120 seconds"; sleep 120
+        done
