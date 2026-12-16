@@ -12,15 +12,21 @@ In your own AWS account, the workshop resources cost money until you delete them
 1. Open [AWS CloudShell](https://console.aws.amazon.com/cloudshell/home?region=us-east-1) in the US East (N. Virginia) Region.
 2. Check that the stack exists. The command prints the stack status:
 
-:code[aws cloudformation describe-stacks --stack-name procurement-workshop --query "Stacks[0\].StackStatus" --output text]{showCopyAction=true}
+   :::code{language=bash showCopyAction=true showLineNumbers=false}
+   aws cloudformation describe-stacks --stack-name procurement-workshop --query "Stacks[0].StackStatus" --output text
+   :::
 
 3. Delete the stack:
 
-:code[aws cloudformation delete-stack --stack-name procurement-workshop]{showCopyAction=true}
+   :::code{language=bash showCopyAction=true showLineNumbers=false}
+   aws cloudformation delete-stack --stack-name procurement-workshop
+   :::
 
 4. Wait until the delete ends. It takes from about 1 hour to several hours, because COA has many resources and Amazon Bedrock AgentCore releases network interfaces up to about 8 hours after they are deleted. The command returns when the stack is gone:
 
-:code[aws cloudformation wait stack-delete-complete --stack-name procurement-workshop]{showCopyAction=true}
+   :::code{language=bash showCopyAction=true showLineNumbers=false}
+   aws cloudformation wait stack-delete-complete --stack-name procurement-workshop
+   :::
 
 If the wait command stops after its time limit while the delete is still running, run it again. If the stack status becomes `DELETE_FAILED`, run the delete command of step 3 again, then wait again.
 

@@ -88,13 +88,13 @@ Nothing in this map comes from the contract documents yet. The documents were sc
 
 ![The proposed classes, and the class PaymentTerm found in the contracts](/static/images/lab9-04-paymentterm.png)
 
-10. Choose **Accept proposal**. Wait until the status says **Accepted** and "Merged into ontology". This takes about 1 minute. To leave the proposal page, use **Induction** in the left menu from another page: the breadcrumb and **Back** do not leave an accepted proposal.
+10. Choose **Accept proposal**. Wait until the status says **Accepted** and "Merged into ontology". This takes about 1 minute. The breadcrumb, **Back** and the left menu do not leave an accepted proposal. Part 3 starts with a browser reload.
 
 ## Part 3: link the documents to the tables
 
 The ontology now has two halves: the table classes from Part 1 and the document classes from Part 2. The bridge links them.
 
-1. In the left menu, choose another page (for example **Metrics**), then choose **Induction**. The page shows **Start induction**. Choose it.
+1. Reload the page in the browser (F5, or Command+R on a Mac). The page **Induction** shows **Start induction**. Choose it.
 2. For **Strategy**, choose **Bridge documents to tables**. It needs no source: it reads the ontology. Choose **Start induction**.
 
 ![The bridge between documents and tables](/static/images/lab9-05-bridge-dialog.png)
@@ -118,7 +118,7 @@ The ontology now has two halves: the table classes from Part 1 and the document 
 ## Part 4: ask the Playground
 
 1. Stay signed in as the steward. In Part 5 the analyst asks the agent in the web app.
-2. Under **Serve**, choose **Playground**, then **New chat** (the Playground keeps older chats). **Standard** is selected. Paste this question and choose the send button:
+2. Under **Serve**, choose **Playground**. If the page still shows the induction proposal, reload the page in the browser. Choose **New chat** (the Playground keeps older chats). **Standard** is selected. Paste this question and choose the send button:
 
 :code[Which suppliers offer an early payment discount, and how much did we spend with them?]{showCopyAction=true}
 

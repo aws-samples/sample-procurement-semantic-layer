@@ -68,7 +68,11 @@ sequenceDiagram
 
 Glue Data Quality assumes the role `procurement-lt-dq-config` to find the tables, read their files and start the runs. The deploy created it for you. It trusts only AWS Glue. It has `AWSGlueServiceRole` and read access to the lake bucket. Its permissions boundary caps what it can ever do. One permission is missing on purpose, and you add it now.
 
-1. Open the IAM console, then **Roles**: [IAM console, Roles](https://us-east-1.console.aws.amazon.com/iam/home#/roles). Search for `procurement-lt-dq-config` and open it. The tab **Permissions** lists `AWSGlueServiceRole` and `lake-read`. Choose **Add permissions**, then **Create inline policy**. Next to **Policy editor**, choose **JSON**. Select the text in the editor and paste this policy:
+1. Open the IAM console, then **Roles**: [IAM console, Roles](https://us-east-1.console.aws.amazon.com/iam/home#/roles). Search for `procurement-lt-dq-config` and open it. The tab **Permissions** lists `AWSGlueServiceRole` and `lake-read`. Under **Permissions boundary (set)** it shows `procurement-lt-dq-boundary`.
+
+![The role procurement-lt-dq-config: two permissions policies and the permissions boundary](/static/images/lab4-01-role-permissions.png)
+
+2. Choose **Add permissions**, then **Create inline policy**. Next to **Policy editor**, choose **JSON**. Select the text in the editor and paste this policy:
 
    :::code{showCopyAction=true showLineNumbers=false}
    {
@@ -86,7 +90,7 @@ Glue Data Quality assumes the role `procurement-lt-dq-config` to find the tables
 
 ![The pass-role policy in the JSON editor](/static/images/lab4-02-pass-role.png)
 
-2. Choose **Next**. Enter this policy name and choose **Create policy**. The page says **Policy pass-role-to-glue created.**
+3. Choose **Next**. Enter this policy name and choose **Create policy**. The page says **Policy pass-role-to-glue created.**
 
    :code[pass-role-to-glue]{showCopyAction=true}
 
@@ -328,8 +332,8 @@ Run the steps in this order. The results that Glue already stored stay with the 
 
    :code[DROP TABLE procurement_silver.lab_new_supplier_invoices]{showCopyAction=true}
 
-3. Open the AWS Glue console, then **Databases**, then **procurement_silver**. On the row **fact_invoice**, choose **View data quality**. Scroll down to the list of rulesets. Choose the round button of `procurement-lt-fact-invoice-rules`, choose **Actions** above the list, then **Delete ruleset**, and choose **Delete** in the window. The list says **No rules to display**. Do the same for `procurement-lt-dim-supplier-rules` on **dim_supplier**. The ruleset `SIMPLE-DataQualityEvaluationConfigManagedRuleset` of the baseline is not in these lists. Glue manages it, and there is nothing to delete.
-4. Open the IAM console, then **Roles**. Open `procurement-lt-dq-config`. On the tab **Permissions**, select `pass-role-to-glue`, choose **Remove**, and confirm. The role itself stays: the workshop cleanup deletes it.
+3. Open the AWS Glue console, then **Databases**, then **procurement_silver**. On the row **fact_invoice**, choose **View data quality**. Scroll down to the list of rulesets. Choose the round button of `procurement-lt-fact-invoice-rules`, choose **Actions** above the list, then **Delete ruleset**, and choose **Delete** in the window. If a window **Auto-discovery of your AWS assets** opens, choose **Close**. When you open the table again, the list says **No rules to display**. Do the same for `procurement-lt-dim-supplier-rules` on **dim_supplier**. The ruleset `SIMPLE-DataQualityEvaluationConfigManagedRuleset` of the baseline is not in these lists. Glue manages it, and there is nothing to delete.
+4. Open the IAM console, then **Roles**. Open `procurement-lt-dq-config`. On the tab **Permissions**, select `pass-role-to-glue` and choose **Remove**. In the window **Remove and delete pass-role-to-glue ?**, type the policy name and choose **Delete**. The page says **Policy removed.** The role itself stays: the workshop cleanup deletes it.
 
 The data files of the lab table stay in the Athena results location of the workgroup `procurement-lt` in Amazon S3. They are small and you can delete them there.
 

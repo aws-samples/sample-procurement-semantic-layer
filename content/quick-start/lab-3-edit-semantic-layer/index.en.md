@@ -60,7 +60,7 @@ Dataset Evaluation sends your questions to Quick agents that know nothing about 
    :::
 
 4. Quick shows a summary of the run: 5 questions, each about 1 to 4 minutes, two at a time. Choose **Run the evaluation (recommended)**.
-5. Wait. In our run the 5 questions took about one minute. Quick then shows the score.
+5. Wait. The first evaluation takes 3 to 10 minutes (Quick says so in the chat; 9 minutes in our last run). Quick then shows the score.
 
 In our run the score before the edit was **4 of 5 correct**. Question 1 was wrong: the grader wrote that the agent chose its own cutoff of $100K and added up whole invoices, and answered with its own cutoff (in our runs 6,918 invoices and $2.51B, or 506 invoices and $802M). The other four were correct.
 
@@ -118,7 +118,7 @@ Chat answers 440 large invoices and $633.5M (exactly $633,506,652.25), and says 
    :code[run]{showCopyAction=true}
 
    If Quick offers options first, choose **Re-run the same 5 questions**. It runs the same 5 questions and compares with the first run.
-3. Wait about one minute for the score.
+3. Wait for the score. The second run took 1 to 2 minutes in our runs.
 
 In our run the score after the edit was **5 of 5 correct**. Question 1 changed from wrong to correct: 440 large invoice lines and $633.5M. Quick said that no question got worse.
 

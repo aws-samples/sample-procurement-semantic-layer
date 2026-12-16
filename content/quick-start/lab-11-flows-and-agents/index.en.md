@@ -25,7 +25,7 @@ weight: 40
 
 - [AWS Quick flows](https://docs.aws.amazon.com/quick/latest/userguide/working-with-flows.html): the flow, built and run from chat
 - [AWS Quick agents that work together](https://aws.amazon.com/blogs/machine-learning/new-in-aws-quick-more-capable-flows-an-updated-web-experience-and-agents-that-work-together/): two agents that Quick brings together in one answer
-- [AWS Quick topics](https://docs.aws.amazon.com/quick/latest/userguide/topics.html): the Procurement analytics topic that the flow and the agent read
+- [AWS Quick topics](https://docs.aws.amazon.com/quick/latest/userguide/topics.html): the Procurement analytics topic that the agent reads. The flow reads the Procurement spend dataset behind it
 
 ## Before you start
 1. Sign in to the AWS console with the account you were given. Open AWS Quick in **US East (N. Virginia)**: [Open AWS Quick](https://us-east-1.quicksight.aws.amazon.com/sn/start).
@@ -36,7 +36,7 @@ weight: 40
 2. Paste this text and press Enter:
 
    :::code{language=text showCopyAction=true showLineNumbers=false}
-   Each time I run it: ask the Procurement analytics topic for the 10 suppliers with the largest invoice amount above the purchase order amount (price variance), with invoice count and amount over PO per supplier. Flag every supplier whose amount over PO is above 100000 USD. Then write a short summary of the flagged suppliers for the procurement manager.
+   Each time I run it: query the Procurement spend dataset for the 10 suppliers with the largest invoice amount above the purchase order amount (price variance), with invoice count and amount over PO per supplier. Flag every supplier whose amount over PO is above 100000 USD. Then write a short summary of the flagged suppliers for the procurement manager.
    :::
 
 3. Wait 30 seconds to 2 minutes. Quick says that it built a flow and gives it a name, for example Supplier price variance review or Supplier overbilling review (the name changes between runs). It opens the flow in a tab next to the chat. It shows 3 steps (in our run: get the top 10 suppliers by price variance, flag the suppliers over the threshold, write a summary for the manager), with one input and three or four outputs. The step names change from run to run.

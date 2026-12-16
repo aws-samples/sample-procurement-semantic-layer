@@ -63,8 +63,8 @@ flowchart LR
 
 1. Open the COA console address. Choose **Sign in** and sign in as the steward.
 2. In the left menu, under **Ontology**, choose **Explorer**. Choose the tab **Ontologies**.
-3. Choose **Procurement induction**. The page **Induced Ontology** opens. It shows 8 classes, one per table or view.
-4. Choose **Download .ttl**. Your browser saves the file `Procurement_induction.ttl` (about 59 KB). This is the COA ontology in Turtle, the format that AWS Context imports.
+3. Choose **Procurement induction**. The page **Induced Ontology** opens. It shows 8 classes, one per table or view. If you ran Lab 9, it also has the classes from the contract documents (13 classes in our run), and the numbers later in this lab are higher.
+4. Choose **Download .ttl**. Your browser saves the file `Procurement_induction.ttl` (about 59 KB, or about 170 KB after Lab 9). This is the COA ontology in Turtle, the format that AWS Context imports.
 
 ![The COA ontology with the button Download .ttl](/static/images/lab12-01-coa-download.png)
 
