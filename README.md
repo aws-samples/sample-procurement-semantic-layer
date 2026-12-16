@@ -41,7 +41,7 @@ Specifically, there are 4 options to use the semantic layer:
 
 One AWS CloudFormation stack deploys everything in your AWS account. The stack deployment takes about 1.5 hours.
 
-> **Warning.** The deploy creates resources with generates costs in your aws account while they exists, and it runs in AWS CodeBuild with an IAM role that has administrator access, because it creates IAM roles, a VPC and other resources. It's recommended to first test and evaluate it using a sandbox aws account, not a production account. Another option is to test and evaluate the semantic layer in an AWS Workshop session.b See [Delete the deployment](#delete-the-deployment) at the end for undeploy instructions.
+> **Warning.** The deploy creates resources that generate costs in your AWS account while they exist, and it runs in AWS CodeBuild with an IAM role that has administrator access, because it creates IAM roles, a VPC and other resources. It's recommended to first test and evaluate it using a sandbox AWS account, not a production account. Another option is to test and evaluate the semantic layer in an AWS Workshop session. See [Delete the deployment](#delete-the-deployment) at the end for undeploy instructions.
 
 ### What you need
 
