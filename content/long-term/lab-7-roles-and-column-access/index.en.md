@@ -49,11 +49,11 @@ The two users in the sample are:
 1. Open the COA console address. Choose **Sign in**. Sign in as the analyst.
 2. In the left menu, under **Administration**, choose **Identity**. The tab **Members** shows the error "User is not authorized to access this resource with an explicit deny in an identity-based policy". This is a Cedar rule: the analyst may not manage who has access.
 
-![Analyst: Identity page refused](/static/images/lab7-02-analyst-identity-denied.png)
+![Identity page opened as the analyst user, with the Members list empty and a red error that access is refused by an explicit deny](/static/images/lab7-02-analyst-identity-denied.png)
 
 3. In the left menu, under **Ontology**, choose **Explorer**. The page says "Your role doesn't include access to this namespace's ontology".
 
-![Analyst: Explorer refused](/static/images/lab7-04-analyst-explorer.png)
+![Ontology Explorer page as the analyst user, showing a message that the role has no access to the ontology and a link to the Playground](/static/images/lab7-04-analyst-explorer.png)
 
 4. In the left menu, under **Serve**, choose **Playground**. Paste this question in the box at the bottom and choose the send button:
 
@@ -61,16 +61,16 @@ The two users in the sample are:
 
 5. Wait for the answer (about 15 seconds). You see 3 rows: Glade Trail Equipment, SLATE FERRY SYSTEMS INC and River Point Manufacturing Company. The analyst sees the rows but no **Compiled artifacts** (the SQL).
 
-![Analyst: three suppliers, no SQL](/static/images/lab7-06-analyst-answer.png)
+![Playground answer for the analyst user listing three suppliers with their total spend amounts in a table, returned without any SQL shown](/static/images/lab7-06-analyst-answer.png)
 
 6. In the user menu at the top right, choose **Sign out**. Choose **Sign in**. Sign in as the steward.
 7. Choose **Identity**. The page opens. It lists one member, the group **Admin** with the role Platform Admin. The steward is not refused.
 
-![Steward: Identity page opens](/static/images/lab7-01-steward-identity.png)
+![Identity page opened as the steward user, with the Members list showing one entry, the Admin group with the Platform Admin role, and the Grant access button](/static/images/lab7-01-steward-identity.png)
 
 8. Choose **Explorer**. The steward sees the classes of the ontology.
 
-![Steward: Explorer opens](/static/images/lab7-03-steward-explorer.png)
+![Ontology Explorer page as the steward user, with the Classes tab listing classes such as Agreement, Supplier, fact_invoice and gold_spend](/static/images/lab7-03-steward-explorer.png)
 
 9. Choose **Playground** and ask the same question as in step 4. The rows are the same. The steward also gets **Compiled artifacts**, with the SQL that Athena ran, and the SQL reads `supplier_name` from `procurement_gold.gold_spend`.
 
@@ -94,7 +94,7 @@ You are signed in as the steward. In this console version a grant cannot be edit
 
 3. Select the box in the row of `analyst@procurement-demo.example`. Choose **Revoke**. In the window **Confirm revoke**, choose **Revoke**. The list now has two members.
 
-![Confirm revoke](/static/images/lab7-08-revoke.png)
+![Confirm revoke window over the Members list, with the analyst row selected and the Revoke button](/static/images/lab7-08-revoke.png)
 
 4. Choose **Grant access**.
 5. In **Email**, paste:
@@ -117,9 +117,9 @@ You are signed in as the steward. In this console version a grant cannot be edit
 ## Part 3: ask again as the analyst
 
 1. Choose **Sign out**, then **Sign in**, and sign in as the analyst. Choose **Playground**.
-2. Paste the question from Part 1, step 4, and send it. The answer is "Access denied". No rows come back. In our run the change worked at once, with no wait.
+2. Choose **New chat**, then paste the question from Part 1, step 4, and send it. An old chat can still show the rows. The answer is "Access denied". No rows come back. In our run the change worked at once, with no wait.
 
-![Analyst: Access denied](/static/images/lab7-10-analyst-access-denied.png)
+![Playground as the analyst user, where the question about the three suppliers with the highest spend returns a red Access denied message](/static/images/lab7-10-analyst-access-denied.png)
 
 3. Choose **New chat**. Paste this question and send it:
 
@@ -127,7 +127,7 @@ You are signed in as the steward. In this console version a grant cannot be edit
 
 4. The answer is one row, 3.8063794E9, which is 3.81 billion USD. This question does not read `supplier_name`, so the deny does not touch it.
 
-![Analyst: total spend still works](/static/images/lab7-11-analyst-spend-works.png)
+![Playground as the analyst user answering 'What is our total spend?' with a single Spend value, and the Rationale panel showing Metric Match and allowed checks](/static/images/lab7-11-analyst-spend-works.png)
 
 | Question | Before the deny | After the deny |
 |---|---|---|
@@ -152,4 +152,5 @@ Steps run: Part 1 steps 1-9, Part 2 steps 1-9, Part 3 steps 1-4, Undo (revoke, g
 Numbers seen: top 3 = 9.6368e7 (Glade Trail Equipment), 7.6901e7 (SLATE FERRY SYSTEMS INC), 4.4990e7 (River Point Manufacturing Company); total spend 3.8063794042399445E9. Steward SQL: SELECT supplier_name, SUM(spend_amount) ... FROM procurement_gold.gold_spend ... GROUP BY supplier_name ... LIMIT 3. Analyst: Identity error "explicit deny in an identity-based policy"; Explorer "Your role doesn't include access to this namespace's ontology"; no Compiled artifacts. After the deny the analyst question gave "Access denied" at once, total spend still worked. Denied columns cell: "gold_spend supplier_name". After the undo the analyst got the 3 suppliers again and the Denied columns cell showed None.
 Differences found: the supplier names are the fictitious ones. The steward Identity page lists one member, the group Admin (Platform Admin), not the users; the text now says so. The Members tab of Permissions lists analyst, service@procurement-demo.example (Data Analyst) and steward (Namespace Owner). Everything else matched the earlier text.
 Screenshots retaken during this run: static/images/lab7-01 to lab7-12 (1440 px wide; no account ID visible).
+2026-12-16 run (Workshop Studio test event, participant role, policy v2): Part 3 step 2 says to choose New chat first (an old chat still showed 3 rows).
 -->

@@ -20,7 +20,7 @@ AWS gives you an AWS account for the length of the event. The workshop is alread
 
 3. Enter the event access code, then choose **Next**.
 
-![Enter the event access code](/static/images/prereq-ws-join-code.png)
+![Enter event access code page with an empty Event access code field, a Cancel button and a Next button](/static/images/prereq-ws-join-code.png)
 
 4. On **Review and join**, tick **I agree with the Terms and Conditions** and choose **Join event**.
 5. On the event page, choose **Open AWS console** in the left menu. The AWS console opens in your temporary account.
@@ -28,7 +28,7 @@ AWS gives you an AWS account for the length of the event. The workshop is alread
 
 ## Part 2: find the addresses and the passwords
 
-1. Go back to the event page. Scroll to **Event Outputs**. It lists the addresses of the workshop:
+1. Go back to the event page. Scroll to **Event outputs**. It lists the addresses of the workshop:
 
 | Output | What it opens |
 |---|---|

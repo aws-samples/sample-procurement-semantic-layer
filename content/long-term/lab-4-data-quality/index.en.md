@@ -8,7 +8,7 @@ weight: 10
 | **Lab** | 4 |
 | **Type** | Self-contained. It needs the data lake of the Long term module (the Silver tables in the Glue database `procurement_silver`). Option 1 and Option 2 deploy it. |
 | **Prerequisites** | [Getting started](/getting-started), at an AWS event or in your own AWS account. You need a sign-in role that can use IAM, AWS Glue, Amazon Athena and AWS CloudShell (an administrator role does). |
-| **Time** | about 40 minutes, with two waits of about 5 minutes |
+| **Time** | about 40 minutes, with two waits of about 3 minutes |
 | **Changes something** | Yes. The last part undoes it |
 
 **What this lab shows.** [AWS Glue Data Catalog data quality monitoring](https://docs.aws.amazon.com/glue/latest/dg/data-quality-catalog-monitoring.html) watches a whole database from one configuration. It profiles every table, including tables that are added later, and it checks your own rules on the tables that matter. You set it up once, and every run is stored with the table.
@@ -62,7 +62,7 @@ sequenceDiagram
 1. Sign in to the AWS console with the account you were given. Open the AWS Glue console in **US East (N. Virginia)**: [AWS Glue console, Databases](https://us-east-1.console.aws.amazon.com/glue/home?region=us-east-1#/v2/data-catalog/databases). The lake is in `us-east-1`. In another Region the database list is empty.
 2. Choose **procurement_silver**. The list **Tables (7)** shows `dim_calendar`, `dim_category`, `dim_company`, `dim_contract`, `dim_supplier`, `fact_invoice` and `fact_order`. If the list is empty, the long-term lake is not deployed. Deploy it first.
 3. If the console shows a tip box (for example **Service menu** or **Unified Search**), press Esc to close it. If it stays, ignore it: it does not block any step. Do not choose **Next** in it: that only moves the tip. If a cookie banner covers the page, choose **Accept** or **Decline** first.
-4. Glue Data Quality cannot be switched on in the console for a whole database. Part 3 uses AWS CloudShell, the command line inside the console, for that one step. You paste three commands. Everything else is in the console screens.
+4. Glue Data Quality cannot be switched on in the console for a whole database. Part 3 uses AWS CloudShell, the command line inside the console, for that step: you paste four blocks. Part 6 and the Undo also use CloudShell for a few commands, because the Glue console does not show the baseline statistics or delete the configurations. Everything else is in the console screens.
 
 ## Part 1: create the role that Glue uses
 
@@ -139,7 +139,7 @@ The database configuration profiles every table. Two tables get rules of your ow
 
    :code[procurement-lt-fact-invoice-rules]{showCopyAction=true}
 
-![Name of the ruleset](/static/images/lab4-04-save-ruleset.png)
+![Save ruleset window with the ruleset name procurement-lt-fact-invoice-rules entered, an empty description and the Save ruleset button](/static/images/lab4-04-save-ruleset.png)
 
 5. Go back to the list of tables of **procurement_silver**. On the row **dim_supplier**, choose **View data quality**, then **Create data quality rules**. Cancel the window about recommendations if it opens. Paste these rules in the editor:
 
@@ -211,9 +211,9 @@ All three run once at the start (trigger `ONCE`) and again on every change of th
 
    Each command prints the name of the configuration and `"EvaluationRunMode": "EVALUATION_CONFIG"`.
 
-![CloudShell after the three commands](/static/images/lab4-05-cloudshell.png)
+![CloudShell terminal in us-east-1 after the commands ran, showing the two create-data-quality-evaluation-config calls and the returned configuration names](/static/images/lab4-05-cloudshell.png)
 
-Glue starts one run per table about a minute after you create the configurations. Wait about 5 minutes before Part 4.
+Glue starts one run per table about a minute after you create the configurations. Wait about 3 minutes before Part 4.
 
 ## Part 4: read the results in the Glue console
 
@@ -282,9 +282,9 @@ Add a new Silver table that nobody told the monitor about. It holds 500 invoice 
 
    The result says **Query successful**. The list **Tables (8)** now has `lab_new_supplier_invoices`.
 
-![The new table in Athena](/static/images/lab4-10-athena-new-table.png)
+![Athena query editor in the procurement-lt workgroup showing the CREATE TABLE statement completed successfully, with the new lab_new_supplier_invoices table in the table list](/static/images/lab4-10-athena-new-table.png)
 
-2. Wait about 5 minutes. Open the AWS Glue console, then **Databases**, then **procurement_silver**. On the row **lab_new_supplier_invoices**, choose **View data quality**, then **Run history**. The list **Evaluation runs** has one run with the ruleset `SIMPLE-DataQualityEvaluationConfigManagedRuleset`. It says **Running**, then **Completed**. Choose the refresh button of the page until it does.
+2. Wait about 3 minutes. Open the AWS Glue console, then **Databases**, then **procurement_silver**. On the row **lab_new_supplier_invoices**, choose **View data quality**, then **Run history**. The list **Evaluation runs** has one run with the ruleset `SIMPLE-DataQualityEvaluationConfigManagedRuleset`. It says **Running**, then **Completed**. Choose the refresh button of the page until it does.
 
 ![The run of the new table, started by the database configuration](/static/images/lab4-11-new-table-run.png)
 
@@ -364,5 +364,6 @@ Undo results: list-data-quality-evaluation-configs returned an empty list; DROP 
 Differences against the old text: a console tip box (Unified Search) can open and its Next button only moves the tip; the rule editor needs a click on the text itself; Athena already showed the workgroup procurement-lt with no Acknowledge window, and the database list started on procurement_bronze; the new table run started seconds after the table was created (old text: about 4 minutes); the statistics command opens a pager (colon prompt), now fixed with --no-cli-pager; the SIMPLE ruleset does not appear in the table rule lists, so Undo step 3 no longer mentions leaving it.
 Not tested: Lake Formation controlled tables; the S3 cleanup of the lab table files; the Part 7 options.
 Screenshots retaken during this run: lab4-01 to lab4-12 (cropped so no account number or user name shows; the IAM role ARN in lab4-08 is blurred).
-2026-12-04 run (event own tests 9b, participant role, every step in the console as written, CloudShell only for Part 3, Part 6 steps 3-5 and Undo 1): same numbers as above (88%, Rule_8 39.00, RowCount 197911.00, Minimum 0.00; dim_supplier 100% 5/5; dim_category SIMPLE, score -, DQ failed; Athena IL0009055 first, Gold 176747 / -9 / 41.29 / 39; new table Tables (8), run 12:56:10-12:58:29, RowCount 500.0, supplier_key 0.75, Minimum -153614.21). No AccessDenied. Glue console still has no screen to create an evaluation configuration. Differences fixed: Athena now shows a DuckDB (Preview) popover and starts on workgroup primary; the Service menu tip did not close with Esc on IAM pages. Undo: configs [], DROP TABLE Query successful, both rule lists 'No rules to display', 'Role deleted procurement-lt-dq-config.' Screenshots not retaken (screens unchanged).
+2026-12-04 run (Workshop Studio test event, participant role, every step in the console as written, CloudShell only for Part 3, Part 6 steps 3-5 and Undo 1): same numbers as above (88%, Rule_8 39.00, RowCount 197911.00, Minimum 0.00; dim_supplier 100% 5/5; dim_category SIMPLE, score -, DQ failed; Athena IL0009055 first, Gold 176747 / -9 / 41.29 / 39; new table Tables (8), run 12:56:10-12:58:29, RowCount 500.0, supplier_key 0.75, Minimum -153614.21). No AccessDenied. Glue console still has no screen to create an evaluation configuration. Differences fixed: Athena now shows a DuckDB (Preview) popover and starts on workgroup primary; the Service menu tip did not close with Esc on IAM pages. Undo: configs [], DROP TABLE Query successful, both rule lists 'No rules to display', 'Role deleted procurement-lt-dq-config.' Screenshots not retaken (screens unchanged).
+2026-12-16 run (Workshop Studio test event, participant role, policy v2): waits changed from about 5 to about 3 minutes (results appeared after about 3 minutes).
 -->

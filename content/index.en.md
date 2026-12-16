@@ -28,14 +28,18 @@ COA adds governed metrics, data steward review, roles and column access, and one
 
 ## Use it with other domains
 
-The sample data, metrics, contracts and agent prompt are about procurement. You can connect your own data, for example marketing, healthcare or financial data, from an AWS Glue database that Amazon Athena can query (data in Snowflake and Databricks is read in place through Athena federated query), plus documents in Amazon S3. The [Context Ontology Accelerator](https://github.com/aws/context-ontology-accelerator) (COA) proposes the ontology from your tables and documents. A person reviews it, updates or extends it if needed, and approves it.
+The sample data, metrics, contracts and agent prompt are about procurement. You can connect your own data, from other knowledge domains, such as marketing, healthcare or financial data, from an AWS Glue database that Amazon Athena can query (this includes for example data in Snowflake and Databricks, which can be read in place through Athena federated query), plus documents in Amazon S3.
+
+The [Context Ontology Accelerator](https://github.com/aws/context-ontology-accelerator) (COA) proposes the ontology based on your tables and documents. A person reviews it, updates or extends as needed, and approves it.
+
+More details are available in the [FAQ](/faq) section.
 
 ## Workshop structure
 
 **Two ways to run the workshop labs.**
 
 - At an AWS event, in an AWS-provided account where the workshop is already deployed ([At an AWS event](/getting-started/aws-event)).
-- In your own AWS account, which you deploy with the provided [AWS CloudFormation template](/getting-started/self-service).
+- In your own AWS account, which you deploy with the provided [AWS CloudFormation template](/getting-started/self-service). All the code is available on the [aws-samples/sample-procurement-semantic-layer](https://github.com/aws-samples/sample-procurement-semantic-layer) GitHub repo.
 
 **Four ways to use the semantic layer.**
 
@@ -74,7 +78,7 @@ The sample data, metrics, contracts and agent prompt are about procurement. You 
 | | [Lab 6 - Fix a wrong answer as the data steward](/long-term/lab-6-steward-review) | 15 minutes | No | Lab 5 |
 | | [Lab 7 - Roles and column access in COA](/long-term/lab-7-roles-and-column-access) | 25 minutes | No | |
 | | [Lab 8 - Answers that need documents and data together](/long-term/lab-8-contracts-and-data) | 25 minutes | No | |
-| | [Lab 9 - Enable users/agents to analyze structured data and documents (unstructured data) with business context from semantic layer](/long-term/lab-9-data-and-documents-context) | 40 minutes | No | Lab 8 |
+| | [Lab 9 - Enable users/agents to analyze structured data and documents (unstructured data) with business context from semantic layer](/long-term/lab-9-data-and-documents-context) | 30 minutes | No | Lab 8 |
 | | [Lab 10 - Business context in the Glue Data Catalog](/long-term/lab-10-glue-business-context) | 20 minutes | No | |
 | | [Lab 12 - AWS Context next to COA](/long-term/lab-12-aws-context-next-to-coa) | 60 minutes | No | Own AWS account only |
 | [Cleanup](/cleanup) | Only in your own account | 15 minutes, then waits | Yes, in your own account | |
@@ -130,13 +134,13 @@ The workshop runs in the US East (N. Virginia) Region, `us-east-1`, where Amazon
 
 ## Expected duration
 
-About 4 hours for all labs. The Quick start labs take about 1 hour.
+About 6 hours for all labs. The Quick start labs take about 1 hour 45 minutes.
 
 ## Cost
 
 At an AWS event the account is provided and you pay nothing.
 
-In your own account, the resources cost money while they exist. The main costs are [Amazon Quick](https://aws.amazon.com/quick/pricing/) users, [Amazon OpenSearch Serverless](https://aws.amazon.com/opensearch-service/pricing/) used by COA, [Amazon Bedrock](https://aws.amazon.com/bedrock/pricing/) model calls, a NAT gateway, and [AWS CodeBuild](https://aws.amazon.com/codebuild/pricing/) minutes during the deploy. When you finish, follow [Cleanup](/cleanup) to delete the resources.
+In your own account, the resources cost money while they exist. The main costs are [Amazon Quick](https://aws.amazon.com/quick/pricing/) users, [Amazon OpenSearch Serverless](https://aws.amazon.com/opensearch-service/pricing/) used by COA, [Amazon Bedrock](https://aws.amazon.com/bedrock/pricing/) model calls, a NAT gateway, and [AWS CodeBuild](https://aws.amazon.com/codebuild/pricing/) minutes during the deploy. The NAT gateway and Amazon OpenSearch Serverless charge every hour until you delete them. When you finish, follow [Cleanup](/cleanup) to delete the resources.
 
 ## The data
 

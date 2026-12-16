@@ -42,7 +42,7 @@ phases:
       - git clone -q --depth 1 --branch "$COA_TAG" https://github.com/aws/context-ontology-accelerator.git coa
       - cd coa
       # CDK tags each image with a hash of its source files, so an unchanged COA tag reuses
-      # the old image and never picks up OS security fixes (Mirador CONTAINER_REMEDIATION).
+      # the old image and never picks up OS security fixes (container OS security fixes).
       # A dated line in every Dockerfile changes that hash, so each deploy rebuilds the images
       # and their `yum/dnf update --releasever=latest` step installs the current patches.
       - |

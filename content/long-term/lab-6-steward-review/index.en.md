@@ -90,7 +90,7 @@ Nothing else in the metric changes: the SQL, the description and the unit stay a
 
 ## Part 3: ask again
 
-COA reloads the metrics of a namespace every 5 minutes at most. In our run the new synonym usually worked between 2 and 5 minutes after the save. If you still see 114978, wait a minute and ask again.
+COA reloads the metrics of a namespace every 5 minutes at most. In our run the new synonym worked about 5 minutes after the save (2.5 minutes after the save the answer was still 114978). If you still see 114978, wait a minute and ask again.
 
 1. In the left menu, under **Serve**, choose **Playground**. Choose **New chat**.
 2. Ask the same question:
@@ -113,7 +113,7 @@ COA reloads the metrics of a namespace every 5 minutes at most. In our run the n
 1. In the left menu, under **Ontology**, choose **Metrics**. Choose **spend**, then **Edit**.
 2. Scroll down to **Synonyms**. On the tag **total invoice amount**, choose the **✕** at its right end.
 
-![The synonym removed, before saving](/static/images/lab6-06-synonym-removed.png)
+![Edit page for the spend metric showing the AI Context synonyms list after one duplicate synonym was removed, before saving](/static/images/lab6-06-synonym-removed.png)
 
 3. Scroll to the end of the page and choose **Save changes**. The synonyms of `spend` are the six from before: spend, spend, total spend, cost, expenditure, amount spent. Saving takes up to a minute: the button stays grey until the page opens again.
 4. Wait up to 5 minutes. Then open the Playground, choose **New chat**, and ask the question of Part 1 again. In our run, 3 minutes after the save the answer was still the metric `spend`, and 4 minutes after the save it was 114978 from `invoice_count` again.
@@ -140,4 +140,5 @@ Numbers seen: before: 114978, invoice_count, "Resolved to invoice_count (fuzzy, 
 The synonym was added and removed a second time at 20:07 and 20:08 UTC to retake the screenshot lab6-04 (the first one was taken while the save was still running); the final state is the six original synonyms, and the Playground question gave invoice_count again after the first undo (checked at 20:03 UTC).
 Differences found: the new synonym needed between 2 and 4 minutes (the old text said within one minute); the text now says so. The undo needed 4 minutes (old run: 5). Typing a synonym and pressing Enter works. The Add button next to the field does the same.
 Screenshots retaken during this run: static/images/lab6-01-wrong-answer.png to lab6-07-undone.png (1440 px wide; no account ID visible).
+2026-12-16 run (Workshop Studio test event, participant role, policy v2): Part 3 wait changed to about 5 minutes (synonym worked 5 minutes after save).
 -->

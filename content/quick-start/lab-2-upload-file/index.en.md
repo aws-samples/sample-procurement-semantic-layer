@@ -46,11 +46,11 @@ weight: 20
 1. In the left menu of Quick, choose **More**, then **Data**. On the tab **Datasets**, choose **Create dataset**.
 2. Choose **Upload file** (top right of the window) and pick `supplier_risk.xlsx`.
 
-![Create dataset: Upload file](/static/images/lab2-01-create-dataset.png)
+![Create dataset window listing the Procurement Day 0 (Athena) data source, with the Upload file and Create data source buttons at the top right](/static/images/lab2-01-create-dataset.png)
 
 3. In **Choose your sheet**, choose **Supplier risk**, then choose **Edit/Preview data**.
 
-![Choose your sheet](/static/images/lab2-02-choose-sheet.png)
+![Choose your sheet window for supplier_risk.xlsx, with the Supplier risk sheet selected and the Edit/Preview data button](/static/images/lab2-02-choose-sheet.png)
 
 ## Part 2: describe the columns
 
@@ -81,7 +81,7 @@ weight: 20
 
 5. Choose **Save & publish** (top right), then choose **Save & publish** in the list. The editor stays open, goes back to the **TRANSFORM** view, and Quick loads the file into SPICE. The button **Cancel** at the top right becomes **Close**. Choose **Close**.
 
-![Save & publish](/static/images/lab2-04-save-publish.png)
+![Dataset editor with the Supplier column description and the Save & publish list open at the top right](/static/images/lab2-04-save-publish.png)
 
 ## Part 3: link the file to the procurement data
 
@@ -91,12 +91,12 @@ Chat must know that `Supplier` in the file is the same as `supplier_name` in the
 2. On the tab **Datasets**, choose **Add datasets**, tick **Supplier risk (uploaded)**, and choose **Add**. The tab now says **Datasets (2)**, and the version next to the Topic name says **(draft)**.
 3. Open the tab **Relationships** and choose **Create manually**.
 
-![Relationships tab, before](/static/images/lab2-05-relationships-empty.png)
+![Procurement analytics Relationships tab showing 'There are no relationships' with the Upload file and Create manually buttons below it](/static/images/lab2-05-relationships-empty.png)
 
 4. On the drawing, choose the **+** (Add relationship) on the box **Procurement spend**, then choose **Supplier risk (uploaded)**. A line joins the two datasets, and a pair of columns appears on the right.
 5. For the column of **Procurement spend**, open the list and choose `supplier_name` (Quick proposes `invoice_line_id`, which is wrong). The column of the file stays `Supplier`.
 
-![The relationship supplier_name = Supplier](/static/images/lab2-06-relationship-set.png)
+![Relationships editor linking the Procurement spend and Supplier risk (uploaded) datasets, with the supplier_name column set equal to the Supplier column](/static/images/lab2-06-relationship-set.png)
 
 6. Choose **Save**, then **Publish**, then **Publish** in the window "Dependent resources will be updated". The version next to the Topic name says **(Active)**.
 

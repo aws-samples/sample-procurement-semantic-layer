@@ -57,7 +57,7 @@ flowchart LR
 
    The password is in AWS Secrets Manager, in the secret `procurement-lt/users/steward` (choose **Retrieve secret value**, copy the value of `password`). [Getting started](/getting-started) shows how to open it.
 
-3. Keep a text editor open on your computer. In Part 7 you save three small files from this page and upload them.
+3. Keep a text editor open on your computer. In Part 7 you save two small files from this page and upload them, and you paste the retrieval instructions in the console.
 
 ## Part 1: download the ontology from COA
 
@@ -74,7 +74,7 @@ flowchart LR
 
 :code[AWS Context]{showCopyAction=true}
 
-![The AWS Context console](/static/images/lab12-02-overview.png)
+![AWS Context console Overview page with the Get started button, the left menu and the How it works diagram of consumers, context intelligence and data](/static/images/lab12-02-overview.png)
 
 2. In the left menu, choose **Connections**. Choose **Create connection**.
 3. Under **Featured**, choose **AWS Glue**. Choose **Next**.
@@ -89,19 +89,19 @@ flowchart LR
 
 5. If the page shows **Enable auto-discovery**, auto-discovery is off in your account. **Write down that it was off**: the Undo turns it off again. Choose **Enable auto-discovery**. The page says there is no charge for it. Auto-discovery is a setting of AWS Glue for the whole account and Region: with it on, Glue sends the databases, tables and columns of the catalog to AWS Context ([guide](https://docs.aws.amazon.com/context/latest/userguide/glue-data-catalog-source.html)).
 
-![Enable auto-discovery](/static/images/lab12-04-enable-discovery.png)
+![Configure connection page for AWS Glue, with the Enable auto-discovery button shown because auto-discovery is off](/static/images/lab12-04-enable-discovery.png)
 
 6. Under **Available data**, open **AWS Glue**, then **Catalogs**, then **AWSDataCatalog**, then **Databases** with the small arrows. Select **procurement_silver** and **procurement_gold**. In our run the databases were there at once. If the list is still empty, wait a few minutes and choose the refresh button.
 
-![Select the two procurement databases](/static/images/lab12-05-select-databases.png)
+![Create connection page with the Available data list, where the procurement_silver and procurement_gold databases are checked under AWS Glue](/static/images/lab12-05-select-databases.png)
 
 7. Choose **Next**. On **Set permissions**, keep the defaults: **Create and use a new service role** for the ingestion role, and **Use caller credentials (recommended)** for data access. With caller credentials, AWS Context queries the tables with the permissions of the person or agent who asks. Choose **Next**.
 
-![Keep the default permissions](/static/images/lab12-06-permissions.png)
+![Set permissions step with a new ingestion service role selected, the caller credentials data access option chosen and the Next button](/static/images/lab12-06-permissions.png)
 
 8. Check the review page: the connection name is `procurement-glue`, the data is `procurement_silver and procurement_gold`, and a new service role named `AWSContextIngestion-procurement-...` is created. Choose **Create connection**. The page says `Connection "procurement-glue" created.`
 
-![Review the Glue connection](/static/images/lab12-07-glue-review.png)
+![Review and create step for the AWS Glue connection procurement-glue, showing the silver and gold databases, caller credentials and the Create connection button](/static/images/lab12-07-glue-review.png)
 
 ## Part 3: import the COA ontology and read the warnings
 
@@ -116,7 +116,7 @@ flowchart LR
 
 4. Under **Definition file**, choose **Choose file** and choose `Procurement_induction.ttl` from Part 1. Choose **Import**.
 
-![Import the COA ontology](/static/images/lab12-08-import-ontology.png)
+![Import ontology window with the name coa-procurement, a description, the Procurement_induction.ttl file chosen and the Import button](/static/images/lab12-08-import-ontology.png)
 
 5. The page says `Created "coa-procurement" with derivation warnings.` Choose **coa-procurement**. The page says "This ontology was accepted with warnings" and "Import found 18 issues". The status is **Published**, with 8 classes and 14 relationships. Choose **Show more** to see all warnings.
 6. Read the warnings. In plain words:
@@ -128,7 +128,7 @@ flowchart LR
 | `dcterms:title` was dropped (1 statement) | The title of the ontology. The warning says to write it as `rdfs:label`. |
 | "These predicates are not interpreted" (833 statements) | COA-specific annotations are not read: `coa:glossaryTerm` (257), `coa:tag` (253), `coa:distinctValues` (159), `coa:fkProvenance`, `coa:isMapped`, and the COA workbench metadata. Also `owl:Restriction` (16) and `owl:hasKey` (8) of this file. |
 
-![The warnings of the import](/static/images/lab12-09-ontology-warnings.png)
+![Ontology coa-procurement detail page with a yellow list of import warnings above the Summary, showing the Published status, 8 classes and 14 relationships](/static/images/lab12-09-ontology-warnings.png)
 
 What stays: the 8 classes, their labels and descriptions, the properties with their domains and ranges, and the 14 relationships. AWS Context reads OWL classes and relations, and standard labels such as `rdfs:label`, `rdfs:comment` and `skos:altLabel` ([guide](https://docs.aws.amazon.com/context/latest/userguide/agentic-retrieval-custom-ontology.html)). The COA glossary terms and synonyms are COA's own annotations, so they do not come through. The last warning gives the fix: to keep a meaning, write it as `rdfs:comment` or `skos:definition` in the file. In this lab you give AWS Context the business words in another way, as a data dictionary in Part 7.
 
@@ -154,11 +154,11 @@ AWS Context reads documents through an Amazon Bedrock Managed Knowledge Base ([g
 7. Keep **Sync configuration** as it is (on demand, all content). Choose **Next**. On **Set permissions**, keep the defaults and choose **Next**.
 8. Check the review page: the knowledge base `procurement-contracts-kb` and a new service role `AmazonBedrockExecutionRoleForKnowledgeBase_...` are created. Log delivery goes to a new log group `/aws/vendedlogs/bedrock/knowledge-base/APPLICATION_LOGS/...`. Choose **Create connection**.
 
-![Review the documents connection](/static/images/lab12-11-kb-review.png)
+![Review and create step for the Amazon S3 knowledge base connection procurement-contracts, with its service role, embeddings model and log delivery settings](/static/images/lab12-11-kb-review.png)
 
 9. Keep the tab open until the page says `Connection "procurement-contracts" and Knowledge Base "procurement-contracts-kb" created successfully.` (about 1 minute). The knowledge base starts its sync by itself. In our run it read the 20 PDFs in about 3 minutes.
 
-![The documents connection, syncing](/static/images/lab12-12-kb-connection.png)
+![Connection page for procurement-contracts showing the Syncing status, its Amazon S3 data source and a message that the knowledge base was created](/static/images/lab12-12-kb-connection.png)
 
 ## Part 5: create the agent context
 
@@ -195,7 +195,7 @@ AWS Context reads documents through an Amazon Bedrock Managed Knowledge Base ([g
 
 3. Wait for the answer. Open **steps** to see the searches and the SQL. Open **Sources** to see what it cites. Under the answer you see the time, for example "Responded in 19.9 s".
 
-![Total spend before the definitions](/static/images/lab12-16-q1-alone.png)
+![Chat with context answering 'What is our total spend?' with an approximate total and notes on where it comes from, before any definitions were added](/static/images/lab12-16-q1-alone.png)
 
 4. Choose **New conversation** (the + icon at the top of the chat). Ask the second question:
 
@@ -203,13 +203,13 @@ AWS Context reads documents through an Amazon Bedrock Managed Knowledge Base ([g
 
    To see the whole table, choose **Show all 10 rows**.
 
-![Discount contracts before the definitions](/static/images/lab12-17-q2-alone.png)
+![Table from the chat response listing contracts with supplier, early payment discount, payment terms, invoice lines and total spend, before definitions were added](/static/images/lab12-17-q2-alone.png)
 
 5. Choose **New conversation** again. Ask the third question:
 
 :code[Which suppliers are paid later than the payment terms written in their contract documents?]{showCopyAction=true}
 
-![Late payments before the definitions](/static/images/lab12-18-q3-alone.png)
+![Table from the chat response listing contracts with paid lines, paid late, percent late and longest wait in days, before definitions were added](/static/images/lab12-18-q3-alone.png)
 
 What we got on 1 December 2026. The answers are written by a language model, so the wording and some numbers change from run to run.
 
@@ -262,25 +262,25 @@ You add three things that COA holds for this workshop: the metric total spend (L
 
 3. Go back to the page of **procurement-context** (choose it in the breadcrumb at the top). Choose **Actions**, then **Customize context**.
 
-![Customize context](/static/images/lab12-19-customize.png)
+![Customize context window of procurement-context, with Associate ontologies, Upload query examples, Upload data dictionaries and Customize retrieval instructions](/static/images/lab12-19-customize.png)
 
 4. Under **Upload query examples**, choose **Upload queries**. Choose **Choose files**, choose `total-spend-query.json`, and choose **Add**. The page says `Customization task ... created.`
 
-![Upload the query examples](/static/images/lab12-20-upload-queries.png)
+![Upload query examples window on the procurement-context page, with the file total-spend-query.json selected and the Add button](/static/images/lab12-20-upload-queries.png)
 
 5. Choose **Actions**, **Customize context** again. Under **Upload data dictionaries**, choose **Upload dictionaries**. Choose **Choose files**, choose `procurement-dictionary.md`, and choose **Add**.
 
-![Upload the data dictionary](/static/images/lab12-21-upload-dictionary.png)
+![Upload data dictionaries window on the procurement-context page, with the file procurement-dictionary.md selected and the Add button](/static/images/lab12-21-upload-dictionary.png)
 
 6. Open the tab **Curation**. Under **Customization tasks (2)**, wait until both tasks say **Complete** (under a minute in our run). The query upload created 4 changes and the dictionary 7. All were auto-approved: the default policy holds only changes from trace analysis and ontology grounding ([guide](https://docs.aws.amazon.com/context/latest/userguide/retrieval-instructions.html)).
 
-![The two customization tasks](/static/images/lab12-28-tasks.png)
+![Customization tasks table listing the Data dictionary upload and Query upload tasks, both with a Complete run status](/static/images/lab12-28-tasks.png)
 
 7. Go back to **Chat with context**. Choose **New conversation** before each question, and ask the three questions of Part 6 again.
 
-![Total spend with the definitions](/static/images/lab12-23-q1-defs.png)
+![Chat with context answering 'What is our total spend?' with a total that excludes cancelled invoices, using the spend definition and the gold_spend view](/static/images/lab12-23-q1-defs.png)
 
-![Discount contracts with the definitions](/static/images/lab12-24-q2-defs.png)
+![Table from the chat response listing contracts with supplier, early payment discount, net terms and spend, sorted from the highest spend, after definitions were added](/static/images/lab12-24-q2-defs.png)
 
 | Question | Answer with the query examples and the dictionary | Time |
 |---|---|---|
@@ -299,7 +299,7 @@ You add three things that COA holds for this workshop: the metric total spend (L
 
 9. Choose **Save changes**. The page says `Instructions saved.`
 
-![The retrieval instructions](/static/images/lab12-22-retrieval-instructions.png)
+![Retrieval instructions editor with the three rules for spend, the 20 contract PDFs and late payment, and the Save changes button](/static/images/lab12-22-retrieval-instructions.png)
 
 10. Go back to **Chat with context**, choose **New conversation**, and ask the third question again:
 
@@ -313,7 +313,7 @@ You add three things that COA holds for this workshop: the metric total spend (L
 
 Grounding is how AWS Context links Glue tables and columns to the classes and properties of an ontology. It proposes `MAPPED_TO` links, and under the default curation policy a person reviews them. A proposal that nobody reviews within 14 days is rejected automatically ([guide](https://docs.aws.amazon.com/context/latest/userguide/ontology-grounding-how-it-works.html)).
 
-1. Open the page of **procurement-context** and the tab **Curation**. About 30 minutes after the creation (19:25 to 19:54 in our run), **Changes to review** shows 9 changes generated by **Ontology grounding**, one per Silver table. If the list is empty, come back later.
+1. Open the page of **procurement-context** and the tab **Curation**. About 30 minutes after the creation (19:25 to 19:54 in our run), **Changes to review** shows 9 changes generated by **Ontology grounding**. If the list is empty, come back later.
 
 ![Grounding proposals in the Curation tab](/static/images/lab12-26-curation.png)
 

@@ -20,7 +20,7 @@ weight: 60
 | Without the link: one source at a time, or a join on names | With the link between documents and tables |
 |---|---|
 | The COA Playground finds the discount in 5 contract documents and says its context has no spend figures for these suppliers. | The agent reads the 10 contracts with a discount from the PDFs, and gets the spend of each contract from the tables. |
-| The agent, asked by supplier, joins on supplier names. 4 of the 10 suppliers get "not found in spend data", and River Point Manufacturing Company gets $45.0M (two contracts together) where its contract 1-13-70-01A has $28.0M. | Joined on the contract number, all 10 rows equal the totals in the tables, for example River Point Manufacturing Company $28,035,944 and Amber Ledge Services $9,039,475. |
+| The agent, asked by supplier, joins on supplier names. 4 of the 10 suppliers get "not found in spend data", and River Point Manufacturing Company can get $45.0M (two contracts together) or "not found" where its contract 1-13-70-01A has $28.0M. | Joined on the contract number, all 10 rows equal the totals in the tables, for example River Point Manufacturing Company $28,035,944 and Amber Ledge Services $9,039,475. |
 
 What you build in this lab, and how the answer uses it:
 
@@ -79,16 +79,16 @@ Nothing in this map comes from the contract documents yet. The documents were sc
 
 ![Induce the ontology from the contract documents](/static/images/lab9-02-induce-documents.png)
 
-7. Wait about 1 to 2 minutes. The proposal opens by itself. Its status is **Pending**: nothing has changed yet.
+7. Wait up to 1 minute. The proposal opens by itself. Its status is **Pending**: nothing has changed yet.
 
 ![The proposal from the contract documents, still Pending](/static/images/lab9-03-document-classes.png)
 
-8. Scroll down to **Proposed classes**. COA read these classes in the contracts. A language model names them, so the list changes from one run to the next. Runs gave 4 to 7 classes, for example `Agreement` (Grounded), `ContractType`, `Party`, `Product`, `PaymentTerm`, `Supplier` and `Buyer`. Not every run has a class `Supplier`. **Grounded** means the class matches a class that COA already knows from the tables, for example `Agreement` (the contract table).
+8. Scroll down to **Proposed classes**. COA read these classes in the contracts. A language model names them, so the list changes from one run to the next. Runs gave 4 to 7 classes, for example `Agreement` (Grounded), `ContractType`, `Product`, `Supplier` and `Buyer`. Other runs also had `Party` or `PaymentTerm`. Not every run has a class `Supplier`. **Grounded** means the class matches a class that COA already knows from the tables, for example `Agreement` (the contract table).
 9. Choose the round button in the row **Agreement**. The panel on the right shows its description ("a contractual arrangement classified by a Contract Type and involving two or more parties"), the table it is grounded to, and its business vocabulary. The description can be empty. If your list has a class **PaymentTerm**, choose it instead: its description says when and how payment is made.
 
 ![The proposed classes, and the class PaymentTerm found in the contracts](/static/images/lab9-04-paymentterm.png)
 
-10. Choose **Accept proposal**. Wait until the status says **Accepted** and "Merged into ontology". This takes 1 to 3 minutes.
+10. Choose **Accept proposal**. Wait until the status says **Accepted** and "Merged into ontology". This takes about 1 minute. To leave the proposal page, use **Induction** in the left menu from another page: the breadcrumb and **Back** do not leave an accepted proposal.
 
 ## Part 3: link the documents to the tables
 
@@ -99,7 +99,7 @@ The ontology now has two halves: the table classes from Part 1 and the document 
 
 ![The bridge between documents and tables](/static/images/lab9-05-bridge-dialog.png)
 
-3. Wait about 2 minutes. The proposal opens. It changes 5 to 7 table classes, for example `dim_calendar`, `dim_contract`, `dim_supplier`, `fact_order` and `gold_spend`. If the page shows `BridgeLLMError` with `ServiceUnavailableException`, Amazon Bedrock was busy: wait a minute and start the induction again.
+3. Wait about 2 to 3 minutes. The proposal opens. It changes 5 to 7 table classes, for example `dim_calendar`, `dim_contract`, `dim_supplier`, `fact_order` and `gold_spend`. If the page shows `BridgeLLMError` with `ServiceUnavailableException`, Amazon Bedrock was busy: wait a minute and start the induction again.
 4. Choose the round button in the row **dim_contract**. On the right, **Grounded to** names the contract class of the documents, here `Agreement` (close match): a row of the contract table is the same thing as a contract in the PDFs. **Business vocabulary** adds the words of the documents, for example agreement, as synonyms of the contract table.
 
 ![dim_contract linked to the contracts in the documents](/static/images/lab9-06-bridge-contract.png)
@@ -117,7 +117,7 @@ The ontology now has two halves: the table classes from Part 1 and the document 
 
 ## Part 4: ask the Playground
 
-1. Stay signed in as the steward. The Playground answers the steward. The analyst gets "Access denied" there, and asks the agent in Part 5.
+1. Stay signed in as the steward. In Part 5 the analyst asks the agent in the web app.
 2. Under **Serve**, choose **Playground**, then **New chat** (the Playground keeps older chats). **Standard** is selected. Paste this question and choose the send button:
 
 :code[Which suppliers offer an early payment discount, and how much did we spend with them?]{showCopyAction=true}
@@ -140,7 +140,7 @@ The Playground answers one question with one strategy. Here it found the documen
 
 ![The agent joins documents and tables on supplier names](/static/images/lab9-09-agent-by-supplier.png)
 
-4. Look at the column **Total Spend (USD)**. Several rows say "not found in spend data" or stay empty (in our runs: BROOK HILL EQUIPMENT, Amber Ledge Services, Lynx Trail Logistics, and in one run 8 of 10 rows). Two rows of Shale Brook Networks Inc. are added into one number ($35,130,778), and River Point Manufacturing Company shows $44,990,293, the spend of all its contracts, not of the contract with the discount. A join on names misses some rows and mixes up others. The answer changes from one run to the next, the problem stays.
+4. Look at the column **Total Spend (USD)**. Several rows say "not found in spend data" or stay empty (in our runs: BROOK HILL EQUIPMENT, Amber Ledge Services, Lynx Trail Logistics, and in one run 8 of 10 rows). Two rows of Shale Brook Networks Inc. are added into one number ($35,130,778), and River Point Manufacturing Company can show $44,990,293 (the spend of all its contracts, not of the contract with the discount) or "not found". A join on names misses some rows and mixes up others. The answer changes from one run to the next, the problem stays.
 
 ## Part 6: ask the agent by contract
 
@@ -156,7 +156,7 @@ The Playground answers one question with one strategy. Here it found the documen
 
 | Contract | Supplier | Part 5 (join on names) | Part 6 (join on contract number) |
 |---|---|---|---|
-| 1-13-70-01A | River Point Manufacturing Company | $44,990,293 (all its contracts) | $28,035,944 |
+| 1-13-70-01A | River Point Manufacturing Company | $44,990,293 (all its contracts) in some runs, "not found" in others | $28,035,944 |
 | B27164 | BROOK HILL EQUIPMENT | not found in spend data | $11,803,677 |
 | 1-12-23-14 | Amber Ledge Services | not found in spend data | $9,039,475 |
 | 5-13-89-15 | Lynx Trail Logistics | not found in spend data | $23,707,856 |
@@ -189,4 +189,5 @@ Steps run: Part 1 steps 1-3; Part 2 steps 1-10; Part 3 steps 1-6; Part 4 steps 1
 Numbers seen: 8 table classes in the graph. Document proposal at about 1 minute: 5 classes (Agreement Grounded, ContractType Ambiguous, Party Grounded, Product Novel, Supplier Grounded), accepted and merged in about 1 minute. Bridge at about 1.5 minutes: 6 table classes (dim_calendar, dim_category, dim_contract, dim_supplier, fact_order, gold_spend), dim_contract close match Agreement, dim_supplier close match Supplier, accepted and merged. Playground: Tier 3 Knowledge Retrieval, Confidence Medium, table of 5 contract files with 2% or 1% discount, no spend figures. Agent by supplier: 10 suppliers, 4 "not found in spend data", River Point Manufacturing Company $44,990,293, SLATE SPRING ASSOCIATES $12,278,505, Shale Brook Networks Inc. $35,130,778 combined, Hollow Arch Networks, Inc. $15,076,549, "joined manually on supplier name". Agent by contract: 10 contracts, "joined on contract number", B27161 $12,268,505, B27164 $11,803,677, 1-11-70-04Q $8,450,054, 7-08-70-13 $16,747,669, 1-12-65-65-01-E $11,168,964, 1-13-70-01A $28,035,944, 7-14-70-04 $18,353,255, 1-12-23-14 $9,039,475, 5-13-89-15 $23,707,856, 7-12-23-15-05 $15,076,163 (same numbers as the earlier run).
 Differences found: (1) After you choose the strategy Unstructured, the field Grounding ontologies is empty, so Procurement induction must be chosen by hand (the old text said it is pre-selected). (2) The document proposal had no class PaymentTerm this time (5 classes), so step 9 uses Agreement. (3) The waits are 1 to 2 minutes, not 5. (4) The bridge changed 6 table classes. (5) The Playground answer is a table of 5 contract files and says it has no spend figures. (6) The agent by supplier gave 4 "not found" suppliers, not 3. (7) Supplier names are the fictitious ones. NOT tested: the sums by contract number against Athena (not run in this pass; the numbers equal the earlier run).
 Screenshots retaken during this run: static/images/lab9-01 to lab9-10 (1440 px wide; the web app screenshots are scrolled to the table).
+2026-12-16 run (Workshop Studio test event, participant role, policy v2): Part 2 waits are under 1 minute (proposal) and 2 to 3 minutes (bridge); classes can differ between runs (this run: Agreement, Buyer, ContractType, Product, Supplier); River Point may be "not found" in Part 5; navigation note added.
 -->

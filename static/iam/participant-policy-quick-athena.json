@@ -1,0 +1,111 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AmazonQuickRead",
+      "Effect": "Allow",
+      "Action": [
+        "quicksight:Describe*",
+        "quicksight:List*",
+        "quicksight:Search*",
+        "quicksight:Get*",
+        "quicksight:BatchGet*",
+        "quicksight:PassDataSet",
+        "quicksight:PassDataSource"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AmazonQuickLabsWriteInThisAccount",
+      "Effect": "Allow",
+      "Action": [
+        "quicksight:CreateDataSet",
+        "quicksight:UpdateDataSet",
+        "quicksight:DeleteDataSet",
+        "quicksight:UpdateDataSetPermissions",
+        "quicksight:CreateIngestion",
+        "quicksight:CancelIngestion",
+        "quicksight:CreateDataSource",
+        "quicksight:UpdateDataSource",
+        "quicksight:DeleteDataSource",
+        "quicksight:UpdateDataSourcePermissions",
+        "quicksight:CreateTopic",
+        "quicksight:UpdateTopic",
+        "quicksight:DeleteTopic",
+        "quicksight:UpdateTopicPermissions",
+        "quicksight:CreateAnalysis",
+        "quicksight:UpdateAnalysis",
+        "quicksight:DeleteAnalysis",
+        "quicksight:CreateDashboard",
+        "quicksight:UpdateDashboard",
+        "quicksight:DeleteDashboard",
+        "quicksight:UpdateDashboardPublishedVersion",
+        "quicksight:CreateAgent",
+        "quicksight:UpdateAgent",
+        "quicksight:DeleteAgent",
+        "quicksight:UpdateAgentPermissions",
+        "quicksight:CreateSpace",
+        "quicksight:UpdateSpace",
+        "quicksight:DeleteSpace",
+        "quicksight:UpdateSpaceResources",
+        "quicksight:UpdateSpacePermissions",
+        "quicksight:CreateFlow",
+        "quicksight:UpdateFlow",
+        "quicksight:DeleteFlow",
+        "quicksight:UpdateFlowPermissions",
+        "quicksight:StartAutomationJob",
+        "quicksight:CreateActionConnector",
+        "quicksight:UpdateActionConnector",
+        "quicksight:DeleteActionConnector",
+        "quicksight:UpdateActionConnectorPermissions"
+      ],
+      "Resource": "arn:aws:quicksight:*:{{.AccountId}}:*"
+    },
+    {
+      "Sid": "AthenaRunQueriesInWorkshopWorkgroups",
+      "Effect": "Allow",
+      "Action": [
+        "athena:StartQueryExecution",
+        "athena:StopQueryExecution",
+        "athena:GetQueryExecution",
+        "athena:GetQueryResults",
+        "athena:GetQueryResultsStream",
+        "athena:GetQueryRuntimeStatistics",
+        "athena:BatchGetQueryExecution",
+        "athena:ListQueryExecutions",
+        "athena:GetWorkGroup",
+        "athena:CreateNamedQuery",
+        "athena:GetNamedQuery",
+        "athena:BatchGetNamedQuery",
+        "athena:ListNamedQueries",
+        "athena:DeleteNamedQuery"
+      ],
+      "Resource": [
+        "arn:aws:athena:us-east-1:{{.AccountId}}:workgroup/primary",
+        "arn:aws:athena:us-east-1:{{.AccountId}}:workgroup/procurement-*"
+      ]
+    },
+    {
+      "Sid": "AthenaReadCatalog",
+      "Effect": "Allow",
+      "Action": [
+        "athena:GetDataCatalog",
+        "athena:ListDatabases",
+        "athena:GetDatabase",
+        "athena:ListTableMetadata",
+        "athena:GetTableMetadata"
+      ],
+      "Resource": "arn:aws:athena:us-east-1:{{.AccountId}}:datacatalog/*"
+    },
+    {
+      "Sid": "AthenaLists",
+      "Effect": "Allow",
+      "Action": [
+        "athena:ListWorkGroups",
+        "athena:ListDataCatalogs",
+        "athena:ListEngineVersions"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

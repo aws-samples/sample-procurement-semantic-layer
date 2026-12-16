@@ -39,12 +39,12 @@ weight: 40
    Each time I run it: ask the Procurement analytics topic for the 10 suppliers with the largest invoice amount above the purchase order amount (price variance), with invoice count and amount over PO per supplier. Flag every supplier whose amount over PO is above 100000 USD. Then write a short summary of the flagged suppliers for the procurement manager.
    :::
 
-3. Wait 30 seconds to 2 minutes. Quick says that it built a flow called Supplier price variance review, and opens the flow in a tab next to the chat. It shows 3 steps (in our run: get the top 10 suppliers by price variance, flag the suppliers over the threshold, write a summary for the manager), with one input and three or four outputs. The step names change from run to run.
+3. Wait 30 seconds to 2 minutes. Quick says that it built a flow and gives it a name, for example Supplier price variance review or Supplier overbilling review (the name changes between runs). It opens the flow in a tab next to the chat. It shows 3 steps (in our run: get the top 10 suppliers by price variance, flag the suppliers over the threshold, write a summary for the manager), with one input and three or four outputs. The step names change from run to run.
 
 ![The flow that Quick built from the sentence](/static/images/lab11-01-flow-built.png)
 
 ## Part 2: run the flow
-1. Under **What next?** in the chat, choose **Run the flow** (or **Run** at the top right of the flow). A form "Provide input values" shows **Flag threshold usd (optional)**, already set to 100000. Leave it as it is and choose **Start**.
+1. Start the run with **Run** at the top right of the flow tab, or with the suggestion under **What next?** in the chat (for example **Run it now** or **Run the flow**). Do not use **Run** in the **Flows** list: it opens a chat that asks for the threshold, and the form does not show. The form "Provide input values" shows a threshold field, for example **Flag threshold (optional)** or **Threshold usd**, already set to 100000. Leave it as it is and choose **Start**.
 2. Wait 30 to 70 seconds. The chat shows **Run completed** and the flow tab shows **Completed**. Result in our runs: all 10 suppliers flagged, about $1.3 to $1.6 million over PO in total, with Glade Trail Equipment and SLATE FERRY SYSTEMS INC at the top. The numbers differ between runs.
 
 ![The result of the flow run](/static/images/lab11-02-flow-result.png)
@@ -60,7 +60,7 @@ The flow compares invoice lines with the PO amounts that the dataset already hol
    Create an agent named Spend Analyst. It answers questions about procurement spend, price variance and supplier counts using only the Procurement analytics topic, and always states which business rule it used.
    :::
 
-3. Quick shows a draft and asks one or two questions. The questions change from run to run. Answer them like this:
+3. Quick shows a draft. It may ask one or two questions first, or it may show the draft directly. If it asks questions, answer them like this:
 
    | If Quick asks | Choose |
    |---|---|
@@ -70,7 +70,7 @@ The flow compares invoice lines with the PO amounts that the dataset already hol
    | How to handle business rules | **Use only the topic's own rules (recommended)** |
    | Create it as drafted, or wait to attach a space | **Create it as drafted** |
 
-   If Quick asks something else, type this and press Enter:
+   If Quick shows the draft without questions, or asks something else, type this and press Enter:
 
    :code[Create it as drafted.]{showCopyAction=true}
 
@@ -99,7 +99,7 @@ The flow compares invoice lines with the PO amounts that the dataset already hol
 What to expect. In our runs Quick asked the agents one after the other ("I'll start with Spend Analyst, since the policy question depends on which suppliers it finds"), not at the same time. The answer can end with a **Next step?** box (for example **Check each invoice**). You do not need to choose: the lab ends here. It also said that it had sent figures to the second agent before the first had replied. Wording, order and counts differ between runs (the flow counted 497 invoices for Glade Trail Equipment, the agent chat 558 lines).
 
 ## Part 4: Undo
-1. In the left menu, choose **Customize**, **Flows**. At the end of the row "Supplier price variance review" choose the actions menu, then **Delete**, then **Delete** to confirm.
+1. In the left menu, choose **Customize**, **Flows**. At the end of the row of the flow you created in Part 1 choose the actions menu, then **Delete**, then **Delete** to confirm.
 2. Choose **Agents**. For **Spend Analyst** and then **Payment Policy Advisor**, choose **Agent actions** at the end of the row, then **Delete**, then **Delete**.
 3. The conversations stay in **Recents**. They change no data.
 
@@ -112,5 +112,6 @@ What to expect. In our runs Quick asked the agents one after the other ("I'll st
 Tested on: 2026-11-29 16:08 to 17:02 UTC, Team 1 of a Workshop Studio test event, WSParticipantRole/Participant, us-east-1.
 Steps run as written (after the text fixes): Parts 1 to 4. Flow built in about 35 s, run 32 s. The agents took about 2.3 min to answer. Quick printed a raw tool message into the chat for each agent (known behavior of this release). After Undo the Flows page shows "No flows yet" and Agents lists only the default Quick agent.
 Not tested: publishing and sharing the flow, schedules, a second user.
-2026-12-04 run (event own tests 9b, participant role, about 13:20-13:50 UTC): Parts 1 to 4 as written. Differences fixed: Customize opens on Discover; Create with AI opens chat 'Create a new flow' with an ideas card; flow built in about 2 min (13:23:51 to about 13:25:50), 3 steps (Get top 10 suppliers by price variance, Flag suppliers over threshold, Summarize flagged suppliers); 'What next?' offers 'Run the flow' (not 'Do a test run'); the form field is prefilled 100000; run 29 s, 10 flagged, about $1.33M, Glade Trail Equipment $210,686 and SLATE FERRY SYSTEMS INC $156,690 first; Quick said lines under PO are netted off. Spend Analyst: Quick asked 'How should the agent get to the Procurement analytics topic?' (chose Create the agent without data access for now) and 'When a question has no date range' (Answer for all time and say so); 'publish' worked with no Allow box. Payment Policy Advisor published in one go. Combined chat in about 2 min: Started agents, both Completed, sections 'From Spend Analyst' (Glade Trail, SLATE FERRY, MOSS RUN) and 'From Payment Policy Advisor' (rules per invoice, not per supplier total), ended with 'Next step?'. Screenshots lab11-01 and lab11-03 retaken; lab11-02 kept (same screen). Undo: 'No flows yet', only the default Quick agent, Spaces 'No spaces yet'.
+2026-12-04 run (Workshop Studio test event, participant role, about 13:20-13:50 UTC): Parts 1 to 4 as written. Differences fixed: Customize opens on Discover; Create with AI opens chat 'Create a new flow' with an ideas card; flow built in about 2 min (13:23:51 to about 13:25:50), 3 steps (Get top 10 suppliers by price variance, Flag suppliers over threshold, Summarize flagged suppliers); 'What next?' offers 'Run the flow' (not 'Do a test run'); the form field is prefilled 100000; run 29 s, 10 flagged, about $1.33M, Glade Trail Equipment $210,686 and SLATE FERRY SYSTEMS INC $156,690 first; Quick said lines under PO are netted off. Spend Analyst: Quick asked 'How should the agent get to the Procurement analytics topic?' (chose Create the agent without data access for now) and 'When a question has no date range' (Answer for all time and say so); 'publish' worked with no Allow box. Payment Policy Advisor published in one go. Combined chat in about 2 min: Started agents, both Completed, sections 'From Spend Analyst' (Glade Trail, SLATE FERRY, MOSS RUN) and 'From Payment Policy Advisor' (rules per invoice, not per supplier total), ended with 'Next step?'. Screenshots lab11-01 and lab11-03 retaken; lab11-02 kept (same screen). Undo: 'No flows yet', only the default Quick agent, Spaces 'No spaces yet'.
+2026-12-16 run (Workshop Studio test event, participant role, policy v2): Part 2 says to start with Run on the flow tab (Run in the Flows list opens a chat that asks for the threshold); suggestion and field names are examples; Part 3 step 3 covers the draft shown without questions.
 -->

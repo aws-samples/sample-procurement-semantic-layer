@@ -78,7 +78,7 @@ Nothing else. This lab does not change anything, so there is no setup.
 :code[Which suppliers are paid later than the payment terms written in their contract documents?]{showCopyAction=true}
 
 3. Wait about 1 to 2 minutes. The agent calls several tools in turn.
-4. The first line of the answer is "17 out of 20 contracts with documented (or verified) payment terms are being paid late". Below it is a table with the columns **Contract**, **Supplier**, **Terms (days)**, **Avg days to pay** and **Status**.
+4. The answer says that 17 out of 20 contracts with documented (or verified) payment terms are being paid late. The line can come first or at the end, under **Key findings**. The answer also has a table with the columns **Contract**, **Supplier**, **Terms (days)**, **Avg days to pay** and **Status**.
 
 ![Web app: 17 of 20 contracts are late](/static/images/lab8-03-web-answer.png)
 
@@ -98,7 +98,7 @@ Nothing else. This lab does not change anything, so there is no setup.
 
 :code[What are the payment terms in contract 1-12-23-14?]{showCopyAction=true}
 
-2. The answer shows the terms from the file `contract_1-12-23-14.pdf`: the supplier is Amber Ledge Services, the contract type is Statewide Contract (2013-12-04 to 2015-11-18), the standard payment terms are Net 15 (15 days from the invoice date), the early payment discount is 2% if paid within 10 days, and the late payment penalty is interest of 1% per month. The tool used is `rag_retrieval`.
+2. The answer shows the terms from the file `contract_1-12-23-14.pdf`: the supplier is Amber Ledge Services, the contract runs from 2013-12-04 to 2015-11-18, the standard payment terms are Net 15 (15 days from the invoice date), the early payment discount is 2% if paid within 10 days, and the late payment penalty is interest of 1% per month. The tool used is `rag_retrieval`.
 
 ![Web app: the terms of contract 1-12-23-14](/static/images/lab8-04-web-contract-terms.png)
 
@@ -128,4 +128,5 @@ Steps run: Part 1 steps 1-7, Part 2 steps 1-6, Part 3 steps 1-3. All ok.
 Numbers seen: Standard: Tier 2, Confidence Medium, Cedar allow, SQL Firewall ok, "Showing 50 of 10000 rows", 16 seconds. Deep Reasoning: 15 supplier names, 10 with a contract and its terms, 5 "no corresponding contract document was found", 11 sources cited. Web app: 17 of 20 late, 3 OK, Amber Ledge Services 1-12-23-14 15 / 53.2 / +38.2, Alder Bend Networks STPD-MA-1311-01 30 / 33.5 / +3.5, Clover Wood Media 1-14-23-23 A - G 60 / 39.9 OK. Tools rag_retrieval, query, compare_terms. Contract 1-12-23-14 (contract_1-12-23-14.pdf): Net 15, 2% discount within 10 days, 1% per month, Statewide Contract 2013-12-04 to 2015-11-18.
 Differences found: the supplier names changed (old text had real names). The Deep Reasoning answer found 10 contracts this time, not 2 or 3, and listed 15 names, not 20; the text now describes the range. The Part 3 answer also shows the contract type and period. Numbers per contract are the same as in the earlier run.
 Screenshots retaken during this run: static/images/lab8-01 to lab8-04 (1440 px wide; the web app table screenshot is scrolled to the table).
+2026-12-16 run (Workshop Studio test event, participant role, policy v2): Part 2 step 4 notes the 17 of 20 line can sit under Key findings; Part 3 no longer names a Statewide Contract label.
 -->

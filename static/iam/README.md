@@ -1,13 +1,13 @@
 # Participant policy (security note)
 
-`participant-policy.json` is the IAM policy of the participant role in AWS Workshop Studio. Workshop Studio attaches it only in the temporary AWS accounts it creates for an event, and deletes those accounts after the event. Do not attach this policy to a role in a production account.
+`participant-policy.json` and `participant-policy-quick-athena.json` are the IAM policies of the participant role in AWS Workshop Studio. They are two files because one IAM managed policy can hold at most 6,144 characters. Workshop Studio attaches it only in the temporary AWS accounts it creates for an event, and deletes those accounts after the event. Do not attach this policy to a role in a production account.
 
-Why some statements are broad:
+How the statements are scoped:
 
-- `quicksight:*` on `*`: Labs 1, 2, 3 and 11 use the Amazon Quick console as an author (chat, Topics, datasets, dashboards, file upload, flows and agents). The Quick console calls a large and changing set of actions, so a list of single actions breaks the labs when the console changes.
-- `athena:*` on `*`: Lab 4 uses the Athena query editor, which lists workgroups, catalogs and databases and runs queries.
-- Glue data quality and glossary write actions on `*`: Lab 4 creates, changes and deletes data quality rulesets and evaluation configurations, and Lab 10 creates glossaries and terms, in the console. Glue table create and delete are scoped to the `procurement_*` databases.
+- Amazon Quick: read actions (`Describe*`, `List*`, `Search*`, `Get*`) on `*`. Write actions are a list of single actions for datasets, data sources, ingestions, topics, analyses, dashboards, spaces, flows, agents and action connectors, on resources of this account only. User, group, namespace, account and IAM policy assignment actions are not allowed.
+- Amazon Athena: queries run only in the workgroups `primary` and `procurement-*`. Catalog reads are on the data catalogs of this account. Workgroup and data catalog create, change and delete are not allowed.
+- AWS Glue: read actions on `*`. Data quality write actions on resources of this account only. Glossary and asset write actions (Lab 10) are on `*`, because these Glue actions have no resource types in IAM. Table create and delete are scoped to the `procurement_*` databases.
 
-IAM write actions are limited to the one Lab 4 role `procurement-lt-dq-config` (create it, set its policies, pass it to AWS Glue) and to the AWS Resource Explorer service-linked role. The participant cannot create IAM users or access keys.
+IAM write actions are limited to the one Lab 4 role `procurement-lt-dq-config` (create it, attach only `AWSGlueServiceRole` and `AmazonS3FullAccess`, set its inline policy, pass it only to AWS Glue) and to the AWS Resource Explorer service-linked role. The participant cannot create IAM users or access keys.
 
-To reuse the labs outside Workshop Studio, scope these statements to the workshop resources (the `procurement-*` Athena workgroups, the `procurement_*` Glue databases and tables, and the workshop Quick assets) before you attach the policy.
+The policy was checked with IAM Access Analyzer (no findings) and with every step of Labs 1, 2, 3, 4, 10 and 11 run in the console as a role that has only this policy.

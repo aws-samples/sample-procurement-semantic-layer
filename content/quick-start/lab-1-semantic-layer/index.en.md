@@ -117,7 +117,7 @@ sequenceDiagram
 
 ## Part 3: compare
 
-Results of our run on 26 November 2026. Chat wording changes between runs. In this run the headline numbers were the same in both Topics, except the average unit price. The difference is in the definitions: without the semantic layer, chat said each time that the data has no definition and that it chose one itself.
+Results of our run on 26 November 2026. Chat wording changes between runs. In this run the numbers were the same in both Topics, except the average unit price. For overbilling, both Topics gave the same two figures, and chat can lead with either one. The difference is in the definitions: without the semantic layer, chat said each time that the data has no definition and that it chose one itself.
 
 | Question | Without semantic layer | With semantic layer |
 |---|---|---|
@@ -148,7 +148,7 @@ What others measured. Public benchmarks show the same pattern on larger data. In
 
 1. In the left menu, choose **More**, then **Data**, then the tab **Datasets**. Choose **Procurement spend**. The page shows the dataset description at the top and a description for each column (for example, `fiscal_year`: "Fiscal year July-June").
 
-![Dataset description and column descriptions](/static/images/lab1-dataset-columns.png)
+![Procurement spend dataset summary page with the Columns list showing names, types and descriptions, plus Refresh status and the Edit dataset button](/static/images/lab1-dataset-columns.png)
 
 2. Go back to **Data**, choose the tab **Topics**, and choose **Procurement analytics**. Choose the tab **Custom instructions**. The metric definitions and business rules are written here: "cancelled invoices are never spend" and "Fiscal years run July to June (FY2015 = Jul 2014 - Jun 2015)".
 

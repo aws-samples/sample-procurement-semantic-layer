@@ -293,6 +293,17 @@ The ETL is 7 SQL `MERGE` statements, one per table, run by Athena on Apache Iceb
 
 Use an AWS Glue ETL job when the data needs heavy transforms, many sources, or very large volumes.
 
+## Design choices for this demo
+
+This workshop is a demo, so it is not built for production availability.
+
+- **One Region.** Everything runs in US East (N. Virginia), `us-east-1`, where Amazon Quick and the Context Ontology Accelerator (COA) are deployed.
+- **One NAT gateway.** COA's network spans two Availability Zones but has one [NAT gateway](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html). If that zone fails, COA tasks in the private subnets lose outbound internet access.
+- **One task per COA service.** Each COA service on Amazon ECS runs one task by default.
+- **Amazon Neptune sizing.** COA uses one `db.r8g.large` instance by default.
+
+For production, use one NAT gateway per Availability Zone, or VPC endpoints for AWS services, run more than one task per service, size Neptune for your data, and plan a second Region for recovery. The [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) describes these practices.
+
 ## References
 
 - [Amazon Quick: Topics](https://docs.aws.amazon.com/quick/latest/userguide/topics.html)

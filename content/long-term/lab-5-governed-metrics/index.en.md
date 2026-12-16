@@ -61,13 +61,13 @@ sequenceDiagram
 
 4. The home page opens. The top bar says **Namespace: Procurement**. The workshop has one namespace, and it is already selected.
 
-![COA home page after sign-in](/static/images/lab5-01-home.png)
+![Context Ontology Accelerator home page for the Procurement namespace, with the left navigation menu, the How it works section and the View namespaces button](/static/images/lab5-01-home.png)
 
 ## Part 1: see the governed metrics
 
 1. In the left menu, under **Ontology**, choose **Metrics**. The page title says **Metrics (10)**.
 
-![The list of 10 metrics](/static/images/lab5-02-metrics.png)
+![Metrics page listing the 10 governed metrics, such as spend, invoice_count and days_to_pay, with the Import OSI, Export OSI and Create metric buttons](/static/images/lab5-02-metrics.png)
 
 2. Choose **spend** in the column **Name**.
 3. Read the page. The **Description** says "Total invoiced spend in USD, excluding cancelled invoices." Under **Expressions**, the SQL is fixed: it sums the column `spend_amount` of the Gold view `gold_spend`. Under **AI Context**, the **Synonyms** are the words that also reach this metric: total spend, cost, expenditure, amount spent. The word "spend" is listed twice, because of how the sample data was loaded. It does no harm.
@@ -181,4 +181,5 @@ Steps run as written: Before you start 1-4, Part 1 steps 1-3, Part 2 steps 1-5, 
 Numbers seen: Metrics (10). spend: 3.8063794042399445E9, Tier 1, "Deterministic metric: spend", "Resolved to spend (name, confidence 1)". Spend in 2014: 2.0639188269600322E9 (Tier 2, confidence 0.8, tables gold_spend). Paid invoices: 3.398682843279993E9 (Tier 2, Medium, "No matching metric", fact_invoice, invoice_status = 'Paid'). Total invoice amount: 114978 (Tier 1, "Fuzzy metric near-match: invoice_count (similarity 0.89)"). Each answer took 6 to 14 seconds.
 Differences found: none in the steps or numbers. The generated SQL of Part 3 and Part 4 is worded differently from run to run (COALESCE added), which the text already says. The supplier names changed to fictitious names, but this lab shows no supplier name.
 Screenshots retaken during this run: static/images/lab5-01-home.png to lab5-07-invoice-amount.png (1440 px wide; no account ID visible).
+2026-12-16 run (Workshop Studio test event, participant role, policy v2): passed; the image description now names the View namespaces button of the home page.
 -->

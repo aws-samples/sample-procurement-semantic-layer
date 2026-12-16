@@ -89,18 +89,6 @@ Three things to know:
 
 You can also use your own laptop. It needs Python 3.12, AWS CLI v2, git and make, and credentials for an administrator role (`AWS_PROFILE`).
 
-## Check your account first (preflight)
-
-Run this once in a new account, before any deploy. It only reads. It checks the sign-in role, Lake Formation, the Quick subscription and users, the Bedrock models, the service quotas that stop COA on new accounts, and your laptop tools. Each FAIL prints the command that fixes it.
-
-```
-AWS_PROFILE=<profile> python preflight/preflight.py
-```
-
-In CloudShell, run `python3.12 preflight/preflight.py` (no `AWS_PROFILE` needed).
-
-On a brand-new account the usual fails are: the role is not a Lake Formation administrator (fix: `python preflight/preflight.py --add-lf-admin`), and no Quick subscription yet. Run it again until it shows no FAIL.
-
 ## Run it by hand
 
 ```
@@ -113,15 +101,13 @@ make deploy
 
 In CloudShell, skip `AWS_PROFILE`, use `python3.12 -m pip install --user -r requirements.txt`, and run `make deploy PY=python3.12`.
 
-The preflight prints your Quick user name. `QUICK_OWNERS` takes several names, separated by commas.
+`QUICK_OWNERS` takes several Quick user names, separated by commas. The Quick user name is `RoleName/SessionName`, as shown at the top right of the AWS console.
 
 ## Long-term: deploy in your account
 
 Run these steps in order, in your own AWS account (R21), Region `us-east-1`. Each script can run again safely. Box numbers refer to the [long-term architecture](../content/architecture/index.en.md#long-term-architecture-extends-day-0).
 
 ### Before you start
-
-Run `python preflight/preflight.py` first. It checks every row of this table that a script can check.
 
 | Need | Why |
 |---|---|
@@ -156,7 +142,7 @@ Install `bedrock-agentcore-starter-toolkit` in its own `pip install` command, af
 | 16 | Test in Quick: ask flows A, B and D in the chat agent **Procurement assistant** | Quick chat | 5 min |
 | 17 | [Glue Data Catalog data quality monitoring](https://docs.aws.amazon.com/glue/latest/dg/data-quality-catalog-monitoring.html) of the Silver tables (optional, [Lab 4](../content/long-term/lab-4-data-quality/index.en.md)) | Done in the AWS console as the steps of Lab 4. Nothing to run here | 20 min |
 
-**Plan for a short-lived account (for example 72 hours).** The times in the table add up to about 2 hours 40 minutes, and 90 minutes of that is COA's own deploy in AWS CodeBuild, which needs no attention. Start with the preflight. Step 5 needs only step 4 before it, so start COA early (steps 4 and 5) and do Day 0 (`make deploy`) and steps 1 to 3 while it builds. Step 17 (Lab 4) is optional and needs only the data lake (step 2).
+**Plan for a short-lived account (for example 72 hours).** The times in the table add up to about 2 hours 40 minutes, and 90 minutes of that is COA's own deploy in AWS CodeBuild, which needs no attention. Step 5 needs only step 4 before it, so start COA early (steps 4 and 5) and do Day 0 (`make deploy`) and steps 1 to 3 while it builds. Step 17 (Lab 4) is optional and needs only the data lake (step 2).
 
 For step 5, the role `coa-deploy-codebuild` needs a trust policy for `codebuild.amazonaws.com` (with an `aws:SourceAccount` condition for your account) and the `AdministratorAccess` policy. COA's deploy creates IAM roles, VPCs and container images.
 

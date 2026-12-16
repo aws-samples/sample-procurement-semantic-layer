@@ -55,7 +55,7 @@ sequenceDiagram
 
 3. If a window **Welcome to AWS CloudShell** opens, choose **Close**. If a tip box covers the page, press Esc. Wait until the terminal shows the prompt `~ $`.
 
-   ![CloudShell open, with the prompt](/static/images/lab10-02-cloudshell-prompt.png)
+   ![CloudShell window open in us-east-1 with an empty terminal prompt, ready for the commands](/static/images/lab10-02-cloudshell-prompt.png)
 
 4. To paste into the terminal, press Ctrl+Shift+V (Command+V on a Mac). The terminal keeps the variables you set (`$G`, `$T1`...) until you close it. If CloudShell restarts, the Undo explains how to find the IDs again.
 5. Turn on Glue auto-discovery. Without it the catalog has no assets, and Part 2 fails with `EntityNotFoundException` ("Asset not found"). Open the AWS Glue console, then **Search** (under **Data Catalog**): [AWS Glue console](https://us-east-1.console.aws.amazon.com/glue/home?region=us-east-1). If the page shows **Enable auto-discovery**, auto-discovery is off. **Write down that it was off**: the Undo turns it off again. Choose **Enable auto-discovery**. The page then lists the assets of the account, with **Auto-discovery enabled** at the top right. If it already says **Auto-discovery enabled**, go on.
@@ -154,7 +154,7 @@ A term can be attached to a whole table or view, and to one column of it. Each c
 1. Search with a business question. The command returns up to five best matches, with the Glue database in the ARN:
 
    :::code{showCopyAction=true showLineNumbers=false}
-   aws glue search-assets --search-text "Maverick spend" --max-results 5 --query "Items[].[AssetName,Id]" --output text
+   aws glue search-assets --search-text "Maverick spend" --max-results 5 --query "Items[].[Name,Id]" --output text
    :::
 
    ![The best matches of the search](/static/images/lab10-05-search-result.png)
@@ -164,7 +164,7 @@ A term can be attached to a whole table or view, and to one column of it. Each c
 2. Try a question with words that no table name contains:
 
    :::code{showCopyAction=true showLineNumbers=false}
-   aws glue search-assets --search-text "Large invoice" --max-results 5 --query "Items[].[AssetName,Id]" --output text
+   aws glue search-assets --search-text "Large invoice" --max-results 5 --query "Items[].[Name,Id]" --output text
    :::
 
    In our run `gold_spend` of `procurement_gold` was among the five results. Questions such as "spend outside contracts" or "difference between invoiced and ordered price" return the invoice tables, but not always the one that carries the term. Semantic search ranks by overall similarity. It is a good start, not a proof.
@@ -172,16 +172,12 @@ A term can be attached to a whole table or view, and to one column of it. Each c
 3. For an exact answer, filter on the term. This returns the assets that carry **Maverick spend**, and nothing else:
 
    :::code{showCopyAction=true showLineNumbers=false}
-   aws glue search-assets --filter-clause '{"AttributeFilter":{"Attribute":"glossaryTerms","Operator":"equals","Value":{"StringValue":"'$T1'"}}}' --query "Items[].Id" --output text
+   aws glue search-assets --filter-clause '{"AttributeFilter":{"Attribute":"glossaryTerms","Comparator":"EQUALS","Value":{"StringValue":"'$T1'"}}}' --query "Items[].Id" --output text
    :::
 
    The output has the ARNs of `procurement_silver/fact_invoice` and `procurement_gold/gold_spend`.
 
-   If the command answers `Unknown parameter in FilterClause.AttributeFilter: "Operator"`, your terminal runs a newer AWS CLI (for example one installed in your home folder in Lab 12). The newer CLI spells the filter differently, and it shows the asset name as `Name` instead of `AssetName`. Use this command instead:
-
-   :::code{showCopyAction=true showLineNumbers=false}
-   aws glue search-assets --filter-clause '{"AttributeFilter":{"Attribute":"glossaryTerms","Comparator":"EQUALS","Value":{"StringValue":"'$T1'"}}}' --query "Items[].Id" --output text
-   :::
+   Note: AWS CLI 2.41.x in an older CloudShell expects `"Operator":"equals"` instead of `"Comparator":"EQUALS"`, and shows the asset name as `AssetName` instead of `Name`. If the command answers `Unknown parameter in FilterClause.AttributeFilter: "Comparator"`, use those two words.
 
    ![Only the assets that carry the term](/static/images/lab10-06-term-filter.png)
 
@@ -226,10 +222,11 @@ A term can be attached to a whole table or view, and to one column of it. Each c
 Source: [Getting started with business context](https://docs.aws.amazon.com/glue/latest/dg/catalog-business-context-getting-started.html).
 
 <!-- Test record
-Regression 2026-12-04, Workshop Studio event 'own tests 9' Team 1, participant role (WSParticipantRole/Participant), us-east-1: Part 1 passed; Part 2 failed with EntityNotFoundException 'Asset not found' because Glue auto-discovery was OPTED_OUT (new account, nothing turned it on). After Enable auto-discovery (console, as participant) gold_spend was an asset about 2 minutes later; Parts 2 and 3 and the Undo passed. With CloudShell CLI 2.41.1 the Operator filter works; with CLI 2.43.2 it fails (Comparator EQUALS, Name). Console Enable and Disable auto-discovery run as participant; the S3 Tables catalog warning (glue:CreateCatalog denied) does not block the lab.
+Regression 2026-12-04, Workshop Studio test event, participant role (WSParticipantRole/Participant), us-east-1: Part 1 passed; Part 2 failed with EntityNotFoundException 'Asset not found' because Glue auto-discovery was OPTED_OUT (new account, nothing turned it on). After Enable auto-discovery (console, as participant) gold_spend was an asset about 2 minutes later; Parts 2 and 3 and the Undo passed. With CloudShell CLI 2.41.1 the Operator filter works; with CLI 2.43.2 it fails (Comparator EQUALS, Name). Console Enable and Disable auto-discovery run as participant; the S3 Tables catalog warning (glue:CreateCatalog denied) does not block the lab.
 Tested on: 2026-11-29 16:08 to 17:02 UTC, a Workshop Studio test event, Team 1, us-east-1, AWS CLI in CloudShell.
 As WSParticipantRole/Participant: Part 1 step 1 fails with AccessDeniedException ("no identity-based policy allows the glue:CreateGlossary action"); search-assets works. The glossary actions cannot be added to the participant policy yet (IAM does not know them: the build fails), so in an event account the write steps need the Ops role.
 As WSOpsRole/Ops (CloudShell of the Ops console): Parts 1, 2, 3 and the Undo, all as written. Search results: gold_spend and fact_invoice. Screenshots lab10-01 and lab10-02 from the participant console, lab10-03 to lab10-06 from the Ops console.
 Not tested: Part 3 step 4 (the 20 s search delay) in this run.
-Regression 2026-12-04 part 3, event 'own tests 9b', participant role, CloudShell CLI 2.41.1: Before you start step 5 as written (page showed Enable auto-discovery, so it was off; after Enable: Search (49), Auto-discovery enabled, yellow glue:CreateCatalog box). Parts 1 to 3 as written, same outputs (search: gold_spend day0, gold_spend gold, fact_invoice; Large invoice: fact_invoice, gold_spend; filter: fact_invoice and gold_spend). Part 3 step 4: a test term 'Zorblaxium ledger' attached to fact_invoice was not found at 0 s and was found at 21 s and 42 s (then removed). Undo 1 to 4 as written: list-glossaries empty, both assets without terms, console says Auto-discovery disabled.
+Regression 2026-12-04 part 3, Workshop Studio test event, participant role, CloudShell CLI 2.41.1: Before you start step 5 as written (page showed Enable auto-discovery, so it was off; after Enable: Search (49), Auto-discovery enabled, yellow glue:CreateCatalog box). Parts 1 to 3 as written, same outputs (search: gold_spend day0, gold_spend gold, fact_invoice; Large invoice: fact_invoice, gold_spend; filter: fact_invoice and gold_spend). Part 3 step 4: a test term 'Zorblaxium ledger' attached to fact_invoice was not found at 0 s and was found at 21 s and 42 s (then removed). Undo 1 to 4 as written: list-glossaries empty, both assets without terms, console says Auto-discovery disabled.
+2026-12-16 run (Workshop Studio test event, participant role, policy v2): Part 3 main command uses Comparator EQUALS (CLI 2.43.7 rejects Operator), steps 1 and 2 query [Name,Id]; the glossary actions are allowed for the participant (no Ops role needed).
 -->
