@@ -77,7 +77,7 @@ def record(name, value):
 
 
 def ensure_quick_subscription(email):
-    """Subscribe the account to Amazon Quick (Enterprise) when it has no subscription yet, and wait until it is ready."""
+    """Subscribe the account to AWS Quick (Enterprise) when it has no subscription yet, and wait until it is ready."""
     account = aws("sts", "get-caller-identity")["Account"]
     status = lambda: aws("quicksight", "describe-account-subscription", "--aws-account-id", account)[  # noqa: E731
         "AccountInfo"]["AccountSubscriptionStatus"]
@@ -92,15 +92,15 @@ def ensure_quick_subscription(email):
             "--authentication-method", "IAM_AND_QUICKSIGHT", "--account-name", f"procurement-workshop-{account}",
             "--notification-email", email)
         record("quick-subscription", f"procurement-workshop-{account}")
-        print(f"created the Amazon Quick subscription procurement-workshop-{account}", flush=True)
+        print(f"created the AWS Quick subscription procurement-workshop-{account}", flush=True)
     for _ in range(60):
         st = status()
         if st == "ACCOUNT_CREATED":
-            print("Amazon Quick subscription: ACCOUNT_CREATED")
+            print("AWS Quick subscription: ACCOUNT_CREATED")
             return
-        print(f"Amazon Quick subscription: {st}, waiting", flush=True)
+        print(f"AWS Quick subscription: {st}, waiting", flush=True)
         time.sleep(30)
-    raise RuntimeError(f"the Amazon Quick subscription is still {st} after 30 minutes")
+    raise RuntimeError(f"the AWS Quick subscription is still {st} after 30 minutes")
 
 
 def register_quick_user(role, arn, session, email):

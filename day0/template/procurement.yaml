@@ -4,7 +4,7 @@
 # Single source of truth. Deploy scripts read this file to create:
 #   - Glue table and column comments
 #   - Athena Gold views (metrics and named filters)
-#   - Amazon Quick semantic model (descriptions, synonyms, semantic types, instructions)
+#   - AWS Quick semantic model (descriptions, synonyms, semantic types, instructions)
 name: procurement_analytics
 description: >-
   Procurement analytics model for analysing spend, supplier performance, contract
@@ -176,7 +176,7 @@ metrics:
     description: Number of distinct suppliers with spend.
     synonyms: [number of suppliers, vendor count]
 
-# Gold views exposed to Amazon Quick. `from` reuses a table column's description and synonyms.
+# Gold views exposed to AWS Quick. `from` reuses a table column's description and synonyms.
 gold_views:
   gold_spend:
     label: Procurement spend

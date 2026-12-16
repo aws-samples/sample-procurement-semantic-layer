@@ -5,7 +5,7 @@ weight: 30
 
 A procurement analyst needs to start analyzing data now. The data is a small extract of purchase orders and invoices: incomplete, not curated, with names written in different ways. There is no data team to prepare it.
 
-In these labs the semantic layer lives in the [AWS Glue Data Catalog](https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html), in [Amazon Athena](https://docs.aws.amazon.com/athena/latest/ug/what-is.html) views that hold the business rules, and in an [Amazon Quick topic](https://docs.aws.amazon.com/quick/latest/userguide/topics.html) that holds descriptions, synonyms and metrics. You use it in Amazon Quick chat.
+In these labs the semantic layer lives in the [AWS Glue Data Catalog](https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html), in [Amazon Athena](https://docs.aws.amazon.com/athena/latest/ug/what-is.html) views that hold the business rules, and in an [AWS Quick topic](https://docs.aws.amazon.com/quick/latest/userguide/topics.html) that holds descriptions, synonyms and metrics. You use it in AWS Quick chat.
 
 | Lab | What you do |
 |---|---|

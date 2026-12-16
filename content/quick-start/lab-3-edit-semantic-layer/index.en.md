@@ -11,7 +11,7 @@ weight: 30
 | **Time** | about 35 minutes |
 | **Changes something** | Yes. The last part undoes it |
 
-**What this lab shows.** You add a new business term, "large invoice", to the semantic layer in the [Amazon Quick](https://docs.aws.amazon.com/quick/latest/userguide/what-is.html) screens, without writing code. Then you check that chat uses your definition, and you score the answers before and after the change with Dataset Evaluation.
+**What this lab shows.** You add a new business term, "large invoice", to the semantic layer in the [AWS Quick](https://docs.aws.amazon.com/quick/latest/userguide/what-is.html) screens, without writing code. Then you check that chat uses your definition, and you score the answers before and after the change with Dataset Evaluation.
 
 **Why and when it matters.** Every company has words that mean something specific: strategic supplier, large invoice, key account. Chat cannot know your meaning. It picks one, tells you in small print, and a colleague gets a different answer from a different guess. A business user who owns the data can write the definition once, in plain words, and every chat answer follows it.
 
@@ -23,14 +23,14 @@ weight: 30
 
 **AWS capabilities used.**
 
-- [Amazon Quick datasets on Amazon Athena](https://docs.aws.amazon.com/quick/latest/userguide/create-a-data-set-athena.html): dataset and column descriptions
-- [Amazon Quick topics](https://docs.aws.amazon.com/quick/latest/userguide/topics.html): custom instructions that hold the definition
-- [Amazon Quick chat agents](https://docs.aws.amazon.com/quick/latest/userguide/working-with-agents.html): chat that follows the definition
-- [Dataset Evaluation in Amazon Quick](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-ai-ready-existing-datasets/): scores the answers before and after the change
+- [AWS Quick datasets on Amazon Athena](https://docs.aws.amazon.com/quick/latest/userguide/create-a-data-set-athena.html): dataset and column descriptions
+- [AWS Quick topics](https://docs.aws.amazon.com/quick/latest/userguide/topics.html): custom instructions that hold the definition
+- [AWS Quick chat agents](https://docs.aws.amazon.com/quick/latest/userguide/working-with-agents.html): chat that follows the definition
+- [Dataset Evaluation in AWS Quick](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-ai-ready-existing-datasets/): scores the answers before and after the change
 
 ## Before you start
 
-1. Sign in to the AWS console with the account you were given. Then open Amazon Quick in **US East (N. Virginia)**: [Open Amazon Quick](https://us-east-1.quicksight.aws.amazon.com/sn/start).
+1. Sign in to the AWS console with the account you were given. Then open AWS Quick in **US East (N. Virginia)**: [Open AWS Quick](https://us-east-1.quicksight.aws.amazon.com/sn/start).
 2. Chat remembers what you asked before. For Part 1, choose **Incognito** at the top of the chat panel, so that an old answer does not change the new one.
 
 ## Part 1: ask before the change
@@ -94,7 +94,7 @@ In our run the score before the edit was **4 of 5 correct**. Question 1 was wron
 
 ## Part 5: ask again
 
-1. Wait two minutes. In a new browser tab, open Amazon Quick and go to **More**, **Data**, **Topics**, **Procurement analytics**, **Chat**. You do not need Incognito this time. Keep the editor tab open for Part 6.
+1. Wait two minutes. In a new browser tab, open AWS Quick and go to **More**, **Data**, **Topics**, **Procurement analytics**, **Chat**. You do not need Incognito this time. Keep the editor tab open for Part 6.
 2. Ask the same question:
 
    :code[How many large invoices do we have and what is their total spend?]{showCopyAction=true}

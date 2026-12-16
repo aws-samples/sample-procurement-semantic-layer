@@ -11,7 +11,7 @@ weight: 20
 | **Time** | about 25 minutes |
 | **Changes something** | Yes. The last part undoes it |
 
-**What this lab shows.** A buyer receives a supplier risk file from a risk provider. You upload it to [Amazon Quick](https://docs.aws.amazon.com/quick/latest/userguide/what-is.html), describe its columns, link it to the procurement Topic, and ask Quick chat a question that needs both the file and the procurement data.
+**What this lab shows.** A buyer receives a supplier risk file from a risk provider. You upload it to [AWS Quick](https://docs.aws.amazon.com/quick/latest/userguide/what-is.html), describe its columns, link it to the procurement Topic, and ask Quick chat a question that needs both the file and the procurement data.
 
 **Why and when it matters.** Data often arrives outside the data pipelines: a file from a provider, a spreadsheet from a buyer. A business user can add it to the semantic layer in minutes, without a data engineer. The descriptions tell chat what each column means, and the relationship tells it how the file connects to the data you already govern.
 
@@ -23,13 +23,13 @@ weight: 20
 
 **AWS capabilities used.**
 
-- [Amazon Quick datasets from a file](https://docs.aws.amazon.com/quick/latest/userguide/create-a-data-set-file.html): the uploaded file becomes a dataset
-- [Amazon Quick topics](https://docs.aws.amazon.com/quick/latest/userguide/topics.html): one topic over two datasets, with a relationship between them
-- [Amazon Quick chat agents](https://docs.aws.amazon.com/quick/latest/userguide/working-with-agents.html): chat that answers a question that needs both sources
+- [AWS Quick datasets from a file](https://docs.aws.amazon.com/quick/latest/userguide/create-a-data-set-file.html): the uploaded file becomes a dataset
+- [AWS Quick topics](https://docs.aws.amazon.com/quick/latest/userguide/topics.html): one topic over two datasets, with a relationship between them
+- [AWS Quick chat agents](https://docs.aws.amazon.com/quick/latest/userguide/working-with-agents.html): chat that answers a question that needs both sources
 
 ## Before you start
 
-1. Sign in to the AWS console with the account you were given. Then open Amazon Quick in **US East (N. Virginia)**: [Open Amazon Quick](https://us-east-1.quicksight.aws.amazon.com/sn/start).
+1. Sign in to the AWS console with the account you were given. Then open AWS Quick in **US East (N. Virginia)**: [Open AWS Quick](https://us-east-1.quicksight.aws.amazon.com/sn/start).
 2. Download the file: :link[supplier_risk.xlsx]{href=":assetUrl{path='/supplier_risk.xlsx' source=s3}"} (also as :link[CSV]{href=":assetUrl{path='/supplier_risk.csv' source=s3}"}). It has one row per supplier, 300 suppliers:
 
 | Column | Example | Meaning |

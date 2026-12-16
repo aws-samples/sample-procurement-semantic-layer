@@ -2,7 +2,7 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: MIT-0
 # chat_lab_test.sh <label> "<topic name>"
-# Opens Amazon Quick chat in a real browser (embed URL for a registered user), picks one Topic as
+# Opens AWS Quick chat in a real browser (embed URL for a registered user), picks one Topic as
 # "Specific data", asks the lab questions and saves a screenshot per answer plus the full chat text.
 #
 # Examples:

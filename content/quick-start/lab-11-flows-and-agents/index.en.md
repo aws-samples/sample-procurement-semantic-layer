@@ -11,7 +11,7 @@ weight: 40
 | **Time** | about 25 minutes |
 | **Changes something** | Yes. Part 4 undoes it |
 
-**What this lab shows.** You build two things in [Amazon Quick](https://docs.aws.amazon.com/quick/latest/userguide/what-is.html) by describing them in chat: a flow that finds suppliers whose invoices are far above their purchase orders, and two agents that Quick brings together to answer one question. No code.
+**What this lab shows.** You build two things in [AWS Quick](https://docs.aws.amazon.com/quick/latest/userguide/what-is.html) by describing them in chat: a flow that finds suppliers whose invoices are far above their purchase orders, and two agents that Quick brings together to answer one question. No code.
 
 **Why and when it matters.** A procurement analyst repeats the same check every week, and the steps live in one person's head. A flow writes the steps down once, and anyone can run them. When one question needs two kinds of knowledge (the numbers, and the payment policy), one agent per kind keeps each owner's instructions in one place.
 
@@ -23,12 +23,12 @@ weight: 40
 
 **AWS capabilities used.**
 
-- [Amazon Quick flows](https://docs.aws.amazon.com/quick/latest/userguide/working-with-flows.html): the flow, built and run from chat
-- [Amazon Quick agents that work together](https://aws.amazon.com/blogs/machine-learning/new-in-aws-quick-more-capable-flows-an-updated-web-experience-and-agents-that-work-together/): two agents that Quick brings together in one answer
-- [Amazon Quick topics](https://docs.aws.amazon.com/quick/latest/userguide/topics.html): the Procurement analytics topic that the flow and the agent read
+- [AWS Quick flows](https://docs.aws.amazon.com/quick/latest/userguide/working-with-flows.html): the flow, built and run from chat
+- [AWS Quick agents that work together](https://aws.amazon.com/blogs/machine-learning/new-in-aws-quick-more-capable-flows-an-updated-web-experience-and-agents-that-work-together/): two agents that Quick brings together in one answer
+- [AWS Quick topics](https://docs.aws.amazon.com/quick/latest/userguide/topics.html): the Procurement analytics topic that the flow and the agent read
 
 ## Before you start
-1. Sign in to the AWS console with the account you were given. Open Amazon Quick in **US East (N. Virginia)**: [Open Amazon Quick](https://us-east-1.quicksight.aws.amazon.com/sn/start).
+1. Sign in to the AWS console with the account you were given. Open AWS Quick in **US East (N. Virginia)**: [Open AWS Quick](https://us-east-1.quicksight.aws.amazon.com/sn/start).
 2. You need nothing else. The participant role can create flows and agents (tested).
 
 ## Part 1: build the flow in chat

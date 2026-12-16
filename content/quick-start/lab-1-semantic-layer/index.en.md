@@ -11,7 +11,7 @@ weight: 10
 | **Time** | about 20 minutes |
 | **Changes something** | No |
 
-**What this lab shows.** You ask [Amazon Quick](https://docs.aws.amazon.com/quick/latest/userguide/what-is.html) chat the same 6 business questions about procurement spend twice. The first time chat reads the invoice data with no business definitions. The second time chat reads the same data through the semantic layer, an [Amazon Quick topic](https://docs.aws.amazon.com/quick/latest/userguide/topics.html) on [Amazon Athena](https://docs.aws.amazon.com/athena/latest/ug/what-is.html) views: descriptions, synonyms, metric definitions and business rules, written once.
+**What this lab shows.** You ask [AWS Quick](https://docs.aws.amazon.com/quick/latest/userguide/what-is.html) chat the same 6 business questions about procurement spend twice. The first time chat reads the invoice data with no business definitions. The second time chat reads the same data through the semantic layer, an [AWS Quick topic](https://docs.aws.amazon.com/quick/latest/userguide/topics.html) on [Amazon Athena](https://docs.aws.amazon.com/athena/latest/ug/what-is.html) views: descriptions, synonyms, metric definitions and business rules, written once.
 
 **Why and when it matters.** Whenever more than one person asks questions of the same data. Without written definitions, chat has to decide what "spend", "rogue spend" or "FY2015" mean. It tells you when it decides, and it can decide differently in the next run or for the next person. The semantic layer keeps each definition in one place, so every answer uses the same one.
 
@@ -28,14 +28,14 @@ On two simple questions (total spend and rogue spend) both Topics give the same 
 
 **AWS capabilities used.**
 
-- [Amazon Quick chat agents](https://docs.aws.amazon.com/quick/latest/userguide/working-with-agents.html): chat that answers the questions
-- [Amazon Quick topics](https://docs.aws.amazon.com/quick/latest/userguide/topics.html): the semantic layer: descriptions, synonyms, metrics and business rules
+- [AWS Quick chat agents](https://docs.aws.amazon.com/quick/latest/userguide/working-with-agents.html): chat that answers the questions
+- [AWS Quick topics](https://docs.aws.amazon.com/quick/latest/userguide/topics.html): the semantic layer: descriptions, synonyms, metrics and business rules
 - [Amazon Athena views](https://docs.aws.amazon.com/athena/latest/ug/views.html): the data and the business rules, as views
 - [AWS Glue Data Catalog](https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html): the tables behind the views
 
 ## Before you start
 
-1. Sign in to the AWS console with the account you were given. Then open Amazon Quick in **US East (N. Virginia)**: [Open Amazon Quick](https://us-east-1.quicksight.aws.amazon.com/sn/start). The workshop is deployed in `us-east-1`. If the Quick address starts with another Region (for example `us-west-2`), the Topics list is empty.
+1. Sign in to the AWS console with the account you were given. Then open AWS Quick in **US East (N. Virginia)**: [Open AWS Quick](https://us-east-1.quicksight.aws.amazon.com/sn/start). The workshop is deployed in `us-east-1`. If the Quick address starts with another Region (for example `us-west-2`), the Topics list is empty.
 2. If a window "Quick just got a major upgrade" opens, choose **Get started**.
 
 Quick chat reads data through a **Topic**. The workshop has two Topics, and both read the same 197,911 invoice lines:
@@ -160,7 +160,7 @@ Where the same definitions live in AWS:
 |---|---|---|
 | Amazon Athena, database `procurement_day0`, view `gold_spend` | Metric building blocks and named filters, in SQL. Cancelled lines have `spend_amount` 0 | [Athena query editor](https://us-east-1.console.aws.amazon.com/athena/home?region=us-east-1#/query-editor) |
 | AWS Glue Data Catalog, database `procurement_day0` | Table and column descriptions | [Glue database procurement_day0](https://us-east-1.console.aws.amazon.com/glue/home?region=us-east-1#/v2/data-catalog/databases/view/procurement_day0) |
-| Amazon Quick, Topics and datasets | The Topic's custom instructions and the dataset's column descriptions (the two screens above) | [Quick, Data](https://us-east-1.quicksight.aws.amazon.com/sn/data) |
+| AWS Quick, Topics and datasets | The Topic's custom instructions and the dataset's column descriptions (the two screens above) | [Quick, Data](https://us-east-1.quicksight.aws.amazon.com/sn/data) |
 | The workshop repository, `day0/template/procurement.yaml` | The single file all of the above is built from | [procurement.yaml](https://github.com/aws-samples/sample-procurement-semantic-layer/blob/main/day0/template/procurement.yaml) |
 
 ## Undo

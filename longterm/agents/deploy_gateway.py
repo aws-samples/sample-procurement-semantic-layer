@@ -117,7 +117,7 @@ def ensure_gateway(bridge_arn):
     else:
         gid = ctl.create_gateway(name=GW, roleArn=role, protocolType="MCP", authorizerType="CUSTOM_JWT",
                                  authorizerConfiguration=auth,
-                                 description="Procurement agents and Amazon Quick call COA through this gateway")["gatewayId"]
+                                 description="Procurement agents and AWS Quick call COA through this gateway")["gatewayId"]
     while (g := ctl.get_gateway(gatewayIdentifier=gid))["status"] not in ("READY", "FAILED"):
         time.sleep(5)
     if g["status"] != "READY":

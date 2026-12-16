@@ -1,6 +1,6 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: MIT-0
-"""Deploy the Day 0 Amazon Quick dashboard (idempotent): analysis + published dashboard.
+"""Deploy the Day 0 AWS Quick dashboard (idempotent): analysis + published dashboard.
 
 Every visual uses the Gold view building blocks, so numbers match Athena and the chat.
 """

@@ -5,7 +5,7 @@ weight: 95
 
 ## Can I apply this semantic layer to a different knowledge domain, such as marketing, healthcare or financial services?
 
-Yes. This workshop comes with a procurement dataset and a simple procurement ontology. You can bring your own data and bring (or build) your own ontology, using the same architecture: the AWS Glue Data Catalog and Amazon Athena for the data, the [Context Ontology Accelerator](https://github.com/aws/context-ontology-accelerator) (COA) for the semantic layer, and Amazon Bedrock AgentCore and Amazon Quick for the agent and chat. The COA part works with any AWS Glue database that Amazon Athena can query, and with PDF, DOCX, TXT and Markdown documents.
+Yes. This workshop comes with a procurement dataset and a simple procurement ontology. You can bring your own data and bring (or build) your own ontology, using the same architecture: the AWS Glue Data Catalog and Amazon Athena for the data, the [Context Ontology Accelerator](https://github.com/aws/context-ontology-accelerator) (COA) for the semantic layer, and Amazon Bedrock AgentCore and AWS Quick for the agent and chat. The COA part works with any AWS Glue database that Amazon Athena can query, and with PDF, DOCX, TXT and Markdown documents.
 
 There are two ways to start. Both run in your own AWS account, after you deploy the workshop stack as in [Getting started](/getting-started).
 
@@ -70,7 +70,7 @@ Yes, if your requirements are addressed as shown in table 1. [AWS Context](https
 | Feedback loop and skills | [Trace analysis](https://docs.aws.amazon.com/context/latest/userguide/feedback-loop.html) proposes skills from agent traces ([Preview](https://docs.aws.amazon.com/context/latest/userguide/feedback-loop.html)). | Not described in the COA docs. |
 | Evaluations | [Scenario sets](https://docs.aws.amazon.com/context/latest/userguide/evaluating-context.html) scored by Amazon Bedrock AgentCore evaluators. | Not described in the COA docs. |
 | MCP server for agents | [Hosted by AWS](https://docs.aws.amazon.com/context/latest/userguide/mcp-server.html), MCP Streamable HTTP. | [An MCP server with 15 tools by default](https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/agent-access.md) (7 core tools and 8 metric tools that read or check; 5 more that write metrics only if the deployment opts in) on AgentCore Runtime; agents act with the user's OIDC token. |
-| Amazon Quick integration | [Quick can use an Agent Context](https://docs.aws.amazon.com/context/latest/userguide/use-aws-context-from-quick.html) as a knowledge source. | Not described in the COA docs. |
+| AWS Quick integration | [Quick can use an Agent Context](https://docs.aws.amazon.com/context/latest/userguide/use-aws-context-from-quick.html) as a knowledge source. | Not described in the COA docs. |
 | Console chat or playground | ["Chat with context"](https://docs.aws.amazon.com/context/latest/userguide/gs-sample-question.html) in the console. | [Playground](https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/serve.md) in the web app. |
 | Customization of the code | [Configuration only](https://docs.aws.amazon.com/context/latest/userguide/context-customization.html): ontology, query examples, dictionaries, retrieval instructions. | You can [change the code](https://github.com/aws/context-ontology-accelerator/blob/main/README.md). |
 
@@ -79,7 +79,7 @@ Yes, if your requirements are addressed as shown in table 1. [AWS Context](https
 | Need | Use | Reason |
 |---|---|---|
 | A managed service with nothing to deploy | AWS Context | AWS [hosts it and the MCP server](https://docs.aws.amazon.com/context/latest/userguide/mcp-server.html). |
-| Answers inside Amazon Quick | AWS Context | Quick can [attach an Agent Context](https://docs.aws.amazon.com/context/latest/userguide/use-aws-context-from-quick.html). |
+| Answers inside AWS Quick | AWS Context | Quick can [attach an Agent Context](https://docs.aws.amazon.com/context/latest/userguide/use-aws-context-from-quick.html). |
 | Redshift, DynamoDB, Aurora, Snowflake or Databricks as sources | AWS Context | [Supported through Glue connections](https://docs.aws.amazon.com/context/latest/userguide/aws-native-structured-sources.html). |
 | Documents from SharePoint, Confluence, Google Drive or S3, with their ACLs | AWS Context | The [knowledge base connectors](https://docs.aws.amazon.com/context/latest/userguide/unstructured-sources.html) bring the ACLs. |
 | Agents that learn from their own use | AWS Context | [Feedback loop and skills](https://docs.aws.amazon.com/context/latest/userguide/feedback-loop.html) ([Preview](https://docs.aws.amazon.com/context/latest/userguide/feedback-loop.html)). |
@@ -108,7 +108,7 @@ One run on 1 December 2026, in us-east-1, an Agent Context with the Glue databas
 
 ## Does it make sense to use AWS Context together with COA?
 
-It can, when you want COA's governed metrics and AWS Context's managed service, Amazon Quick integration and feedback loop on the same data. This is what each brings and how they fit:
+It can, when you want COA's governed metrics and AWS Context's managed service, AWS Quick integration and feedback loop on the same data. This is what each brings and how they fit:
 
 - **What each brings.** COA runs a metric with [deterministic SQL and no LLM call](https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md). AWS Context is [managed](https://docs.aws.amazon.com/context/latest/userguide/what-is-service.html), connects more source types, and adds [evaluations](https://docs.aws.amazon.com/context/latest/userguide/evaluating-context.html) and a [feedback loop](https://docs.aws.amazon.com/context/latest/userguide/feedback-loop.html).
 - **Same data.** Both read the same AWS Glue Data Catalog tables and documents in Amazon S3. AWS Context needs the documents in an [Amazon Bedrock Managed Knowledge Base](https://docs.aws.amazon.com/context/latest/userguide/unstructured-sources.html). [Lab 12](/long-term/lab-12-aws-context-next-to-coa) runs AWS Context next to COA on the workshop data.

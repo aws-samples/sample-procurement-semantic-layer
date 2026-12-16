@@ -18,7 +18,7 @@ sequenceDiagram
   participant G as GitHub (main)
   participant P as AWS CodePipeline
   participant B as AWS CodeBuild
-  participant Q as Amazon Quick
+  participant Q as AWS Quick
   participant A as S3 + Glue + Athena
   D->>G: merge a change (template, code, docs)
   G->>P: push event (AWS CodeConnections)
@@ -112,7 +112,7 @@ Run these steps in order, in your own AWS account (R21), Region `us-east-1`. Eac
 | Need | Why |
 |---|---|
 | Administrator role in the account | The scripts create IAM roles, Cognito clients and AgentCore resources |
-| Amazon Quick Enterprise, with an Author Pro or Admin Pro user | Chat agents, spaces and MCP connectors |
+| AWS Quick Enterprise, with an Author Pro or Admin Pro user | Chat agents, spaces and MCP connectors |
 | Amazon Bedrock access to Anthropic Claude and Cohere Embed models | COA and the procurement agent |
 | Day 0 deployed (`make deploy`) | The Quick Topic and datasets (boxes 4 to 6) |
 | Python 3.12 with `boto3`, `pyyaml`, `pandas`, `pyarrow`, `reportlab`, `bedrock-agentcore-starter-toolkit` | The deploy scripts |
@@ -150,7 +150,7 @@ For step 5, the role `coa-deploy-codebuild` needs a trust policy for `codebuild.
 
 ### Step 14: create the Quick MCP connector
 
-Amazon Quick has no API for this step, so do it once in the Quick console.
+AWS Quick has no API for this step, so do it once in the Quick console.
 
 1. Print the values for this account:
    ```

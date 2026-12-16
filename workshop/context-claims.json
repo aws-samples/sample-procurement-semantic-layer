@@ -617,7 +617,7 @@
  },
  {
   "id": "c89",
-  "text": "The COA documentation does not mention a feedback loop, evaluation sets or Amazon Quick integration, and lists no ontology upload size limit.",
+  "text": "The COA documentation does not mention a feedback loop, evaluation sets or AWS Quick integration, and lists no ontology upload size limit.",
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/tree/main/external-docs/content",
   "source_quote": null,

@@ -3,7 +3,7 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Description: >-
   Procurement semantic layer workshop. One click deploys everything in this account: sample data,
-  Amazon Quick datasets and dashboard, the Context Ontology Accelerator (COA), AgentCore Gateway,
+  AWS Quick datasets and dashboard, the Context Ontology Accelerator (COA), AgentCore Gateway,
   the procurement agent and the web app. Takes about 1.5 hours. The stack stays in progress until
   the deploy is done, then shows the addresses in Outputs. Deleting the stack deletes everything
   the deploy created (deploy/destroy_all.py), which takes from about 1 hour to several hours.
@@ -25,7 +25,7 @@ Parameters:
     MinLength: 1
   AdminEmail:
     Type: String
-    Description: Your email address. It becomes the COA administrator and your Amazon Quick user email.
+    Description: Your email address. It becomes the COA administrator and your AWS Quick user email.
     AllowedPattern: "[^@ ]+@[^@ ]+\\.[^@ ]+"
   SourceLocation:
     Type: String
@@ -37,7 +37,7 @@ Conditions:
 
 Resources:
   # SECURITY NOTE: this role has AdministratorAccess because the deploy and destroy create and delete
-  # IAM roles, Lake Formation grants, Amazon Quick assets, COA (its own CDK app with a VPC and
+  # IAM roles, Lake Formation grants, AWS Quick assets, COA (its own CDK app with a VPC and
   # container images) and AgentCore resources. Use this template only in a disposable workshop or
   # sandbox account. Do not reuse this role in production: replace it with a least-privilege policy.
   # The inline DenyOutsideWorkshop policy blocks account, organization and IAM user actions the deploy never needs.
@@ -437,7 +437,7 @@ Outputs:
     Description: COA console. Sign in as steward@procurement-demo.example. The password is in the secret procurement-lt/users/steward.
     Value: !GetAtt Addresses.CoaConsoleUrl
   QuickUrl:
-    Description: Amazon Quick. Sign in to the AWS console with the role you named in the parameters, then open this address.
+    Description: AWS Quick. Sign in to the AWS console with the role you named in the parameters, then open this address.
     Value: !Sub "https://${AWS::Region}.quicksight.aws.amazon.com/sn/start"
   Passwords:
     Description: Where the passwords of the two users are (AWS Secrets Manager, choose Retrieve secret value)

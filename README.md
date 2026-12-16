@@ -11,14 +11,14 @@ This git repo contains all the assets required to deploy the semantic layer in y
 This git repo is also used to deliver the [Procurement semantic layer on AWS](https://catalog.workshops.aws/workshops/5a7d6901-2852-4358-a7c9-28276ef267c8/en-US) workshop.
 
 Whether you deploy this semantic layer in your AWS account or run the semantic layer as an AWS Workshop session, this semantic layer for procurement data on AWS uses:
-- Amazon Quick for AI chat and BI dashboards
+- AWS Quick for AI chat and BI dashboards
 - [Context Ontology Accelerator (COA)](https://github.com/aws/context-ontology-accelerator) for governed metrics, ontology and access control
 - Amazon Bedrock AgentCore to run an AI agent that uses the semantic layer.
 
 Specifically, there are 4 options to use the semantic layer:
-- Amazon Quick: business users ask questions in natural language and use dashboards. They can upload files (Excel, CSV) and join them to the data, and edit the definitions in the screens, with no code.
+- AWS Quick: business users ask questions in natural language and use dashboards. They can upload files (Excel, CSV) and join them to the data, and edit the definitions in the screens, with no code.
 - COA console: using COA web interface, a data steward reviews and extends the ontology and the metrics, and tests answers in the Playground.
-- AI agents: agents call the COA tools over MCP through Amazon Bedrock AgentCore Gateway. Amazon Quick and desktop assistants such as Kiro, Claude and Cursor can connect the same way.
+- AI agents: agents call the COA tools over MCP through Amazon Bedrock AgentCore Gateway. AWS Quick and desktop assistants such as Kiro, Claude and Cursor can connect the same way.
 - Web app: a simple web chat with an AI assistant that reads tables and documents (unstructured data) together, using the semantic layer, to answer user questions.
 
 
@@ -28,7 +28,7 @@ Specifically, there are 4 options to use the semantic layer:
 
 | # | What happens |
 |---|---|
-| 1 | Business users ask questions in [Amazon Quick](https://docs.aws.amazon.com/quick/latest/userguide/what-is.html) chat and dashboards, or in the web app served by [Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html). |
+| 1 | Business users ask questions in [AWS Quick](https://docs.aws.amazon.com/quick/latest/userguide/what-is.html) chat and dashboards, or in the web app served by [Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html). |
 | 2 | Quick, the web app agent and other AI agents and assistants (such as Kiro, Claude and Cursor) call the COA tools over MCP through [Amazon Bedrock AgentCore Gateway](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html). Users sign in with [Amazon Cognito](https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html). |
 | 3 | AgentCore runs the MCP server of the [Context Ontology Accelerator (COA)](https://github.com/aws/context-ontology-accelerator). COA keeps the ontology in [Amazon Neptune](https://docs.aws.amazon.com/neptune/latest/userguide/intro.html), the contract passages in [Amazon OpenSearch Serverless](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless.html), and uses models in [Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html). |
 | 4 | COA reads the table descriptions in the [AWS Glue Data Catalog](https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html) and runs the metric SQL on [Amazon Athena](https://docs.aws.amazon.com/athena/latest/ug/what-is.html). [AWS Lake Formation](https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html) checks access on every query. |
@@ -47,8 +47,8 @@ One AWS CloudFormation stack deploys everything in your AWS account. The stack d
 
 | You need | Why |
 |---|---|
-| An AWS account and a role with administrator access | The stack creates IAM roles, data lake permissions, Amazon Quick assets, COA and AgentCore resources |
-| Amazon Quick in the account, or no Quick subscription yet | If the account has no Quick subscription, the stack creates one (Enterprise edition), which has a monthly cost per user. [Quick pricing](https://aws.amazon.com/quick/pricing/) |
+| An AWS account and a role with administrator access | The stack creates IAM roles, data lake permissions, AWS Quick assets, COA and AgentCore resources |
+| AWS Quick in the account, or no Quick subscription yet | If the account has no Quick subscription, the stack creates one (Enterprise edition), which has a monthly cost per user. [Quick pricing](https://aws.amazon.com/quick/pricing/) |
 | Amazon Bedrock access to Anthropic Claude Sonnet 4.6, Claude Sonnet 5, Claude Haiku 4.5 and Cohere Embed v4 in `us-east-1` | COA and the procurement agent call these models |
 | Room in `us-east-1` for one more VPC, Internet gateway and Elastic IP | COA creates its own network |
 
@@ -60,7 +60,7 @@ Everything is created in the Region US East (N. Virginia), `us-east-1`.
 2. Look at the top right corner of the console. It shows `RoleName/SessionName`, for example `Admin/jane`.
 3. Write down the two parts. In the example, the role is `Admin` and the session name is `jane`.
 
-The stack uses them to register you in Amazon Quick as an Admin Pro user, and to make you the COA administrator.
+The stack uses them to register you in AWS Quick as an Admin Pro user, and to make you the COA administrator.
 
 ### Step 2: create the stack
 
@@ -73,7 +73,7 @@ The stack uses them to register you in Amazon Quick as an Admin Pro user, and to
 |---|---|
 | **SignInRole** | The role from Step 1, for example `Admin` |
 | **QuickSessionName** | The session name from Step 1, for example `jane` |
-| **AdminEmail** | Your email address. It becomes the COA administrator and your Amazon Quick user email |
+| **AdminEmail** | Your email address. It becomes the COA administrator and your AWS Quick user email |
 | **SourceLocation** | Keep the default, the address of this repository. The deploy reads the code from it |
 
 5. Under **Capabilities**, tick **I acknowledge that AWS CloudFormation might create IAM resources**. Choose **Submit**.
@@ -82,7 +82,7 @@ The stack stays in `CREATE_IN_PROGRESS` until the deploy ends. To watch the log,
 
 | Time after you start | What is built |
 |---|---|
-| 0 to 10 minutes | Sample data, AWS Glue tables, Amazon Athena views, Amazon Quick datasets, topic and dashboard |
+| 0 to 10 minutes | Sample data, AWS Glue tables, Amazon Athena views, AWS Quick datasets, topic and dashboard |
 | 0 to 70 minutes | COA, in its own CodeBuild project `coa-deploy` |
 | 10 to 20 minutes | Data lake in Apache Iceberg tables |
 | 70 to 90 minutes | COA setup, AgentCore Gateway, procurement agent, web app, and a test of each |
@@ -93,7 +93,7 @@ When the stack shows `CREATE_COMPLETE`, open the **Outputs** tab.
 
 | Output | What it opens | Sign in as |
 |---|---|---|
-| **QuickUrl** | Amazon Quick | Your AWS console role, in the same browser |
+| **QuickUrl** | AWS Quick | Your AWS console role, in the same browser |
 | **CoaConsoleUrl** | The COA console | `steward@procurement-demo.example` |
 | **WebAppUrl** | The web app | `analyst@procurement-demo.example` |
 
@@ -118,7 +118,7 @@ Delete the stack `procurement-workshop` in the AWS CloudFormation console. The d
 |---|---|
 | `deploy/` | The CloudFormation template `workshop.yaml`, and the scripts that deploy and delete everything |
 | `day0/template/procurement.yaml` | The semantic template: tables, columns, synonyms, metrics, named filters, relationships |
-| `day0/` | Sample data preparation and the deploy of the data layer and Amazon Quick |
+| `day0/` | Sample data preparation and the deploy of the data layer and AWS Quick |
 | `longterm/` | Data lake, COA, AgentCore Gateway, agent, web app |
 | `labs/` | One folder per lab, with its scripts and files |
 | `content/`, `static/`, `contentspec.yaml` | The workshop pages, images and participant IAM policy |

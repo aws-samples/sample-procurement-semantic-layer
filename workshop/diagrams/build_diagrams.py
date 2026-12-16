@@ -115,7 +115,7 @@ group(20, CLOUD_TOP, W - 40, 775, "AWS Cloud", kind="cloud")
 G1 = CLOUD_TOP + 45
 group(45, G1, W - 90, 160, "Use the semantic layer")
 I1 = G1 + 40
-icon("quick", QX, I1, ["Amazon Quick", "chat, dashboards"])
+icon("quick", QX, I1, ["AWS Quick", "chat, dashboards"])
 icon("agentcore", ACX, I1, ["Amazon Bedrock AgentCore", "agent, MCP gateway"])
 icon("cloudfront", WX, I1, ["Amazon CloudFront", "web app"])
 

@@ -17,5 +17,5 @@ You used one semantic layer for procurement data, first in a Quick start and the
 ## Next steps
 
 - Read the [Context Ontology Accelerator documentation](https://github.com/aws/context-ontology-accelerator) to deploy it on your own data.
-- Read [Working with topics in Amazon Quick](https://docs.aws.amazon.com/quick/latest/userguide/topics.html) to describe your own datasets for chat.
+- Read [Working with topics in AWS Quick](https://docs.aws.amazon.com/quick/latest/userguide/topics.html) to describe your own datasets for chat.
 - If you used your own AWS account, follow [Cleanup](/cleanup) to stop the costs.

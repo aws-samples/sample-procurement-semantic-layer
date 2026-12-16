@@ -74,7 +74,7 @@ sequenceDiagram
 
 ![The metric spend: description, SQL and synonyms](/static/images/lab5-03-spend-metric.png)
 
-The metrics come from the same file as the metrics of Amazon Quick, so both use one definition.
+The metrics come from the same file as the metrics of AWS Quick, so both use one definition.
 
 ## Part 2: a question that names the metric goes to Tier 1
 

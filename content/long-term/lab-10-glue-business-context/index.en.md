@@ -186,7 +186,7 @@ A term can be attached to a whole table or view, and to one column of it. Each c
 ## Part 4: where the words are visible
 
 - **Glue console:** the pages **Business context** and **Search** (under **Data Catalog**) show the glossary and the assets. This lab uses the commands, so that every step gives the same output for everyone. Any tool that calls the same Glue API sees the same terms.
-- **Amazon Quick topic and COA:** they keep their own definitions, written in Labs 1 to 3 and Labs 5 and 6. They do not read this glossary. Use the Glue glossary so that people, BI tools and agents that search the catalog find the right table. Keep the definitions that chat uses in the Quick topic and in COA.
+- **AWS Quick topic and COA:** they keep their own definitions, written in Labs 1 to 3 and Labs 5 and 6. They do not read this glossary. Use the Glue glossary so that people, BI tools and agents that search the catalog find the right table. Keep the definitions that chat uses in the Quick topic and in COA.
 
 ## Undo
 

@@ -1,6 +1,6 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: MIT-0
-"""Amazon Quick for the long-term build (boxes 2 and 7), idempotent.
+"""AWS Quick for the long-term build (boxes 2 and 7), idempotent.
 
 - Space "Procurement" with the Day 0 Topic (Quick's own semantic layer)
 - Chat agent "Procurement assistant" on that space, plus the COA MCP connector when it exists

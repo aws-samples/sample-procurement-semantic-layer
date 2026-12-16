@@ -1,6 +1,6 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: MIT-0
-"""Share the demo's Amazon Quick assets with more Quick users (idempotent).
+"""Share the demo's AWS Quick assets with more Quick users (idempotent).
 
 Usage: python share_quick.py <quick user name> [...]   e.g. Admin/<alias>
 Grants owner actions on the data source, datasets, Topics, dashboard, space and chat agent, and use of

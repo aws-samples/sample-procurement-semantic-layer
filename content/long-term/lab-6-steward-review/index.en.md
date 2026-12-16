@@ -68,7 +68,7 @@ The answer is **Invoice Count**: 114978. In the trace, "Match metric" says "Reso
 ## Part 2: add the synonym to the right metric
 
 1. In the left menu, under **Ontology**, choose **Metrics**.
-2. Choose **spend** in the column **Name**. The page shows the synonyms: spend, total spend, cost, expenditure, amount spent.
+2. Choose **spend** in the column **Name**. The page shows six synonyms: spend (listed twice, as in Lab 5), total spend, cost, expenditure, amount spent.
 
 ![The metric spend before the change](/static/images/lab6-02-spend-metric.png)
 
@@ -113,9 +113,9 @@ COA reloads the metrics of a namespace every 5 minutes at most. In our run the n
 1. In the left menu, under **Ontology**, choose **Metrics**. Choose **spend**, then **Edit**.
 2. Scroll down to **Synonyms**. On the tag **total invoice amount**, choose the **✕** at its right end.
 
-![Edit page for the spend metric showing the AI Context synonyms list after one duplicate synonym was removed, before saving](/static/images/lab6-06-synonym-removed.png)
+![Edit page for the spend metric showing the AI Context synonyms list after the synonym total invoice amount was removed, before saving](/static/images/lab6-06-synonym-removed.png)
 
-3. Scroll to the end of the page and choose **Save changes**. The synonyms of `spend` are the six from before: spend, spend, total spend, cost, expenditure, amount spent. Saving takes up to a minute: the button stays grey until the page opens again.
+3. Scroll to the end of the page and choose **Save changes**. The synonyms of `spend` are the six from before: spend (twice), total spend, cost, expenditure, amount spent. Saving takes up to a minute: the button stays grey until the page opens again.
 4. Wait up to 5 minutes. Then open the Playground, choose **New chat**, and ask the question of Part 1 again. In our run, 3 minutes after the save the answer was still the metric `spend`, and 4 minutes after the save it was 114978 from `invoice_count` again.
 
 ![After the undo: the wrong answer is back](/static/images/lab6-07-undone.png)

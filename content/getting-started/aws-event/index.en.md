@@ -32,7 +32,7 @@ AWS gives you an AWS account for the length of the event. The workshop is alread
 
 | Output | What it opens |
 |---|---|
-| **QuickUrl** | Amazon Quick |
+| **QuickUrl** | AWS Quick |
 | **CoaConsoleUrl** | The console of the Context Ontology Accelerator (COA) |
 | **WebAppUrl** | The web app with the procurement agent |
 | **Passwords** | AWS Secrets Manager, where the passwords of the two workshop users are |
@@ -48,15 +48,15 @@ The two users are:
 
 Type the user names exactly as shown, in lower case.
 
-## Part 3: open Amazon Quick
+## Part 3: open AWS Quick
 
-Labs 1 to 3 run in Amazon Quick. You are already signed in to it, with the same role as in the AWS console.
+Labs 1 to 3 run in AWS Quick. You are already signed in to it, with the same role as in the AWS console.
 
 1. In the same browser, open the **QuickUrl** address.
 2. If a window "Quick just got a major upgrade" opens, choose **Get started**.
 3. In the left menu, choose **Dashboards**. You see **Procurement analytics dashboard**. This tells you the workshop is deployed.
 
-![Dashboards in Amazon Quick, with the Procurement analytics dashboard](/static/images/prereq-quick-dashboards.png)
+![Dashboards in AWS Quick, with the Procurement analytics dashboard](/static/images/prereq-quick-dashboards.png)
 
 ## Part 4: open the COA console and the web app
 

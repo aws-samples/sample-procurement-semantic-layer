@@ -5,7 +5,7 @@ Lab text: [Lab 1 text](../../content/quick-start/lab-1-semantic-layer/index.en.m
 | File | What it does |
 |---|---|
 | `lab_questions.txt` | The 5 questions the lab asks twice |
-| `chat_lab_test.sh` | Opens Amazon Quick chat in a real browser, picks one Topic, asks the questions, saves a screenshot per answer |
+| `chat_lab_test.sh` | Opens AWS Quick chat in a real browser, picks one Topic, asks the questions, saves a screenshot per answer |
 
 Run it from this folder, in a terminal with AWS credentials for the demo account:
 

@@ -14,5 +14,5 @@ AWS Shared Responsibility Model (https://aws.amazon.com/compliance/shared-respon
 - Replacing the sample procurement data with your own data, following your data protection rules
 - Running a security review before you connect real business data
 
-AI answers (Amazon Quick chat, the procurement agent, COA) can be wrong. Check results against the source data
+AI answers (AWS Quick chat, the procurement agent, COA) can be wrong. Check results against the source data
 before you use them for a business decision.

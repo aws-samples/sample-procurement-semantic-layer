@@ -9,8 +9,8 @@ You deploy the whole workshop in your own AWS account with one AWS CloudFormatio
 
 | You need | Why |
 |---|---|
-| An AWS account and a role with administrator access | The stack creates IAM roles, data lake permissions, Amazon Quick assets, COA and AgentCore resources |
-| Amazon Quick in the account, or no Quick subscription yet | Labs 1 to 3 run in Quick. If the account has no Quick subscription, the stack creates one (Enterprise edition), which has a monthly cost per user. [Quick pricing](https://aws.amazon.com/quick/pricing/) |
+| An AWS account and a role with administrator access | The stack creates IAM roles, data lake permissions, AWS Quick assets, COA and AgentCore resources |
+| AWS Quick in the account, or no Quick subscription yet | Labs 1 to 3 run in Quick. If the account has no Quick subscription, the stack creates one (Enterprise edition), which has a monthly cost per user. [Quick pricing](https://aws.amazon.com/quick/pricing/) |
 | Amazon Bedrock access to Anthropic Claude Sonnet 4.6, Claude Sonnet 5, Claude Haiku 4.5 and Cohere Embed v4 in `us-east-1` | COA and the procurement agent call these models |
 | Room in `us-east-1` for one more VPC, Internet gateway and Elastic IP | COA creates its own network |
 | A web browser | Nothing else |
@@ -52,7 +52,7 @@ The stack stays in **CREATE_IN_PROGRESS** until the deploy ends. This is normal.
 
 | Time after you start | What is built |
 |---|---|
-| 0 to 10 minutes | Sample data, AWS Glue tables, Amazon Athena views, Amazon Quick datasets, topic and dashboard |
+| 0 to 10 minutes | Sample data, AWS Glue tables, Amazon Athena views, AWS Quick datasets, topic and dashboard |
 | 0 to 70 minutes | COA, in its own CodeBuild project `coa-deploy` (the longest part, it runs next to the rest) |
 | 10 to 20 minutes | Data lake in Apache Iceberg tables |
 | 70 to 90 minutes | COA setup, AgentCore Gateway, procurement agent, web app, and a test of each |
@@ -65,7 +65,7 @@ When the stack shows **CREATE_COMPLETE**, open the **Outputs** tab. It lists the
 
 | Output | What it opens | Sign in as |
 |---|---|---|
-| **QuickUrl** | Amazon Quick | Your AWS console role. Open the address in the browser where you are signed in to the console |
+| **QuickUrl** | AWS Quick | Your AWS console role. Open the address in the browser where you are signed in to the console |
 | **CoaConsoleUrl** | The COA console | `steward@procurement-demo.example` |
 | **WebAppUrl** | The web app | `analyst@procurement-demo.example` |
 
@@ -92,4 +92,4 @@ The stack goes to **ROLLBACK_COMPLETE** and **DeployLog** shows the reason. Fix 
 
 ## Optional: connect Quick chat to COA
 
-The labs do not need this step. It lets the chat agent in Amazon Quick call COA. Quick has no API for it, so it is a console step. The steps are in the file `reference/deployment.md` of the workshop repository (step 14, then step 15).
+The labs do not need this step. It lets the chat agent in AWS Quick call COA. Quick has no API for it, so it is a console step. The steps are in the file `reference/deployment.md` of the workshop repository (step 14, then step 15).

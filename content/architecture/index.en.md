@@ -21,7 +21,7 @@ COA is the [Context Ontology Accelerator](https://github.com/aws/context-ontolog
 
 ## How Quick and COA work together
 
-Business users keep using Amazon Quick. In the long term, COA holds the business definitions, so people and agents get the same answer to the same question.
+Business users keep using AWS Quick. In the long term, COA holds the business definitions, so people and agents get the same answer to the same question.
 
 Quick connects to COA as an MCP connector. An admin adds it once in Quick under **Connectors**, **Model Context Protocol (MCP)**. Each COA tool then becomes an action that Quick chat can call ([Quick MCP integration](https://docs.aws.amazon.com/quick/latest/userguide/mcp-integration.html)).
 
@@ -43,7 +43,7 @@ The call path: Quick chat → AgentCore Gateway (user sign-in through Amazon Cog
 
 | Agent | Runs in | Used by | Gets the definitions from |
 |---|---|---|---|
-| Quick chat agent | Amazon Quick | Business users | COA connector (MCP), plus the Quick Topic |
+| Quick chat agent | AWS Quick | Business users | COA connector (MCP), plus the Quick Topic |
 | Procurement agent | AgentCore Runtime, models in Amazon Bedrock | The CloudFront web app, other agents | COA MCP server through AgentCore Gateway |
 | Desktop assistants (Quick desktop, Cursor and others) | The user's laptop | Analysts and developers | COA MCP server |
 
@@ -57,7 +57,7 @@ Each box has a number. The two tables below follow a business user through the b
 %%{init: {"themeVariables": {"fontSize": "20px"}, "flowchart": {"nodeSpacing": 40, "rankSpacing": 50}}}%%
 flowchart TB
   U(("1<br/>Business user"))
-  subgraph QS["Amazon Quick"]
+  subgraph QS["AWS Quick"]
     CHAT["2 · Quick chat"]
     DASH["3 · Quick dashboards"]
     TOPIC["4 · Quick Topic<br/>instructions + relationships"]
@@ -126,7 +126,7 @@ How the data reaches SPICE, before any question (runs on each refresh and deploy
 
 ## Long term architecture (extends Quick start)
 
-Each box has a number. Business users still work in Amazon Quick. Quick now has two ways to answer:
+Each box has a number. Business users still work in AWS Quick. Quick now has two ways to answer:
 
 - **Quick's own semantic layer** (boxes 4 to 6), as in Quick start: dashboards, Topics and uploaded files.
 - **COA, through an MCP connector** (box 7): governed metrics with fixed SQL, contracts, and data from many sources, with a trace of how each answer was found.
@@ -139,7 +139,7 @@ The same COA (boxes 11 to 14) also serves the procurement agent and other agents
 %%{init: {"themeVariables": {"fontSize": "20px"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 45}}}%%
 flowchart TB
   U(("1<br/>Business user"))
-  subgraph QS["Amazon Quick"]
+  subgraph QS["AWS Quick"]
     CHAT["2 · Quick<br/>chat agent"]
     DASH["3 · Quick<br/>dashboards"]
     TOPIC["4 · Quick<br/>Topic"]
@@ -297,7 +297,7 @@ Use an AWS Glue ETL job when the data needs heavy transforms, many sources, or v
 
 This workshop is a demo, so it is not built for production availability.
 
-- **One Region.** Everything runs in US East (N. Virginia), `us-east-1`, where Amazon Quick and the Context Ontology Accelerator (COA) are deployed.
+- **One Region.** Everything runs in US East (N. Virginia), `us-east-1`, where AWS Quick and the Context Ontology Accelerator (COA) are deployed.
 - **One NAT gateway.** COA's network spans two Availability Zones but has one [NAT gateway](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html). If that zone fails, COA tasks in the private subnets lose outbound internet access.
 - **One task per COA service.** Each COA service on Amazon ECS runs one task by default.
 - **Amazon Neptune sizing.** COA uses one `db.r8g.large` instance by default.
@@ -306,9 +306,9 @@ For production, use one NAT gateway per Availability Zone, or VPC endpoints for 
 
 ## References
 
-- [Amazon Quick: Topics](https://docs.aws.amazon.com/quick/latest/userguide/topics.html)
-- [Amazon Quick: Dataset Enrichment](https://docs.aws.amazon.com/quick/latest/userguide/dataset-enrichment.html)
-- [Amazon Quick: UpdateDataSet API](https://docs.aws.amazon.com/quicksight/latest/APIReference/API_UpdateDataSet.html)
+- [AWS Quick: Topics](https://docs.aws.amazon.com/quick/latest/userguide/topics.html)
+- [AWS Quick: Dataset Enrichment](https://docs.aws.amazon.com/quick/latest/userguide/dataset-enrichment.html)
+- [AWS Quick: UpdateDataSet API](https://docs.aws.amazon.com/quicksight/latest/APIReference/API_UpdateDataSet.html)
 - [Context Ontology Accelerator announcement](https://aws.amazon.com/about-aws/whats-new/2026/07/aws-context--ontology-accelarator-generally-available/)
 - [Context Ontology Accelerator documentation](https://aws.github.io/context-ontology-accelerator/)
 - [AWS Prescriptive Guidance: Semantic layer for agentic AI](https://docs.aws.amazon.com/prescriptive-guidance/latest/semantic-layer-agentic-ai-ontology-reasoning-virtual-knowledge-graph/introduction.html)

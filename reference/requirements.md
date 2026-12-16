@@ -40,7 +40,7 @@
 
 | ID | AWS solution |
 |---|---|
-| R1 | Amazon S3, AWS Glue Data Catalog, Amazon Athena, AWS Lake Formation, Amazon Quick, all in one AWS account. |
+| R1 | Amazon S3, AWS Glue Data Catalog, Amazon Athena, AWS Lake Formation, AWS Quick, all in one AWS account. |
 | R2 | Glue column comments and Quick column descriptions, both generated from the template. |
 | R3 | Quick column notes, generated from the template. See [Lab 1](lab-1-semantic-layer.md). |
 | R4 | Columns of the Athena Gold view, described in Quick. |
@@ -58,7 +58,7 @@
 | R16 | Add the dataset to the Quick Topic and define the join key, then ask in chat. See [Lab 2](lab-2-upload-file.md). |
 | R17 | Quick dataset editor, **OUTPUT** tab: dataset description, custom instructions, and per column description and additional notes. A deploy check keeps git and Quick in step. See [Lab 3](lab-3-edit-semantic-layer.md). |
 | R18 | Athena Snowflake connector (queries run in Snowflake, no copy). For Iceberg tables: Glue catalog federation to Snowflake Horizon, governed by Lake Formation, no copy. To copy into S3: AWS Glue ETL Snowflake connection. (planned, not built) |
-| R19 | Glue catalog federation to Databricks Unity Catalog (Iceberg tables, or Delta with UniForm), no copy. Or the Amazon Quick Databricks connector (Direct Query). (planned, not built) |
+| R19 | Glue catalog federation to Databricks Unity Catalog (Iceberg tables, or Delta with UniForm), no copy. Or the AWS Quick Databricks connector (Direct Query). (planned, not built) |
 | R20 | Quick Topic reviewed answers (question plus checked answer). (planned, not built) |
 | R21 | One AWS account per customer. Inside it, Lake Formation tag-based access control and Quick row-level security where needed. (planned, not built) |
 | R22 | AWS CodePipeline watches the git repository. On each push to `main`, AWS CodeBuild checks for unsaved screen edits, runs `make deploy`, runs the tests. |

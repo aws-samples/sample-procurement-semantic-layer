@@ -1,6 +1,6 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: MIT-0
-"""Capture edits made in the Amazon Quick screens into git (template/ui_edits.yaml).
+"""Capture edits made in the AWS Quick screens into git (template/ui_edits.yaml).
 
 Why: deploys rebuild the Quick dataset and Topic from git. Without this step, a deploy would
 overwrite descriptions, synonyms, instructions, uploaded datasets and relationships that users
@@ -142,7 +142,7 @@ def main():
             sys.exit(1)
         print("OK: Quick and git match")
         return
-    header = "# Machine-written by deploy/export_ui_edits.py: edits made in the Amazon Quick screens.\n"
+    header = "# Machine-written by deploy/export_ui_edits.py: edits made in the AWS Quick screens.\n"
     EDITS.write_text(header + yaml.safe_dump(now, sort_keys=False, allow_unicode=True, width=120))
     print(f"wrote {EDITS}:", {k: list(v) for k, v in now.items()})
 

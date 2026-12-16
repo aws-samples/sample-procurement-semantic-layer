@@ -9,7 +9,7 @@ localeCodes:
 additionalLinks:
   - title: Context Ontology Accelerator on GitHub
     link: https://github.com/aws/context-ontology-accelerator
-  - title: Amazon Quick topics
+  - title: AWS Quick topics
     link: https://docs.aws.amazon.com/quick/latest/userguide/topics.html
   - title: Amazon Bedrock AgentCore
     link: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html

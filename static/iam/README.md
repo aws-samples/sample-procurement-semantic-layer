@@ -4,7 +4,7 @@
 
 How the statements are scoped:
 
-- Amazon Quick: read actions (`Describe*`, `List*`, `Search*`, `Get*`) on `*`. Write actions are a list of single actions for datasets, data sources, ingestions, topics, analyses, dashboards, spaces, flows, agents and action connectors, on resources of this account only. User, group, namespace, account and IAM policy assignment actions are not allowed.
+- AWS Quick: read actions (`Describe*`, `List*`, `Search*`, `Get*`) on `*`. Write actions are a list of single actions for datasets, data sources, ingestions, topics, analyses, dashboards, spaces, flows, agents and action connectors, on resources of this account only. User, group, namespace, account and IAM policy assignment actions are not allowed.
 - Amazon Athena: queries run only in the workgroups `primary` and `procurement-*`. Catalog reads are on the data catalogs of this account. Workgroup and data catalog create, change and delete are not allowed.
 - AWS Glue: read actions on `*`. Data quality write actions on resources of this account only. Glossary and asset write actions (Lab 10) are on `*`, because these Glue actions have no resource types in IAM. Table create and delete are scoped to the `procurement_*` databases.
 

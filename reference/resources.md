@@ -2,9 +2,9 @@
 
 ## Resources of a deployment
 
-The solution creates these resources in one AWS account, Region US East (N. Virginia). Replace `<account id>` with your AWS account ID and `<quick account name>` with the name of your Amazon Quick account (shown on the Quick sign-in page).
+The solution creates these resources in one AWS account, Region US East (N. Virginia). Replace `<account id>` with your AWS account ID and `<quick account name>` with the name of your AWS Quick account (shown on the Quick sign-in page).
 
-## Amazon Quick
+## AWS Quick
 
 | Resource | Link |
 |---|---|

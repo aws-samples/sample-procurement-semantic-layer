@@ -3,7 +3,7 @@
 """AgentCore Gateway Lambda target that forwards tool calls to the COA MCP server.
 
 Why a bridge: COA's MCP server accepts only a Cognito ID token issued to COA's MCP client,
-with a user email. AgentCore Gateway and the Amazon Quick MCP connector send OAuth access
+with a user email. AgentCore Gateway and the AWS Quick MCP connector send OAuth access
 tokens. Gateway checks the caller's sign-in; this function then calls COA as one service
 user (read-only data-analyst grant on the procurement namespace).
 

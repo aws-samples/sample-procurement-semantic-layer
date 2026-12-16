@@ -6,7 +6,7 @@
 2. Athena workgroup
 3. Glue database + tables, with descriptions from the template
 4. Athena Gold view `gold_spend` (metric building blocks + named filters)
-5. Lake Formation grants and S3 read for the Amazon Quick service role
+5. Lake Formation grants and S3 read for the AWS Quick service role
 """
 import json
 import subprocess

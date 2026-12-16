@@ -14,8 +14,8 @@ SSM parameters /procurement-workshop/created/<name> at create time. Without the 
 
 | Created by | Service | Resource (exact name or prefix) |
 |---|---|---|
-| run_all.py | Amazon Quick | account subscription, only when the deploy created it (record quick-subscription) |
-| run_all.py | Amazon Quick | user <SignInRole>/<session>, only when the deploy registered it (record quick-user) |
+| run_all.py | AWS Quick | account subscription, only when the deploy created it (record quick-subscription) |
+| run_all.py | AWS Quick | user <SignInRole>/<session>, only when the deploy registered it (record quick-user) |
 | run_all.py | SSM | /coa/config (COA admin email) |
 | run_all.py, setup_coa_build.py | CodeBuild, IAM, CloudWatch Logs | projects coa-deploy, coa-destroy; role coa-deploy-codebuild; log groups /codebuild/coa-deploy, /codebuild/coa-destroy |
 | COA deploy.sh (buildspec-coa-deploy.yml) | CloudFormation | stacks coa-dev-* (COA's own teardown scripts/destroy.sh deletes them; record coa) |
@@ -25,8 +25,8 @@ SSM parameters /procurement-workshop/created/<name> at create time. Without the 
 | day0 deploy_data.py | Athena | workgroup procurement-day0 |
 | day0 deploy_data.py | Glue, Lake Formation | database procurement_day0 (tables, views gold_spend, raw_invoices; grants go with it) |
 | day0 deploy_data.py | IAM | inline policy procurement-day0-data-access on aws-quicksight-service-role-v0; the role itself only with record quick-service-role |
-| day0 deploy_quick.py | Amazon Quick | data source procurement-day0-athena; datasets procurement-day0-spend, procurement-day0-raw; topics procurement-day0-topic, procurement-day0-raw-topic |
-| day0 deploy_dashboard.py | Amazon Quick | analysis procurement-day0-analysis, dashboard procurement-day0-dashboard |
+| day0 deploy_quick.py | AWS Quick | data source procurement-day0-athena; datasets procurement-day0-spend, procurement-day0-raw; topics procurement-day0-topic, procurement-day0-raw-topic |
+| day0 deploy_dashboard.py | AWS Quick | analysis procurement-day0-analysis, dashboard procurement-day0-dashboard |
 | longterm deploy_lake.py | S3 | bucket procurement-lt-<account> (bronze/, silver/, documents/, athena-results/) |
 | longterm deploy_lake.py | Athena | workgroup procurement-lt |
 | longterm deploy_lake.py | Glue, Lake Formation | databases procurement_bronze, procurement_silver, procurement_gold (grants go with them) |
@@ -40,8 +40,8 @@ SSM parameters /procurement-workshop/created/<name> at create time. Without the 
 | deploy_agent.py (starter toolkit) | AgentCore, IAM, S3, Logs | runtime procurement_agent, role procurement-lt-agent-runtime, workload identity procurement_agent-*, objects procurement_agent/ in bucket bedrock-agentcore-codebuild-sources-<account>-us-east-1 (the bucket too when nothing else is in it), log groups /aws/bedrock-agentcore/runtimes/procurement_agent-*, trace log delivery, source and destination procurement_agent-* |
 | deploy_web.py | S3, CloudFront | bucket procurement-lt-web-<account>; distribution with comment "Procurement web app (long-term demo)"; origin access control procurement-lt-web-oac |
 | deploy_web.py | DynamoDB, Lambda, IAM, API Gateway, Logs | table procurement-lt-web-questions; function procurement-lt-chat-api, role procurement-lt-chat-api-role; HTTP API procurement-lt-chat-api; log group /aws/lambda/procurement-lt-chat-api |
-| deploy_quick_lt.py (optional) | Amazon Quick | spaces procurement-lt-space, procurement-raw-space; agent procurement-lt-assistant; action connector "COA procurement" |
-| Lab 2 (participant) | Amazon Quick | dataset "Supplier risk (uploaded)" and FILE data sources supplier_risk.xlsx / supplier_risk.csv |
+| deploy_quick_lt.py (optional) | AWS Quick | spaces procurement-lt-space, procurement-raw-space; agent procurement-lt-assistant; action connector "COA procurement" |
+| Lab 2 (participant) | AWS Quick | dataset "Supplier risk (uploaded)" and FILE data sources supplier_risk.xlsx / supplier_risk.csv |
 | Lab 4 (participant) | IAM, Glue | role procurement-lt-dq-config; rulesets procurement-lt-fact-invoice-rules, procurement-lt-dim-supplier-rules, and SIMPLE-DataQualityEvaluationConfigManagedRuleset (Glue makes it for the baseline; deleted only when no configuration uses SIMPLE); evaluation configs procurement-lt-silver-baseline, procurement-lt-fact-invoice, procurement-lt-dim-supplier; table lab_new_supplier_invoices (goes with procurement_silver, its files with the bucket) |
 | the stack | CloudWatch Logs, Lake Formation | log groups the stack does not manage itself (/codebuild/<stack>-deploy, /aws/lambda/<stack>-StartFunction-*); the stack's build role in the Lake Formation administrators |
 
@@ -220,7 +220,7 @@ def live_stacks(prefix):
     return out
 
 
-# ---------- Amazon Quick ----------
+# ---------- AWS Quick ----------
 
 def quick_identity_region():
     try:
@@ -327,7 +327,7 @@ def quick_subscription():
         q.update_account_settings(AwsAccountId=ACCOUNT, DefaultNamespace="default", TerminationProtectionEnabled=False)
         q.delete_account_subscription(AwsAccountId=ACCOUNT)
         wait_until(lambda: not quick_subscribed(), "Quick subscription", timeout=1800, every=30)
-        done("Amazon Quick account subscription")
+        done("AWS Quick account subscription")
     drop_marker("quick-subscription")
 
 
@@ -882,7 +882,7 @@ def main():
     print("\n== Web app ==", flush=True)
     disable_distribution()
     web()
-    print("\n== Amazon Quick ==", flush=True)
+    print("\n== AWS Quick ==", flush=True)
     if quick_subscribed():
         quick_assets()
     quick_user_and_role()

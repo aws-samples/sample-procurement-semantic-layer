@@ -10,7 +10,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DOCS = {
-    "Amazon Quick": "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
+    "AWS Quick": "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
     "Amazon Bedrock AgentCore": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html",
     "Amazon Bedrock": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html",
     "AWS Glue Data Quality": "https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html",

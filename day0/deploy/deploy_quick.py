@@ -1,6 +1,6 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: MIT-0
-"""Deploy the Day 0 Amazon Quick layer (idempotent).
+"""Deploy the Day 0 AWS Quick layer (idempotent).
 
 1. Athena data source (workgroup procurement-day0)
 2. SPICE dataset on gold_spend, new data preparation experience
