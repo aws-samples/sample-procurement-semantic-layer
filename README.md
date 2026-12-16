@@ -11,10 +11,16 @@ This git repo contains all the assets required to deploy the semantic layer in y
 This git repo is also used to deliver the [Procurement semantic layer on AWS](https://catalog.workshops.aws/workshops/5a7d6901-2852-4358-a7c9-28276ef267c8/en-US) workshop.
 
 Whether you deploy this semantic layer in your AWS account or run the semantic layer as an AWS Workshop session, this semantic layer for procurement data on AWS uses:
-
-- Amazon Quick for chat and dashboards
-- [Context Ontology Accelerator (COA)](https://github.com/aws/context-ontology-accelerator) for governed metrics, an ontology and access control
+- Amazon Quick for AI chat and BI dashboards
+- [Context Ontology Accelerator (COA)](https://github.com/aws/context-ontology-accelerator) for governed metrics, ontology and access control
 - Amazon Bedrock AgentCore to run an AI agent that uses the semantic layer.
+
+Specifically, there are 4 options to use the semantic layer:
+- Amazon Quick: business users ask questions in natural language and use dashboards. They can upload files (Excel, CSV) and join them to the data, and edit the definitions in the screens, with no code.
+- COA console: a data steward reviews and extends the ontology and the metrics, and tests answers in the Playground.
+- AI agents: agents call the COA tools over MCP through Amazon Bedrock AgentCore Gateway. Quick and desktop assistants such as Kiro, Claude and Cursor can connect the same way.
+- Web app: a simple chat with an AI assistant that reads tables and documents (unstructured data) together, using the semantic layer.
+
 
 ## Architecture
 
@@ -31,18 +37,11 @@ Whether you deploy this semantic layer in your AWS account or run the semantic l
 | 7 | ERP extracts and contract PDFs land in [Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html). [AWS Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html) builds the Silver and Gold layers, and [AWS Glue Data Quality](https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html) checks the Silver layer. Snowflake data stays in place and Athena reads it with [federated query](https://docs.aws.amazon.com/athena/latest/ug/connect-to-a-data-source.html). |
 | 8 | [AWS CloudFormation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html) and [AWS CodeBuild](https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html) deploy everything from this git repository. |
 
-**Four ways to use the semantic layer.**
-
-- Amazon Quick: business users ask questions in natural language and use dashboards. They can upload files (Excel, CSV) and join them to the data, and edit the definitions in the screens, with no code.
-- COA console: a data steward reviews and extends the ontology and the metrics, and tests answers in the Playground.
-- AI agents: agents call the COA tools over MCP through Amazon Bedrock AgentCore Gateway. Quick and desktop assistants such as Kiro, Claude and Cursor can connect the same way.
-- Web app: a simple chat with an AI assistant that reads tables and documents (unstructured data) together, using the semantic layer.
-
 ## Deployment instructions
 
-One AWS CloudFormation stack deploys everything in your AWS account. The stack runs the deploy in AWS CodeBuild and takes about 1.5 hours.
+One AWS CloudFormation stack deploys everything in your AWS account. The stack deployment takes about 1.5 hours.
 
-> **Warning.** The deploy creates resources that cost money while they exist, and it runs in AWS CodeBuild with an IAM role that has administrator access, because it creates IAM roles, a VPC and other resources. Use a sandbox account, not a production account. See [Delete the deployment](#delete-the-deployment) at the end.
+> **Warning.** The deploy creates resources with generates costs in your aws account while they exists, and it runs in AWS CodeBuild with an IAM role that has administrator access, because it creates IAM roles, a VPC and other resources. It's recommended to first test and evaluate it using a sandbox aws account, not a production account. Another option is to test and evaluate the semantic layer in an AWS Workshop session.b See [Delete the deployment](#delete-the-deployment) at the end for undeploy instructions.
 
 ### What you need
 
