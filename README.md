@@ -17,9 +17,9 @@ Whether you deploy this semantic layer in your AWS account or run the semantic l
 
 Specifically, there are 4 options to use the semantic layer:
 - Amazon Quick: business users ask questions in natural language and use dashboards. They can upload files (Excel, CSV) and join them to the data, and edit the definitions in the screens, with no code.
-- COA console: a data steward reviews and extends the ontology and the metrics, and tests answers in the Playground.
-- AI agents: agents call the COA tools over MCP through Amazon Bedrock AgentCore Gateway. Quick and desktop assistants such as Kiro, Claude and Cursor can connect the same way.
-- Web app: a simple chat with an AI assistant that reads tables and documents (unstructured data) together, using the semantic layer.
+- COA console: using COA web interface, a data steward reviews and extends the ontology and the metrics, and tests answers in the Playground.
+- AI agents: agents call the COA tools over MCP through Amazon Bedrock AgentCore Gateway. Amazon Quick and desktop assistants such as Kiro, Claude and Cursor can connect the same way.
+- Web app: a simple web chat with an AI assistant that reads tables and documents (unstructured data) together, using the semantic layer, to answer user questions.
 
 
 ## Architecture
