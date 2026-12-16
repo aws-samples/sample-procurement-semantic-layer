@@ -8,7 +8,7 @@ A semantic layer holds the business meaning: what each table and column means, t
 
 This git repo contains all the assets required to deploy the semantic layer in your AWS account, using an [AWS CloudFormation template](deploy/workshop.yaml).
 
-This git repo is also used to deliver the Procurement semantic layer on AWS workshop.
+This git repo is also used to deliver the [Procurement semantic layer on AWS](https://catalog.workshops.aws/workshops/5a7d6901-2852-4358-a7c9-28276ef267c8/en-US) workshop.
 
 Whether you deploy this semantic layer in your AWS account or run the semantic layer as an AWS Workshop session, this semantic layer for procurement data on AWS uses:
 
