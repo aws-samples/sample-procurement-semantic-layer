@@ -1,5 +1,5 @@
 ---
-title: "Procurement semantic layer using Context Ontology Accelerator, Amazon Quick and Amazon Bedrock AgentCore"
+title: "Procurement semantic layer using Context Ontology Accelerator, AWS Quick and Amazon Bedrock AgentCore"
 weight: 0
 ---
 

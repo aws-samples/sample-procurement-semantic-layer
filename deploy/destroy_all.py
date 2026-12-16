@@ -37,17 +37,17 @@ SSM parameters /procurement-workshop/created/<name> at create time. Without the 
 | setup_coa.py | COA | namespace procurement, sources, ontology, metrics, grants (deleted with COA) |
 | deploy_gateway.py | Lambda, IAM, Logs | function procurement-lt-coa-bridge, role procurement-lt-coa-bridge-role, log group /aws/lambda/procurement-lt-coa-bridge |
 | deploy_gateway.py | AgentCore, IAM | gateway procurement-lt-gateway with target coa, role procurement-lt-gateway-role, workload identity procurement-lt-gateway-* |
-| deploy_agent.py (starter toolkit) | AgentCore, IAM, S3, Logs | runtime procurement_agent, role procurement-lt-agent-runtime, workload identity procurement_agent-*, objects procurement_agent/ in bucket bedrock-agentcore-codebuild-sources-<account>-us-east-1 (the bucket too when nothing else is in it), log groups /aws/bedrock-agentcore/runtimes/procurement_agent-*, trace log delivery, source and destination procurement_agent-* |
+| deploy_agent.py | AgentCore, IAM, S3, Logs | runtime procurement_agent, role procurement-lt-agent-runtime, workload identity procurement_agent-*, bucket procurement-lt-agent-code-<account> (deploys before December 2026: objects procurement_agent/ in bucket bedrock-agentcore-codebuild-sources-<account>-us-east-1, the bucket too when nothing else is in it), log groups /aws/bedrock-agentcore/runtimes/procurement_agent-*, trace log delivery, source and destination procurement_agent-* |
 | deploy_web.py | S3, CloudFront | bucket procurement-lt-web-<account>; distribution with comment "Procurement web app (long-term demo)"; origin access control procurement-lt-web-oac |
 | deploy_web.py | DynamoDB, Lambda, IAM, API Gateway, Logs | table procurement-lt-web-questions; function procurement-lt-chat-api, role procurement-lt-chat-api-role; HTTP API procurement-lt-chat-api; log group /aws/lambda/procurement-lt-chat-api |
 | deploy_quick_lt.py (optional) | AWS Quick | spaces procurement-lt-space, procurement-raw-space; agent procurement-lt-assistant; action connector "COA procurement" |
 | Lab 2 (participant) | AWS Quick | dataset "Supplier risk (uploaded)" and FILE data sources supplier_risk.xlsx / supplier_risk.csv |
-| Lab 4 (participant) | IAM, Glue | role procurement-lt-dq-config; rulesets procurement-lt-fact-invoice-rules, procurement-lt-dim-supplier-rules, and SIMPLE-DataQualityEvaluationConfigManagedRuleset (Glue makes it for the baseline; deleted only when no configuration uses SIMPLE); evaluation configs procurement-lt-silver-baseline, procurement-lt-fact-invoice, procurement-lt-dim-supplier; table lab_new_supplier_invoices (goes with procurement_silver, its files with the bucket) |
+| deploy_dq_role.py, Lab 4 (participant) | IAM, Glue | role procurement-lt-dq-config and its boundary policy procurement-lt-dq-boundary; rulesets procurement-lt-fact-invoice-rules, procurement-lt-dim-supplier-rules, and SIMPLE-DataQualityEvaluationConfigManagedRuleset (Glue makes it for the baseline; deleted only when no configuration uses SIMPLE); evaluation configs procurement-lt-silver-baseline, procurement-lt-fact-invoice, procurement-lt-dim-supplier; table lab_new_supplier_invoices (goes with procurement_silver, its files with the bucket) |
 | the stack | CloudWatch Logs, Lake Formation | log groups the stack does not manage itself (/codebuild/<stack>-deploy, /aws/lambda/<stack>-StartFunction-*); the stack's build role in the Lake Formation administrators |
 
 Not deleted: Glue Data Quality results and statistics (no delete API, Glue keeps them 90 days), Athena query
 history, CloudTrail events, the Quick SPICE purchase mode (set to automatic by deploy_quick.py), the AgentCore
-service-linked roles, and CloudWatch Transaction Search (an account setting the starter toolkit may turn on).
+service-linked roles, and CloudWatch Transaction Search (an account setting that deploys before December 2026 may have turned on).
 
 COA: the script runs COA's own teardown (longterm/coa/setup_coa_build.py --destroy, then a build of
 coa-destroy). AgentCore keeps the network interfaces of COA's runtimes up to about 8 hours after they are
@@ -352,7 +352,8 @@ def agentcore():
     for w in workload_identities():
         ctl.delete_workload_identity(name=w)
         done(f"AgentCore workload identity {w}")
-    toolkit = f"bedrock-agentcore-codebuild-sources-{ACCOUNT}-{REGION}"
+    bucket(f"procurement-lt-agent-code-{ACCOUNT}")  # the agent code package (deploy_agent.py)
+    toolkit = f"bedrock-agentcore-codebuild-sources-{ACCOUNT}-{REGION}"  # deploys made before December 2026
     bucket(toolkit, prefix="procurement_agent/")
     if exists(c["s3"].head_bucket, Bucket=toolkit):
         v = c["s3"].list_object_versions(Bucket=toolkit, MaxKeys=1)
@@ -534,6 +535,13 @@ def lab4():
         g.delete_data_quality_ruleset(Name=SIMPLE_RULESET)
         done(f"Glue data quality ruleset {SIMPLE_RULESET} (Glue made it for the Lab 4 baseline; no configuration uses it)")
     role("procurement-lt-dq-config")
+    policy_arn = f"arn:aws:iam::{ACCOUNT}:policy/procurement-lt-dq-boundary"
+    if exists(c["iam"].get_policy, PolicyArn=policy_arn):
+        for v in c["iam"].list_policy_versions(PolicyArn=policy_arn)["Versions"]:
+            if not v["IsDefaultVersion"]:
+                c["iam"].delete_policy_version(PolicyArn=policy_arn, VersionId=v["VersionId"])
+        c["iam"].delete_policy(PolicyArn=policy_arn)
+        done("IAM policy procurement-lt-dq-boundary")
 
 
 SIMPLE_RULESET = "SIMPLE-DataQualityEvaluationConfigManagedRuleset"
@@ -764,7 +772,7 @@ def remaining():
     def chk(ok, what):
         if ok:
             left.append(what)
-    for b in (f"procurement-day0-{a}", f"procurement-lt-{a}", f"procurement-lt-web-{a}"):
+    for b in (f"procurement-day0-{a}", f"procurement-lt-{a}", f"procurement-lt-web-{a}", f"procurement-lt-agent-code-{a}"):
         chk(exists(c["s3"].head_bucket, Bucket=b), f"S3 bucket {b}")
     try:
         chk(c["s3"].list_objects_v2(Bucket=f"bedrock-agentcore-codebuild-sources-{a}-{REGION}", Prefix="procurement_agent/",

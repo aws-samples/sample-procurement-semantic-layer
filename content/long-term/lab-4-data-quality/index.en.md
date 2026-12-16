@@ -35,7 +35,7 @@ sequenceDiagram
   participant T as Silver tables in the Glue Data Catalog and S3
   participant C as Glue console
   Note over U,R: Setup, once
-  U->>R: IAM console: create role, add pass-role policy
+  U->>R: IAM console: add pass-role policy
   U->>G: Glue console: save two DQDL rulesets (own rules)
   U->>CS: paste 3 AWS CLI commands
   CS->>G: CreateDataQualityEvaluationConfig x3 (Glue API, your sign-in)
@@ -64,29 +64,11 @@ sequenceDiagram
 3. If the console shows a tip box (for example **Service menu** or **Unified Search**), press Esc to close it. If it stays, ignore it: it does not block any step. Do not choose **Next** in it: that only moves the tip. If a cookie banner covers the page, choose **Accept** or **Decline** first.
 4. Glue Data Quality cannot be switched on in the console for a whole database. Part 3 uses AWS CloudShell, the command line inside the console, for that step: you paste four blocks. Part 6 and the Undo also use CloudShell for a few commands, because the Glue console does not show the baseline statistics or delete the configurations. Everything else is in the console screens.
 
-## Part 1: create the role that Glue uses
+## Part 1: let the role pass itself to Glue
 
-Glue Data Quality assumes this role to find the tables, read their files and start the runs.
+Glue Data Quality assumes the role `procurement-lt-dq-config` to find the tables, read their files and start the runs. The deploy created it for you. It trusts only AWS Glue. It has `AWSGlueServiceRole` and read access to the lake bucket. Its permissions boundary caps what it can ever do. One permission is missing on purpose, and you add it now.
 
-1. Open the IAM console, then **Roles**, then **Create role**: [IAM console, Roles](https://us-east-1.console.aws.amazon.com/iam/home#/roles).
-2. Under **Trusted entity type**, keep **AWS service**. Open the list **Service or use case**, type `Glue`, and choose **Glue**. Choose **Next**.
-3. In **Permissions policies**, search for this name, tick it, and clear the search box:
-
-   :code[AWSGlueServiceRole]{showCopyAction=true}
-
-4. Search for this name and tick it too. The page now says **Permissions policies (2/...)**. Choose **Next**.
-
-   :code[AmazonS3FullAccess]{showCopyAction=true}
-
-   This is for a workshop account. In your own production account, give the role read access to the bucket of the lake only.
-
-5. In **Role name**, enter this name. Choose **Create role**.
-
-   :code[procurement-lt-dq-config]{showCopyAction=true}
-
-![Role name, before you choose Create role](/static/images/lab4-01-role-name.png)
-
-6. In the list of roles, search for `procurement-lt-dq-config` and open it. Choose **Add permissions**, then **Create inline policy**. Next to **Policy editor**, choose **JSON**. Select the text in the editor and paste this policy:
+1. Open the IAM console, then **Roles**: [IAM console, Roles](https://us-east-1.console.aws.amazon.com/iam/home#/roles). Search for `procurement-lt-dq-config` and open it. The tab **Permissions** lists `AWSGlueServiceRole` and `lake-read`. Choose **Add permissions**, then **Create inline policy**. Next to **Policy editor**, choose **JSON**. Select the text in the editor and paste this policy:
 
    :::code{showCopyAction=true showLineNumbers=false}
    {
@@ -104,11 +86,11 @@ Glue Data Quality assumes this role to find the tables, read their files and sta
 
 ![The pass-role policy in the JSON editor](/static/images/lab4-02-pass-role.png)
 
-7. Choose **Next**. Enter this policy name and choose **Create policy**. The page says **Policy pass-role-to-glue created.**
+2. Choose **Next**. Enter this policy name and choose **Create policy**. The page says **Policy pass-role-to-glue created.**
 
    :code[pass-role-to-glue]{showCopyAction=true}
 
-Why step 6: Glue starts each run with the role, and the role must be allowed to pass itself to Glue. `AWSGlueServiceRole` does not allow that. Without the policy, no run starts and no screen shows an error. We saw this: the configuration was created, and nothing ran. AWS CloudTrail showed `AccessDenied` for `iam:PassRole` on the events of the role.
+Why: Glue starts each run with the role, and the role must be allowed to pass itself to Glue. `AWSGlueServiceRole` does not allow that. Without the policy, no run starts and no screen shows an error. We saw this: the configuration was created, and nothing ran. AWS CloudTrail showed `AccessDenied` for `iam:PassRole` on the events of the role.
 
 ## Part 2: save the rules of the two key tables
 
@@ -347,7 +329,7 @@ Run the steps in this order. The results that Glue already stored stay with the 
    :code[DROP TABLE procurement_silver.lab_new_supplier_invoices]{showCopyAction=true}
 
 3. Open the AWS Glue console, then **Databases**, then **procurement_silver**. On the row **fact_invoice**, choose **View data quality**. Scroll down to the list of rulesets. Choose the round button of `procurement-lt-fact-invoice-rules`, choose **Actions** above the list, then **Delete ruleset**, and choose **Delete** in the window. The list says **No rules to display**. Do the same for `procurement-lt-dim-supplier-rules` on **dim_supplier**. The ruleset `SIMPLE-DataQualityEvaluationConfigManagedRuleset` of the baseline is not in these lists. Glue manages it, and there is nothing to delete.
-4. Open the IAM console, then **Roles**. Open `procurement-lt-dq-config`, choose **Delete**, and confirm with the role name.
+4. Open the IAM console, then **Roles**. Open `procurement-lt-dq-config`. On the tab **Permissions**, select `pass-role-to-glue`, choose **Remove**, and confirm. The role itself stays: the workshop cleanup deletes it.
 
 The data files of the lab table stay in the Athena results location of the workgroup `procurement-lt` in Amazon S3. They are small and you can delete them there.
 

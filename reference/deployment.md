@@ -115,10 +115,8 @@ Run these steps in order, in your own AWS account (R21), Region `us-east-1`. Eac
 | AWS Quick Enterprise, with an Author Pro or Admin Pro user | Chat agents, spaces and MCP connectors |
 | Amazon Bedrock access to Anthropic Claude and Cohere Embed models | COA and the procurement agent |
 | Day 0 deployed (`make deploy`) | The Quick Topic and datasets (boxes 4 to 6) |
-| Python 3.12 with `boto3`, `pyyaml`, `pandas`, `pyarrow`, `reportlab`, `bedrock-agentcore-starter-toolkit` | The deploy scripts |
+| Python 3.12 with `boto3`, `pyyaml`, `pandas`, `pyarrow`, `reportlab`, `boto3`, `uv` | The deploy scripts. `uv` builds the agent package |
 | One free VPC, Internet gateway and Elastic IP in the Region | COA creates its own network |
-
-Install `bedrock-agentcore-starter-toolkit` in its own `pip install` command, after the other packages. In one command with the pinned packages, `pip` picks version 0.0.1, which has no `agentcore` command.
 
 ### Steps
 

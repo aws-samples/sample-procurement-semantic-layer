@@ -94,7 +94,12 @@
         "glue:PutAttachment",
         "glue:DeleteAttachment"
       ],
-      "Resource": "*"
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-1"
+        }
+      }
     },
     {
       "Sid": "GlueTablesOfTheWorkshopDatabases",
@@ -161,8 +166,6 @@
       "Sid": "Lab4RoleForGlue",
       "Effect": "Allow",
       "Action": [
-        "iam:CreateRole",
-        "iam:DeleteRole",
         "iam:GetRole",
         "iam:PutRolePolicy",
         "iam:DeleteRolePolicy",
@@ -172,23 +175,6 @@
         "iam:ListInstanceProfilesForRole"
       ],
       "Resource": "arn:aws:iam::{{.AccountId}}:role/procurement-lt-dq-config"
-    },
-    {
-      "Sid": "Lab4AttachOnlyTheTwoManagedPolicies",
-      "Effect": "Allow",
-      "Action": [
-        "iam:AttachRolePolicy",
-        "iam:DetachRolePolicy"
-      ],
-      "Resource": "arn:aws:iam::{{.AccountId}}:role/procurement-lt-dq-config",
-      "Condition": {
-        "ArnEquals": {
-          "iam:PolicyARN": [
-            "arn:aws:iam::aws:policy/service-role/AWSGlueServiceRole",
-            "arn:aws:iam::aws:policy/AmazonS3FullAccess"
-          ]
-        }
-      }
     },
     {
       "Sid": "Lab4PassRoleOnlyToGlue",
@@ -206,7 +192,11 @@
       "Effect": "Deny",
       "Action": [
         "sts:AssumeRole",
-        "iam:UpdateAssumeRolePolicy"
+        "iam:UpdateAssumeRolePolicy",
+        "iam:PutRolePermissionsBoundary",
+        "iam:DeleteRolePermissionsBoundary",
+        "iam:AttachRolePolicy",
+        "iam:DeleteRole"
       ],
       "Resource": "arn:aws:iam::{{.AccountId}}:role/procurement-lt-dq-config"
     },

@@ -13,7 +13,7 @@ Creates:
        procurement-lt-dim-supplier      table level, own rules
 Triggers: ONCE (first look) and METADATA_CHANGE (every Apache Iceberg commit, so every ETL run).
 Usage: AWS_PROFILE=<profile> python deploy_quality.py [--undo]
-  --undo  deletes the configurations, the rulesets and the role. Results stay with the tables.
+  --undo  deletes the configurations, the rulesets and the inline policy of the role. Results stay with the tables.
 """
 import json
 import pathlib
@@ -163,8 +163,7 @@ def undo():
             pass
     try:
         iam.delete_role_policy(RoleName=ROLE, PolicyName="dq-config")
-        iam.delete_role(RoleName=ROLE)
-        print(f"deleted role {ROLE}")
+        print(f"deleted the inline policy dq-config of {ROLE} (the deploy owns the role)")
     except iam.exceptions.NoSuchEntityException:
         pass
 

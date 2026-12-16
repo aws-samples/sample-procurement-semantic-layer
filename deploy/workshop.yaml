@@ -89,9 +89,7 @@ Resources:
               runtime-versions:
                 python: 3.12
               commands:
-                - python -m pip install -q -r day0/requirements.txt reportlab
-                # a separate command: together with the pinned packages pip picks an empty 0.0.1 version of the toolkit
-                - python -m pip install -q bedrock-agentcore-starter-toolkit uv
+                - python -m pip install -q -r day0/requirements.txt reportlab boto3==1.45.1 uv==0.13.16
             build:
               commands:
                 - python deploy/run_all.py

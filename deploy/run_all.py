@@ -17,6 +17,7 @@ import json
 import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -170,9 +171,8 @@ def coa_deployed():
 
 def check_tools():
     """Fail in the first minute, not after two hours, when a tool the later steps need is missing."""
-    agentcore = pathlib.Path(sys.executable).with_name("agentcore")
-    if not agentcore.exists():
-        raise RuntimeError(f"{agentcore} is missing: pip install bedrock-agentcore-starter-toolkit did not install the agentcore command")
+    if not (shutil.which("uv") or pathlib.Path(sys.executable).with_name("uv").exists()):
+        raise RuntimeError("uv is missing: pip install uv. The agent deploy builds its package with it")
 
 
 MODELS = [("us.anthropic.claude-sonnet-4-6", "converse"), ("us.anthropic.claude-sonnet-5", "converse"),
@@ -240,6 +240,7 @@ def deploy():
     step("Contract PDFs", [sys.executable, "longterm/data/make_contracts.py"])
     step("Data lake", [sys.executable, "longterm/data/deploy_lake.py"])
     step("Test the data lake", [sys.executable, "longterm/tests/test_lake.py"])
+    step("Lab 4 role for Glue Data Quality", [sys.executable, "longterm/data/deploy_dq_role.py"])
     if coa_build:
         wait_build(coa_build)
     step("Identity", [sys.executable, "longterm/identity/setup_identity.py"])
