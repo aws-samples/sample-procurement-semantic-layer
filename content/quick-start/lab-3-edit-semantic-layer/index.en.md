@@ -52,6 +52,7 @@ Dataset Evaluation sends your questions to Quick agents that know nothing about 
 2. Choose **OUTPUT** (top left). Choose **Run evaluation** (top right, next to **Refine metadata**). A chat panel opens on the left. It asks for the question set.
 
 ![The OUTPUT tab with the button Run evaluation](/static/images/lab3-05-run-evaluation.png)
+
 3. Paste this question set into the chat box and press Enter. It has 5 questions, each with the correct answer (taken from Athena):
 
    :::code{language=json showCopyAction=true showLineNumbers=false}

@@ -48,6 +48,7 @@ weight: 40
 2. Wait 30 to 70 seconds. The chat shows **Run completed** and the flow tab shows **Completed**. Result in our runs: all 10 suppliers flagged, about $1.3 to $1.6 million over PO in total, with Glade Trail Equipment and SLATE FERRY SYSTEMS INC at the top. The numbers differ between runs.
 
 ![The result of the flow run](/static/images/lab11-02-flow-result.png)
+
 3. Read the note at the end. Quick says how it counted. In one run it counted only invoice lines above their PO. In another run it used the topic's definition of price variance, where lines under PO reduce a supplier's total. In one run the Topic did not answer the plain-language question, so Quick queried the dataset behind the Topic with the Topic's rules, and said so.
 
 The flow compares invoice lines with the PO amounts that the dataset already holds. It is not a three-way match with goods receipts.

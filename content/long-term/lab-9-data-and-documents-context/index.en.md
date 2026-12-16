@@ -94,7 +94,7 @@ Nothing in this map comes from the contract documents yet. The documents were sc
 
 The ontology now has two halves: the table classes from Part 1 and the document classes from Part 2. The bridge links them.
 
-1. Choose **Induction**. If the page still shows the proposal you accepted, choose **Back**. Then choose **Start induction**.
+1. In the left menu, choose another page (for example **Metrics**), then choose **Induction**. The page shows **Start induction**. Choose it.
 2. For **Strategy**, choose **Bridge documents to tables**. It needs no source: it reads the ontology. Choose **Start induction**.
 
 ![The bridge between documents and tables](/static/images/lab9-05-bridge-dialog.png)
