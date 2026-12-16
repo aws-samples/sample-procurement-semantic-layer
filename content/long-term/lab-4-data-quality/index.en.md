@@ -29,8 +29,8 @@ What happens in this lab, from the setup to the results:
 sequenceDiagram
   autonumber
   actor U as You
-  participant CS as [AWS CloudShell](https://docs.aws.amazon.com/cloudshell/latest/userguide/welcome.html)
-  participant G as [AWS Glue Data Quality](https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html)
+  participant CS as AWS CloudShell
+  participant G as AWS Glue Data Quality
   participant R as IAM role procurement-lt-dq-config
   participant T as Silver tables in the Glue Data Catalog and S3
   participant C as Glue console
