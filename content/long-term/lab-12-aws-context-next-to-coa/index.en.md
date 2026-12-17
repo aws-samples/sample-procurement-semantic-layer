@@ -46,7 +46,7 @@ flowchart LR
 - [AWS Context customization](https://docs.aws.amazon.com/context/latest/userguide/context-customization.html): query examples, data dictionary and retrieval instructions
 - [Structured data grounding](https://docs.aws.amazon.com/context/latest/userguide/ontology-grounding-how-it-works.html): links from columns to ontology properties, held for review
 - [Amazon Bedrock Knowledge Bases](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html): parse, chunk and index the PDFs
-- [AWS CloudShell](https://docs.aws.amazon.com/cloudshell/latest/userguide/welcome.html): two steps of the Undo
+- [AWS CloudShell](https://docs.aws.amazon.com/cloudshell/latest/userguide/welcome.html): the commands of the Undo (steps 5 to 11)
 
 ## Before you start
 

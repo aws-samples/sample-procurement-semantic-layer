@@ -9,9 +9,7 @@
         "quicksight:List*",
         "quicksight:Search*",
         "quicksight:Get*",
-        "quicksight:BatchGet*",
-        "quicksight:PassDataSet",
-        "quicksight:PassDataSource"
+        "quicksight:BatchGet*"
       ],
       "Resource": "*"
     },
@@ -57,7 +55,9 @@
         "quicksight:CreateActionConnector",
         "quicksight:UpdateActionConnector",
         "quicksight:DeleteActionConnector",
-        "quicksight:UpdateActionConnectorPermissions"
+        "quicksight:UpdateActionConnectorPermissions",
+        "quicksight:PassDataSet",
+        "quicksight:PassDataSource"
       ],
       "Resource": "arn:aws:quicksight:*:{{.AccountId}}:*"
     },
