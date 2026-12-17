@@ -5,7 +5,7 @@ weight: 100
 
 ::alert[At an AWS event you can skip this page. AWS Workshop Studio deletes the temporary account and its resources when the event ends.]{type="info"}
 
-In your own AWS account, the workshop resources cost money until you delete them. Deleting the AWS CloudFormation stack deletes everything the workshop created, except the items in [What stays after cleanup](#what-stays-after-cleanup): the data, the AWS Quick assets, the Context Ontology Accelerator (COA), the procurement agent and the web app. It also deletes what you created in the labs.
+In your own AWS account, the workshop resources cost money until you delete them. Deleting the AWS CloudFormation stack deletes what the workshop created: the data, the AWS Quick assets, the Context Ontology Accelerator (COA), the procurement agent and the web app. It also deletes what you created in the labs. A few account-level items stay: see [What stays after cleanup](#what-stays-after-cleanup).
 
 ## Delete the workshop stack
 
