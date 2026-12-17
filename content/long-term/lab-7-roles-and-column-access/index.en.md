@@ -6,8 +6,7 @@ weight: 40
 | | |
 |---|---|
 | **Lab** | 7 |
-| **Type** | Self-contained |
-| **Prerequisites** | [Getting started](/getting-started), at an AWS event or in your own AWS account. You need two COA users: the analyst and the steward. |
+| **Prerequisites** | Complete [Getting started](/getting-started). You need two COA users: the analyst and the steward. |
 | **Time** | about 25 minutes |
 | **Changes something** | Yes. The last part undoes it |
 

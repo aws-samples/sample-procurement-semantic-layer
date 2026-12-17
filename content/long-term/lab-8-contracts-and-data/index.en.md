@@ -6,8 +6,7 @@ weight: 50
 | | |
 |---|---|
 | **Lab** | 8 |
-| **Type** | Self-contained |
-| **Prerequisites** | [Getting started](/getting-started), at an AWS event or in your own AWS account |
+| **Prerequisites** | Complete [Getting started](/getting-started). |
 | **Time** | about 25 minutes |
 | **Changes something** | No. The lab only reads |
 

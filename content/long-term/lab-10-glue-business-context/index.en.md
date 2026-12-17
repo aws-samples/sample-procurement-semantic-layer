@@ -6,8 +6,7 @@ weight: 100
 | | |
 |---|---|
 | **Lab** | 10 |
-| **Type** | Self-contained |
-| **Prerequisites** | [Getting started](/getting-started), at an AWS event or in your own AWS account |
+| **Prerequisites** | Complete [Getting started](/getting-started). |
 | **Time** | about 20 minutes |
 | **Changes something** | Yes. The Undo at the end removes it |
 

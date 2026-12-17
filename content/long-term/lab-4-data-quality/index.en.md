@@ -6,14 +6,15 @@ weight: 10
 | | |
 |---|---|
 | **Lab** | 4 |
-| **Type** | Self-contained. It needs the data lake of the Long term module (the Silver tables in the Glue database `procurement_silver`). Option 1 and Option 2 deploy it. |
-| **Prerequisites** | [Getting started](/getting-started), at an AWS event or in your own AWS account. You need a sign-in role that can use IAM, AWS Glue, Amazon Athena and AWS CloudShell (an administrator role does). |
+| **Prerequisites** | Complete [Getting started](/getting-started). You need a sign-in role that can use IAM, AWS Glue, Amazon Athena and AWS CloudShell (an administrator role does). |
 | **Time** | about 40 minutes, with two waits of about 3 minutes |
 | **Changes something** | Yes. The last part undoes it |
 
 **What this lab shows.** [AWS Glue Data Catalog data quality monitoring](https://docs.aws.amazon.com/glue/latest/dg/data-quality-catalog-monitoring.html) watches a whole database from one configuration. It profiles every table, including tables that are added later, and it checks your own rules on the tables that matter. You set it up once, and every run is stored with the table.
 
-**Why and when it matters.** A semantic layer gives the same number every time. It cannot make a wrong number right. If a Silver table has missing suppliers, negative amounts or payments before the invoice, every chat answer and dashboard inherits them. Without monitoring, you find out when a user questions a number. With monitoring, you find the bad table before a user finds a bad answer, and nobody writes a job per table.
+**Why and when it matters.** Semantic layer is designed to help providing consistent answers, giving the same values for the same request, every time. This is true also for wrong data in the underlying tables. If a Silver table has missing suppliers, negative amounts or payments before the invoice, every chat/agent answer and dashboard consistently show the (incorrect) data based on what's on the tables.
+
+Without monitoring, admins and users will detect the issue only when a user questions a number. With monitoring, you can find incorrect data before a user gets a wrong answer, additionally, no one has to write nor maintain a job per table.
 
 **Example.** Two real problems in the sample data.
 

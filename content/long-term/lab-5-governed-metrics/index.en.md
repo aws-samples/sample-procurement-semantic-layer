@@ -6,8 +6,7 @@ weight: 20
 | | |
 |---|---|
 | **Lab** | 5 |
-| **Type** | Self-contained |
-| **Prerequisites** | [Getting started](/getting-started), at an AWS event or in your own AWS account. You need the COA console address, the user `steward@procurement-demo.example` and its password. |
+| **Prerequisites** | Complete [Getting started](/getting-started). You need the COA console address, the user `steward@procurement-demo.example` and its password. |
 | **Time** | about 20 minutes |
 | **Changes something** | No. You only read and ask questions. |
 

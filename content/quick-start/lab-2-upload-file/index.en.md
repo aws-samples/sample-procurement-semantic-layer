@@ -6,8 +6,7 @@ weight: 20
 | | |
 |---|---|
 | **Lab** | 2 |
-| **Type** | Self-contained |
-| **Prerequisites** | [Getting started](/getting-started), at an AWS event or in your own AWS account. You need a Quick Author or Admin user. |
+| **Prerequisites** | Complete [Getting started](/getting-started). You need a Quick Author or Admin user. |
 | **Time** | about 25 minutes |
 | **Changes something** | Yes. The last part undoes it |
 

@@ -134,7 +134,7 @@ The workshop runs in the US East (N. Virginia) Region, `us-east-1`, where AWS Qu
 
 ## Expected duration
 
-About 6 hours for all labs. The Quick start labs take about 1 hour 45 minutes.
+About 5 hours at an AWS event: Getting started, Architecture and Labs 1 to 11. The Quick start labs take about 1 hour 45 minutes. In your own account, add about 1.5 hours for the deploy, 1 hour for Lab 12 and 15 minutes for the cleanup.
 
 ## Cost
 

@@ -6,8 +6,7 @@ weight: 30
 | | |
 |---|---|
 | **Lab** | 6 |
-| **Type** | Builds on [Lab 5](/long-term/lab-5-governed-metrics) (Governed metrics answer first). Complete it first. |
-| **Prerequisites** | [Getting started](/getting-started), at an AWS event or in your own AWS account. You need the COA console address, the user `steward@procurement-demo.example` and its password. |
+| **Prerequisites** | Complete [Getting started](/getting-started) and [Lab 5](/long-term/lab-5-governed-metrics). You need the COA console address, the user `steward@procurement-demo.example` and its password. |
 | **Time** | about 15 minutes, plus up to 5 minutes of waiting in the Undo part |
 | **Changes something** | Yes. The last part undoes it |
 

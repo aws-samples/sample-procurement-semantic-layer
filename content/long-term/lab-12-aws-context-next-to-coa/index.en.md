@@ -6,8 +6,7 @@ weight: 120
 | | |
 |---|---|
 | **Lab** | 12 |
-| **Type** | Self-contained. It uses the workshop data and the COA ontology, and compares with the answers of Labs 5, 8 and 9 (you do not need to run them again) |
-| **Prerequisites** | [Getting started](/getting-started) in your own AWS account. You need the COA console address and the steward user |
+| **Prerequisites** | Complete [Getting started](/getting-started) in your own AWS account. You need the COA console address and the steward user. The lab compares with the answers of Labs 5, 8 and 9: you do not need to run them again. |
 | **Time** | about 60 minutes, with waits of about 10 minutes (graph build) and about 30 minutes (grounding proposals) |
 | **Changes something** | Yes. It creates an agent context, two connections, an ontology, a knowledge base and three IAM roles, and it turns on AWS Glue auto-discovery. The Undo at the end removes them |
 

@@ -6,8 +6,7 @@ weight: 40
 | | |
 |---|---|
 | **Lab** | 11 |
-| **Type** | Builds on Lab 1 |
-| **Prerequisites** | [Getting started](/getting-started), and the Topic "Procurement analytics" (created at deploy, used in Lab 1) |
+| **Prerequisites** | Complete [Getting started](/getting-started). You need the Topic "Procurement analytics" (created at deploy, used in Lab 1). |
 | **Time** | about 25 minutes |
 | **Changes something** | Yes. Part 4 undoes it |
 

@@ -6,8 +6,7 @@ weight: 30
 | | |
 |---|---|
 | **Lab** | 3 |
-| **Type** | Self-contained |
-| **Prerequisites** | [Getting started](/getting-started), at an AWS event or in your own AWS account. You need a Quick Author or Admin user who owns the dataset. |
+| **Prerequisites** | Complete [Getting started](/getting-started). You need a Quick Author or Admin user who owns the dataset. |
 | **Time** | about 35 minutes |
 | **Changes something** | Yes. The last part undoes it |
 

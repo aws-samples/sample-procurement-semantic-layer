@@ -6,8 +6,7 @@ weight: 60
 | | |
 |---|---|
 | **Lab** | 9 |
-| **Type** | Builds on [Lab 8](/long-term/lab-8-contracts-and-data). Complete it first. |
-| **Prerequisites** | [Getting started](/getting-started), at an AWS event or in your own AWS account. You need the COA console address, the web app address, the steward user and the analyst user. |
+| **Prerequisites** | Complete [Getting started](/getting-started) and [Lab 8](/long-term/lab-8-contracts-and-data). You need the COA console address, the web app address, the steward user and the analyst user. |
 | **Time** | about 30 minutes, with waits of 1 to 3 minutes |
 | **Changes something** | Yes. It adds document concepts and links to the ontology. The last part says how to remove them |
 
