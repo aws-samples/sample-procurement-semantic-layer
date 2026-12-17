@@ -99,7 +99,7 @@ The flow compares invoice lines with the PO amounts that the dataset already hol
 
 What to expect. In our runs Quick asked the agents one after the other ("I'll start with Spend Analyst, since the policy question depends on which suppliers it finds"), not at the same time. The answer can end with a **Next step?** box (for example **Check each invoice**). You do not need to choose: the lab ends here. It also said that it had sent figures to the second agent before the first had replied. Wording, order and counts differ between runs (the flow counted 497 invoices for Glade Trail Equipment, the agent chat 558 lines).
 
-## Part 4: Undo
+## Part 4: undo
 1. In the left menu, choose **Customize**, **Flows**. At the end of the row of the flow you created in Part 1 choose the actions menu, then **Delete**, then **Delete** to confirm.
 2. Choose **Agents**. For **Spend Analyst** and then **Payment Policy Advisor**, choose **Agent actions** at the end of the row, then **Delete**, then **Delete**.
 3. The conversations stay in **Recents**. They change no data.
