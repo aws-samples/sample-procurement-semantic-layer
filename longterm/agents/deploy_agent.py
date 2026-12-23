@@ -85,11 +85,11 @@ def ensure_bucket():
 def build_package(out_dir):
     """arm64 Linux wheels for Python 3.12 plus agent.py at the root of the .zip (644 files, 755 folders)."""
     pkg = pathlib.Path(out_dir) / "package"
-    # nosec B603 / nosemgrep dangerous-subprocess-use-audit: fixed argument list, no shell; UV is the absolute
-    # path of uv, every other argument is a constant or a path built by this script, so no user input reaches it.
-    subprocess.run([UV, "pip", "install", "--python-platform", "aarch64-manylinux2014", "--python-version", "3.12",  # nosec B603 # nosemgrep
+    # Fixed argument list, no shell: argv[0] is the literal "uv" and executable= points at the uv found above;
+    # every other argument is a constant or a path built by this script, so no user input reaches the command.
+    subprocess.run(["uv", "pip", "install", "--python-platform", "aarch64-manylinux2014", "--python-version", "3.12",  # nosec B603 B607
                     "--target", str(pkg), "--only-binary=:all:", "--quiet", "-r", str(HERE / "requirements.txt")],
-                   check=True)
+                   executable=UV, check=True)
     shutil.copy2(HERE / "agent.py", pkg / "agent.py")
     zpath = pathlib.Path(out_dir) / "deployment.zip"
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
