@@ -43,14 +43,14 @@ The two users are:
 
 | User | Used in |
 |---|---|
-| `steward@procurement-demo.example` | The COA console, Labs 5 to 7 and 9 |
-| `analyst@procurement-demo.example` | The COA console and the web app, Labs 7 to 9 |
+| `steward@procurement-demo.example` | The COA console, Labs 6 to 8 and 10 |
+| `analyst@procurement-demo.example` | The COA console and the web app, Labs 8 to 10 |
 
 Type the user names exactly as shown, in lower case.
 
 ## Part 3: open AWS Quick
 
-Labs 1 to 3 run in AWS Quick. You are already signed in to it, with the same role as in the AWS console.
+Labs 1 to 4 run in AWS Quick. You are already signed in to it, with the same role as in the AWS console.
 
 1. In the same browser, open the **QuickUrl** address.
 2. If a window "Quick just got a major upgrade" opens, choose **Get started**.

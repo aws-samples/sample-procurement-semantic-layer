@@ -175,8 +175,13 @@ def check_tools():
         raise RuntimeError("uv is missing: pip install uv. The agent deploy builds its package with it")
 
 
+# COA v0.4 also calls Claude Haiku 5.5 (query router), Claude Opus 5.5 (rule drafting) and Claude Sonnet 5.5
+# (PDF page reading). Haiku 5.5 comes from AWS Marketplace: COA's roles cannot subscribe, so without this first
+# call every router call fails with AccessDeniedException and COA falls back to the tier cascade.
 MODELS = [("us.anthropic.claude-sonnet-4-6", "converse"), ("us.anthropic.claude-sonnet-5", "converse"),
-          ("us.anthropic.claude-haiku-4-5-20251001-v1:0", "converse"), ("us.cohere.embed-v4:0", "embed")]
+          ("us.anthropic.claude-haiku-4-5-20251001-v1:0", "converse"), ("us.cohere.embed-v4:0", "embed"),
+          ("us.anthropic.claude-haiku-5-5", "converse"), ("us.anthropic.claude-opus-5-5", "converse"),
+          ("global.anthropic.claude-sonnet-5-5", "converse")]
 
 
 def enable_models():
@@ -240,7 +245,8 @@ def deploy():
     step("Contract PDFs", [sys.executable, "longterm/data/make_contracts.py"])
     step("Data lake", [sys.executable, "longterm/data/deploy_lake.py"])
     step("Test the data lake", [sys.executable, "longterm/tests/test_lake.py"])
-    step("Lab 4 role for Glue Data Quality", [sys.executable, "longterm/data/deploy_dq_role.py"])
+    step("Lab 5 role for Glue Data Quality", [sys.executable, "longterm/data/deploy_dq_role.py"])
+    step("Lab 12 knowledge base and roles for AWS Context", [sys.executable, "longterm/data/deploy_context_kb.py"])
     if coa_build:
         wait_build(coa_build)
     step("Identity", [sys.executable, "longterm/identity/setup_identity.py"])

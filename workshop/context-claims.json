@@ -13,7 +13,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/deploying.md",
   "source_quote": "This guide walks you through deploying Context Ontology Accelerator into your AWS account.",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c07",
@@ -21,7 +21,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/deploying.md",
   "source_quote": "Context Ontology Accelerator deploys into a single AWS account and region.",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c08",
@@ -29,7 +29,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/deploying.md",
   "source_quote": "Serverless is available in fewer regions than managed OpenSearch",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c09",
@@ -37,7 +37,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/README.md",
   "source_quote": "An open-source semantic context layer for AWS",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c10",
@@ -45,7 +45,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/README.md",
   "source_quote": "This project is licensed under the Apache License 2.0",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c11",
@@ -109,7 +109,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
   "source_quote": "You upload documents to Amazon S3 or submit an S3 bucket configuration through the Sources API",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c22",
@@ -117,7 +117,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
   "source_quote": "Otherwise, scanned PDFs are rendered at 300 DPI and sent to Amazon Textract for OCR.",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c23",
@@ -125,7 +125,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
   "source_quote": "writes the embeddings to Amazon OpenSearch Serverless",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c24",
@@ -133,7 +133,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
   "source_quote": "an AWS Glue database, a JDBC database, a Databricks SQL Warehouse, or a custom Athena connector",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c25",
@@ -141,7 +141,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/sources.md",
   "source_quote": "Snowflake | Athena federated only",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c26",
@@ -149,7 +149,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/sources.md",
   "source_quote": "must be already queryable in athena at onboard time",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c27",
@@ -197,7 +197,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/ontologies.md",
   "source_quote": "(formats: Turtle",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c34",
@@ -205,7 +205,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/ontologies.md",
   "source_quote": "Context Ontology Accelerator stores ontologies in OWL/Turtle format",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c35",
@@ -237,7 +237,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
   "source_quote": "The proposal contains the matched classes, the novel classes, and R2RML mappings",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c39",
@@ -253,7 +253,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/ontologies.md",
   "source_quote": "unstructured_lexical_graph",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c41",
@@ -269,7 +269,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/ontologies.md",
   "source_quote": "The bridge is **off unless you ask for it**.",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c43",
@@ -293,7 +293,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
   "source_quote": "A metric specifies a name, a description, SQL expressions for one or more SQL dialects",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c47",
@@ -301,7 +301,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
   "source_quote": "Matches the question to a governed metric by exact name or synonym",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c48",
@@ -309,7 +309,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
   "source_quote": "It makes no LLM call.",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c49",
@@ -333,7 +333,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
   "source_quote": "uses an Amazon Bedrock model to generate business-friendly descriptions, synonyms, glossary terms, and tags",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c52",
@@ -349,7 +349,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
   "source_quote": "By default it generates SQL from your ontology (NL-to-SQL) and falls back to NL-to-SPARQL, which Ontop translates to SQL through the R2RML mappings.",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c55",
@@ -373,7 +373,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/ontologies.md",
   "source_quote": "rules and cardinality (e.g.",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c58",
@@ -397,7 +397,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
   "source_quote": "Cedar policies, stored per role, decide which namespace actions a caller may perform.",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c62",
@@ -405,7 +405,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
   "source_quote": "Columns on the profile's column denylist can't be projected.",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c63",
@@ -421,7 +421,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
   "source_quote": "Data stewards review the enriched tables and columns and approve or reject them.",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c65",
@@ -461,7 +461,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/agent-access.md",
   "source_quote": "exposing 15 tools by",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c70",
@@ -485,7 +485,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/serve.md",
   "source_quote": "The built-in Playground provides an interactive chat interface:",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c74",
@@ -517,7 +517,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/agent-access.md",
   "source_quote": "machine-to-machine credentials. An agent carries the user's delegated token,",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c78",
@@ -537,63 +537,63 @@
  },
  {
   "id": "c81",
-  "text": "Total spend, AWS Context alone: 3,890,228,815 USD (sums fact_invoice.invoice_amount, includes cancelled).",
+  "text": "Total spend, AWS Context alone: 0 of 3 runs correct, 3,890,228,814.68 USD in each run (sums fact_invoice.invoice_amount, includes cancelled).",
   "product": "AWS Context",
-  "source_url": "https://github.com/aws-samples/sample-procurement-semantic-layer (workshop Lab 12 run, 2026-12-01, one run)",
+  "source_url": "https://github.com/aws-samples/sample-procurement-semantic-layer (workshop Lab 12 run, 2026-12-20, 3 runs per question)",
   "source_quote": null,
   "claim_type": "measurement",
-  "note": "one run, 1 Dec 2026, us-east-1; parent will update after Lab 12 rerun Updated by the Lab 12 run of 2026-12-01: see lab12 results.json.",
-  "checked_on": "2026-12-01"
+  "note": "3 runs, 20 Dec 2026, us-east-1, COA v0.4.1; see drafts/lab12/results-2026-12-20.json",
+  "checked_on": "2026-12-20"
  },
  {
   "id": "c82",
-  "text": "Total spend, AWS Context with the workshop definitions: 3,806,379,404.24 USD.",
+  "text": "Total spend, AWS Context with the workshop definitions: 3 of 3 runs, 3,806,379,404.24 USD.",
   "product": "AWS Context",
-  "source_url": "https://github.com/aws-samples/sample-procurement-semantic-layer (workshop Lab 12 run, 2026-12-01, one run)",
+  "source_url": "https://github.com/aws-samples/sample-procurement-semantic-layer (workshop Lab 12 run, 2026-12-20, 3 runs per question)",
   "source_quote": null,
   "claim_type": "measurement",
-  "note": "one run Updated by the Lab 12 run of 2026-12-01: see lab12 results.json.",
-  "checked_on": "2026-12-01"
+  "note": "3 runs, 20 Dec 2026, us-east-1, COA v0.4.1; see drafts/lab12/results-2026-12-20.json",
+  "checked_on": "2026-12-20"
  },
  {
   "id": "c83",
-  "text": "Total spend, COA: 3.81 billion USD.",
+  "text": "Total spend, COA: 3 of 3 runs, 3,806,379,404.24 USD, Playground Tier 1 metric match.",
   "product": "COA",
-  "source_url": "https://github.com/aws-samples/sample-procurement-semantic-layer (workshop Lab 12 run, 2026-12-01, one run)",
+  "source_url": "https://github.com/aws-samples/sample-procurement-semantic-layer (workshop Lab 12 run, 2026-12-20, 3 runs per question)",
   "source_quote": null,
   "claim_type": "measurement",
-  "note": "one run Updated by the Lab 12 run of 2026-12-01: see lab12 results.json.",
-  "checked_on": "2026-12-01"
+  "note": "3 runs, 20 Dec 2026, us-east-1, COA v0.4.1; see drafts/lab12/results-2026-12-20.json",
+  "checked_on": "2026-12-20"
  },
  {
   "id": "c84",
-  "text": "Early payment discount contracts: AWS Context alone 10 of 10 contracts found, spend per contract wrong (includes cancelled lines); with definitions 10 of 10, spend per contract equal to gold_spend; COA 10.",
+  "text": "Early payment discount contracts: AWS Context alone 10 of 10 contracts found in 3 runs, spend per contract includes cancelled lines (0 of 3 correct); with definitions 3 of 3, spend per contract equal to Athena; COA workshop agent 3 of 3.",
   "product": "AWS Context",
-  "source_url": "https://github.com/aws-samples/sample-procurement-semantic-layer (workshop Lab 12 run, 2026-12-01, one run)",
+  "source_url": "https://github.com/aws-samples/sample-procurement-semantic-layer (workshop Lab 12 run, 2026-12-20, 3 runs per question)",
   "source_quote": null,
   "claim_type": "measurement",
-  "note": "one run Updated by the Lab 12 run of 2026-12-01: see lab12 results.json.",
-  "checked_on": "2026-12-01"
+  "note": "3 runs, 20 Dec 2026, us-east-1, COA v0.4.1; see drafts/lab12/results-2026-12-20.json",
+  "checked_on": "2026-12-20"
  },
  {
   "id": "c85",
-  "text": "Late payment: AWS Context alone 20 contracts, counted by late lines; with a data dictionary only 13 contracts checked; with retrieval instructions 17 of 20 late, all 20 PDFs read; COA 17 of 20 late.",
+  "text": "Late payment: AWS Context alone 0 of 3 (late lines counted, 11 to 19 PDFs read); with a data dictionary only 0 of 3 (3 to 16 PDFs read); with retrieval instructions 3 of 3, 17 of 20 late, all 20 PDFs read; COA workshop agent 3 of 3, 17 of 20 late.",
   "product": "AWS Context",
-  "source_url": "https://github.com/aws-samples/sample-procurement-semantic-layer (workshop Lab 12 run, 2026-12-01, one run)",
+  "source_url": "https://github.com/aws-samples/sample-procurement-semantic-layer (workshop Lab 12 run, 2026-12-20, 3 runs per question)",
   "source_quote": null,
   "claim_type": "measurement",
-  "note": "one run Updated by the Lab 12 run of 2026-12-01: see lab12 results.json.",
-  "checked_on": "2026-12-01"
+  "note": "3 runs, 20 Dec 2026, us-east-1, COA v0.4.1; see drafts/lab12/results-2026-12-20.json",
+  "checked_on": "2026-12-20"
  },
  {
   "id": "c86",
   "text": "The COA workshop ontology imported into AWS Context as PUBLISHED with 18 warnings and 0 errors; owl:hasKey, cardinality restrictions and COA glossary, tag and mapping annotations were dropped; classes, labels, comments and skos:altLabel were kept.",
   "product": "AWS Context",
-  "source_url": "https://github.com/aws-samples/sample-procurement-semantic-layer (workshop Lab 12 run, 2026-12-01, one run)",
+  "source_url": "https://github.com/aws-samples/sample-procurement-semantic-layer (workshop Lab 12 run, 2026-12-20, 3 runs per question)",
   "source_quote": null,
   "claim_type": "measurement",
-  "note": "one run, create-ontology response",
-  "checked_on": "2026-12-01"
+  "note": "3 runs, 20 Dec 2026, us-east-1, COA v0.4.1; see drafts/lab12/results-2026-12-20.json",
+  "checked_on": "2026-12-20"
  },
  {
   "id": "c87",
@@ -631,7 +631,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/rules.md",
   "source_quote": "Value rules and cross-field rules compile to SHACL (value rules to SHACL core",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c91",
@@ -639,7 +639,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
   "source_quote": "It writes the enriched asset revisions back to the DataZone catalog.",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c92",
@@ -647,7 +647,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/ontologies.md",
   "source_quote": "Each file is checked against them before the zip is saved.",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c93",
@@ -655,7 +655,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/metrics.md",
   "source_quote": "2. Choose a `.json`, `.yaml` or `.yml` file. The console reads its format from the file: OSI 1.0, Ossie 0.2 or",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c94",
@@ -663,7 +663,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/metrics.md",
   "source_quote": "**Metrics** → **Export** offers two formats: **OSI 1.0 (YAML)** for the metrics you choose (all, selected or",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c95",
@@ -671,7 +671,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/metrics.md",
   "source_quote": "schema originally published as **Open Semantic Interchange (OSI)**, now",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c96",
@@ -679,7 +679,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/metrics.md",
   "source_quote": "a namespace's SQL definitions as Apache Ossie 0.2, use `ExportMetrics` with `documentFormat=ossie` and",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c97",
@@ -687,7 +687,7 @@
   "product": "COA",
   "source_url": "https://www.w3.org/TR/r2rml/",
   "source_quote": "R2RML: RDB to RDF Mapping Language",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c98",
@@ -695,7 +695,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
   "source_quote": "R2RML mappings that let the platform translate SPARQL to SQL through Ontop",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c99",
@@ -703,7 +703,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
   "source_quote": "With `pdfTextExtraction: vision_llm`, every PDF page is rendered and read by an Amazon Bedrock vision model instead.",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c100",
@@ -711,7 +711,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
   "source_quote": "A deployment can also register existing RDF stores in Amazon Neptune as graph sources (`RDF_SPARQL`).",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c101",
@@ -719,7 +719,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/architecture.md",
   "source_quote": "If the question also asks for a filter, grouping, or time window that the metric doesn",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c102",
@@ -727,7 +727,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/rules.md",
   "source_quote": "answers from the metric engine (graph Tier 1 and structured requests) are not checked yet",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c103",
@@ -735,7 +735,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/rules.md",
   "source_quote": "Blocking is **off by default** and opt-in",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c104",
@@ -743,7 +743,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/rules.md",
   "source_quote": "Context Ontology Accelerator validates query results against the namespace's published rules",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c105",
@@ -751,7 +751,7 @@
   "product": "COA",
   "source_url": "https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/deploying.md",
   "source_quote": "Context Ontology Accelerator deploys into a single AWS account and region.",
-  "checked_on": "2026-12-16"
+  "checked_on": "2026-12-18"
  },
  {
   "id": "c106",

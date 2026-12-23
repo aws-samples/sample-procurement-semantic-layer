@@ -23,7 +23,7 @@ weight: 10
 | How many suppliers do we have? | 13,856 suppliers with Paid or Open invoices, then "your actual count is probably a bit below 13,856" because of duplicate names. | 13,856, with the rule: "only suppliers with spend above zero". The answer says that 143 names have no counted spend, mostly because their invoices were cancelled. |
 | What was our spend in FY2015? | $1.90B. "The dataset doesn't say when your fiscal year starts", so chat assumed July to June, listed two other totals and asked which fiscal year you use. | $1.90B for July 2014 to June 2015, and 10% more than FY2014. The rule "fiscal years run July to June" is written in the Topic. |
 
-On two simple questions (total spend and rogue spend) both Topics give the same numbers. On the four questions above, chat without the semantic layer has to choose the definition, and it says so. Its choice can change from one run to the next: in a test run on 25 November 2026 it used the calendar year for FY2015 ($0.96B). The semantic layer matters when a question depends on a business definition. The differences are larger in [Lab 2](/quick-start/lab-2-upload-file), [Lab 3](/quick-start/lab-3-edit-semantic-layer) and [Lab 5](/long-term/lab-5-governed-metrics), where a second data source, a new business term or a metric used by several channels is involved.
+On two simple questions (total spend and rogue spend) both Topics give the same numbers. On the four questions above, chat without the semantic layer has to choose the definition, and it says so. Its choice can change from one run to the next: in a test run on 25 November 2026 it used the calendar year for FY2015 ($0.96B). The semantic layer matters when a question depends on a business definition. The differences are larger in [Lab 2](/quick-start/lab-2-upload-file), [Lab 3](/quick-start/lab-3-edit-semantic-layer) and [Lab 6](/long-term/lab-6-governed-metrics), where a second data source, a new business term or a metric used by several channels is involved.
 
 **AWS capabilities used.**
 
@@ -116,7 +116,7 @@ sequenceDiagram
 
 ## Part 3: compare
 
-Results of our run on 26 November 2026. Chat wording changes between runs. In this run the numbers were the same in both Topics, except the average unit price. For overbilling, both Topics gave the same two figures, and chat can lead with either one. The difference is in the definitions: without the semantic layer, chat said each time that the data has no definition and that it chose one itself.
+Results of our run on 26 November 2026. Chat wording changes between runs. In this run the numbers were the same in both Topics, except the average unit price. For overbilling, both Topics gave the same two figures, and chat can lead with either one. The difference is in the definitions: without the semantic layer, chat said each time that the data has no definition and that it chose one itself. We ran the lab again on 22 December 2026 as a workshop participant and got the same numbers, except the supplier count without the semantic layer: that answer started from 13,999 distinct supplier names and listed 13,856 with Paid or Open invoices next to it.
 
 | Question | Without semantic layer | With semantic layer |
 |---|---|---|
@@ -167,12 +167,3 @@ Where the same definitions live in AWS:
 This lab only reads. There is nothing to undo.
 
 Next: [Lab 2 - Upload a file and query it](/quick-start/lab-2-upload-file).
-
-<!-- Test record
-Tested on: 2026-11-26, Workshop Studio event account, participant role (WSParticipantRole/Participant, Quick sign-in automatic), Region us-east-1. Fictitious supplier names in the data.
-Steps run as written: Before you start 1 (step 2: no "major upgrade" window appeared), Part 1 steps 1-5 (6 questions in one chat), Part 2 steps 1-3 (6 questions in one new chat), Part 4 steps 1-2. The Where table links in Part 4 were not opened.
-Numbers seen, raw Topic: total $3.81B, rogue $2.86B, average unit price $18,816.41 (weighted $22.53, median $324), overbilling $12.98M (net $10.20M listed), FY2015 $1.90B (assumed July-June, also $1.32B Oct-Sep and $0.96B calendar, asks which FY), suppliers 13,856 (13,999 and 13,861 listed, "probably a bit below").
-Numbers seen, Procurement analytics: $3.81B, $2.86B, $22.53, overbilling $12.98M with the Topic's net $10.20M, FY2015 $1.90B (FY2014 $1.72B, +10%), suppliers 13,856 (143 left out).
-Differences against the old text (25 Nov run): average unit price raw $18,816 and weighted $22.53 (was $18,849 and $22.66); overbilling with the semantic layer now headlines $12.98M and names the net $10.20M (was $10.2M net headline); suppliers raw now headlines 13,856 (was 13,999); FY2015 raw assumed July-June (one earlier run used the calendar year). Example table, Part 3 table, image texts and the conclusions updated.
-Screenshots retaken during this run: lab-1-semantic-layer-compare-1/2/3.png, lab1-dataset-columns.png, lab1-topic-instructions.png (cropped, no account name or ID). compare-3 now has two panels (one raw run).
--->

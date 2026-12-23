@@ -12,7 +12,7 @@ import json
 import os
 import pathlib
 import shutil
-import subprocess
+import subprocess  # nosec B404: only the fixed uv call in build_package
 import sys
 import tempfile
 import time
@@ -85,9 +85,11 @@ def ensure_bucket():
 def build_package(out_dir):
     """arm64 Linux wheels for Python 3.12 plus agent.py at the root of the .zip (644 files, 755 folders)."""
     pkg = pathlib.Path(out_dir) / "package"
-    subprocess.run([UV, "pip", "install", "--python-platform", "aarch64-manylinux2014", "--python-version", "3.12",
+    # nosec B603: fixed argument list, no shell; UV is the absolute path of uv, every other argument is a constant
+    # or a path built by this script, so no user input reaches the command.
+    subprocess.run([UV, "pip", "install", "--python-platform", "aarch64-manylinux2014", "--python-version", "3.12",  # nosec B603
                     "--target", str(pkg), "--only-binary=:all:", "--quiet", "-r", str(HERE / "requirements.txt")],
-                   check=True)  # list args, no shell
+                   check=True)
     shutil.copy2(HERE / "agent.py", pkg / "agent.py")
     zpath = pathlib.Path(out_dir) / "deployment.zip"
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:

@@ -124,12 +124,3 @@ Without the relationship, chat found the join itself in our run, because the nam
 4. Go back to **Data**, tab **Datasets**. On the row of **Supplier risk (uploaded)**, open the menu at the end of the row, then choose **Delete**, then **Delete** in the window.
 
 Next: [Lab 3 - Edit the semantic layer in Quick](/quick-start/lab-3-edit-semantic-layer).
-
-<!-- Test record
-Tested on: 2026-11-26, Workshop Studio event account, participant role (WSParticipantRole/Participant, Quick sign-in automatic), Region us-east-1. Fictitious supplier names in the data and in the upload file.
-Steps run as written: Before you start 1 (step 2: the file used was labs/lab-2-upload-file/supplier_risk.xlsx from the repository, the asset download link was not opened), Part 1 steps 1-3, Part 2 steps 1-5, Part 3 steps 1-6, Part 4 steps 1-2, Undo steps 1-4. After Undo the account had the original two datasets and the Topic had Datasets (1) and no relationships.
-Also run, to check the table of Part 4: the question in the raw Topic (chat cannot answer, offers to use the Supplier risk dataset), and the question in Procurement analytics after Undo step 2 with the Topic published without the relationship ($218.4M, 42 suppliers, chat matched the names itself).
-Numbers seen: $218.4M, 42 High suppliers, 5.7% of total spend, 11.6% of rated spend (no-relationship run), 300 rows in the file.
-Differences against the old text: example supplier name now fictitious (Shale Brook Networks Inc.); the with-relationship answer now gives 5.7% of total spend (the old 11.6% is of rated spend); chat quotes in the tables updated; after Save & publish the editor shows TRANSFORM and Cancel becomes Close; the topic shows (draft) until Publish; the relationship is a box on the right of the drawing, not at the bottom.
-Screenshots retaken during this run: lab2-01 to lab2-06 and lab-2-upload-file-compare-1.png (cropped, no account name or ID).
--->

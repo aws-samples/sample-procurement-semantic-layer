@@ -1,0 +1,103 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "Lab12AwsContextLists",
+      "Effect": "Allow",
+      "Action": [
+        "context:ListAgentContexts",
+        "context:ListConnections",
+        "context:ListOntologies",
+        "context:ListOntologyInductions",
+        "context:ListCurationPolicies",
+        "context:GetSampleAgentContextJob"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "Lab12AwsContextResourcesOfThisAccount",
+      "Effect": "Allow",
+      "Action": [
+        "context:Get*",
+        "context:List*",
+        "context:SearchAgentContext",
+        "context:TraverseAgentContext",
+        "context:AgenticRetrieve",
+        "context:AgenticRetrieveStream",
+        "context:ExecuteSql",
+        "context:PutTrace",
+        "context:CreateAgentContext",
+        "context:UpdateAgentContext",
+        "context:DeleteAgentContext",
+        "context:CreateConnection",
+        "context:UpdateConnection",
+        "context:DeleteConnection",
+        "context:PassConnection",
+        "context:CreateOntology",
+        "context:UpdateOntology",
+        "context:DeleteOntology",
+        "context:CreateChangeSet",
+        "context:UpdateChangeSet",
+        "context:StartTask",
+        "context:CancelTask",
+        "context:AcceptCurationProposal",
+        "context:RejectCurationProposal",
+        "context:AssociateCurationPolicy",
+        "context:DisassociateCurationPolicy"
+      ],
+      "Resource": "arn:aws:context:us-east-1:{{.AccountId}}:*"
+    },
+    {
+      "Sid": "Lab12PassTheGlueIngestionRoleOnlyToGlue",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "arn:aws:iam::{{.AccountId}}:role/procurement-lt-context-glue-ingestion",
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": "glue.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "Lab12PassTheDocumentsIngestionRoleOnlyToBedrock",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "arn:aws:iam::{{.AccountId}}:role/procurement-lt-context-kb-ingestion",
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": "bedrock.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "Lab12SeeTheIngestionRoles",
+      "Effect": "Allow",
+      "Action": "iam:GetRole",
+      "Resource": [
+        "arn:aws:iam::{{.AccountId}}:role/procurement-lt-context-glue-ingestion",
+        "arn:aws:iam::{{.AccountId}}:role/procurement-lt-context-kb-ingestion"
+      ]
+    },
+    {
+      "Sid": "Lab12UseTheContractsKnowledgeBase",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:GetKnowledgeBase",
+        "bedrock:ListDataSources",
+        "bedrock:GetDataSource",
+        "bedrock:StartIngestionJob",
+        "bedrock:GetIngestionJob",
+        "bedrock:ListIngestionJobs",
+        "bedrock:Retrieve",
+        "bedrock:GetDocumentContent"
+      ],
+      "Resource": "arn:aws:bedrock:us-east-1:{{.AccountId}}:knowledge-base/*"
+    },
+    {
+      "Sid": "Lab12ListKnowledgeBases",
+      "Effect": "Allow",
+      "Action": "bedrock:ListKnowledgeBases",
+      "Resource": "*"
+    }
+  ]
+}

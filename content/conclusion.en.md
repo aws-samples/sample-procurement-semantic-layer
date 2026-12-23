@@ -9,10 +9,10 @@ You used one semantic layer for procurement data, first in a Quick start and the
 |---|---|
 | The same question gives different answers when the business meaning is not written down | Lab 1 |
 | A business user adds a file and a business term without a data engineer | Labs 2 and 3 |
-| Data quality is checked before the data reaches an answer | Lab 4 |
-| A governed metric gives the same answer every time, and the trace shows how | Labs 5 and 6 |
-| Access to data is controlled per role and per column | Lab 7 |
-| Documents and tables answer together when the ontology links them on the right key | Labs 8 and 9 |
+| Data quality is checked before the data reaches an answer | Lab 5 |
+| A governed metric gives the same answer every time, and the trace shows how | Labs 6 and 7 |
+| Access to data is controlled per role and per column | Lab 8 |
+| Documents and tables answer together when the ontology links them on the right key | Labs 9 and 10 |
 
 ## Next steps
 

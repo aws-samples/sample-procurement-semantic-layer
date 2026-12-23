@@ -10,8 +10,8 @@ You deploy the whole workshop in your own AWS account with one AWS CloudFormatio
 | You need | Why |
 |---|---|
 | An AWS account and a role with administrator access | The stack creates IAM roles, data lake permissions, AWS Quick assets, COA and AgentCore resources |
-| AWS Quick in the account, or no Quick subscription yet | Labs 1 to 3 run in Quick. If the account has no Quick subscription, the stack creates one (Enterprise edition), which has a monthly cost per user. [Quick pricing](https://aws.amazon.com/quick/pricing/) |
-| Amazon Bedrock access to Anthropic Claude Sonnet 4.6, Claude Sonnet 5, Claude Haiku 4.5 and Cohere Embed v4 in `us-east-1` | COA and the procurement agent call these models |
+| AWS Quick in the account, or no Quick subscription yet | Labs 1 to 4 run in Quick. If the account has no Quick subscription, the stack creates one (Enterprise edition), which has a monthly cost per user. [Quick pricing](https://aws.amazon.com/quick/pricing/) |
+| Amazon Bedrock access to Anthropic Claude Sonnet 4.6, Claude Sonnet 5, Claude Sonnet 5.5, Claude Haiku 4.5, Claude Haiku 5.5, Claude Opus 5.5 and Cohere Embed v4 in `us-east-1` | COA and the procurement agent call these models |
 | Room in `us-east-1` for one more VPC, Internet gateway and Elastic IP | COA creates its own network |
 | A web browser | Nothing else |
 

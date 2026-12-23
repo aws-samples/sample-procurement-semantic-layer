@@ -38,7 +38,7 @@ The Lab 2 file is not uploaded after a deploy. Upload it with [Lab 2](../content
 | Lambda bridge `procurement-lt-coa-bridge` | [Open](https://us-east-1.console.aws.amazon.com/lambda/home?region=us-east-1#/functions/procurement-lt-coa-bridge) |
 | Amazon S3 bucket `procurement-lt-<account id>` (Bronze, Silver, contract PDFs) | `https://s3.console.aws.amazon.com/s3/buckets/procurement-lt-<account id>?region=us-east-1` |
 | AWS Glue databases `procurement_bronze`, `procurement_silver`, `procurement_gold` | [Open](https://us-east-1.console.aws.amazon.com/glue/home?region=us-east-1#/v2/data-catalog/databases) |
-| Glue data quality configurations `procurement-lt-silver-baseline`, `procurement-lt-fact-invoice`, `procurement-lt-dim-supplier` ([Lab 4](../content/long-term/lab-4-data-quality/index.en.md)) | List with `aws glue list-data-quality-evaluation-configs` |
+| Glue data quality configurations `procurement-lt-silver-baseline`, `procurement-lt-fact-invoice`, `procurement-lt-dim-supplier` ([Lab 5](../content/long-term/lab-5-data-quality/index.en.md)) | List with `aws glue list-data-quality-evaluation-configs` |
 | AWS Step Functions `procurement-lt-etl` (box 20) | `https://us-east-1.console.aws.amazon.com/states/home?region=us-east-1#/statemachines/view/arn:aws:states:us-east-1:<account id>:stateMachine:procurement-lt-etl` |
 | COA deploy, AWS CodeBuild project `coa-deploy` | [Open](https://us-east-1.console.aws.amazon.com/codesuite/codebuild/projects/coa-deploy?region=us-east-1) |
 

@@ -35,11 +35,11 @@ weight: 30
 ## Part 1: ask before the change
 
 1. In the left menu, choose **More**, then **Data**, then the tab **Topics**, then **Procurement analytics**, then **Chat**.
-2. Choose **Incognito** (top of the chat panel). The Topic box above the question box disappears; chat still answers from the Topic. Then ask this question:
+2. Choose **Incognito** (top of the chat panel). The Topic box above the question box disappears; chat still answers from the Topic. If the panel opens on an earlier conversation, it shows no **Incognito** button: in our run of 22 December 2026 we asked the question there, and chat answered the same way. Then ask this question:
 
    :code[How many large invoices do we have and what is their total spend?]{showCopyAction=true}
 
-Chat does not know what "large" means here. In our run it said that "large invoice" is not one of the defined metrics and asked **What counts as a large invoice?**, with four choices: **Over $100K**, **Over $1M**, **Top 10% by value** and **Custom amount**. In other runs chat picked cutoffs itself and showed them in a table (for example 6,918 invoices of $100,000 or more, $2.51B, or 506 invoices of $1 million or more, $0.80B). You do not need to choose: go on to Part 2.
+Chat does not know what "large" means here. In our run it said that "large invoice" is not one of the defined metrics and asked **What counts as a large invoice?**, with four choices: **Over $100K**, **Over $1M**, **Top 10% by value** and **Custom amount**. On 22 December 2026 it showed two cutoffs in a table and the choices **≥ $100K**, **≥ $1M**, **Top 1% of invoices** and **Custom threshold**. In other runs chat picked cutoffs itself and showed them in a table (for example 6,918 invoices of $100,000 or more, $2.51B, or 506 invoices of $1 million or more, $0.80B). You do not need to choose: go on to Part 2.
 
 ![Before: chat has no definition and asks what counts as a large invoice](/static/images/lab3-01-before.png)
 
@@ -59,7 +59,7 @@ Dataset Evaluation sends your questions to Quick agents that know nothing about 
    :::
 
 4. Quick shows a summary of the run: 5 questions, each about 1 to 4 minutes, two at a time. Choose **Run the evaluation (recommended)**.
-5. Wait. The first evaluation takes 3 to 10 minutes (Quick says so in the chat; 9 minutes in our last run). Quick then shows the score.
+5. Wait. The first evaluation takes 3 to 10 minutes (Quick says so in the chat; 9 minutes in our run of 29 November, about 2 minutes on 22 December 2026). Quick then shows the score.
 
 In our run the score before the edit was **4 of 5 correct**. Question 1 was wrong: the grader wrote that the agent chose its own cutoff of $100K and added up whole invoices, and answered with its own cutoff (in our runs 6,918 invoices and $2.51B, or 506 invoices and $802M). The other four were correct.
 
@@ -139,14 +139,4 @@ Read the score with care. Quick says itself that it cannot confirm that your new
 
 The line "Business term - Strategic supplier" that is already in the instructions belongs to the workshop. Leave it.
 
-Next: [Lab 4 - Monitor data quality in the Silver layer](/long-term/lab-4-data-quality).
-
-<!-- Test record
-Parts 2 and 6 (Dataset Evaluation) run as written on 2026-11-29, Team 1 of a Workshop Studio test event, participant role: 4 of 5 before, 5 of 5 after, Quick said the fix "may be luck". Screenshots lab3-05 to lab3-07 taken in that run.
-Tested on: 2026-11-26, Workshop Studio event account, participant role (WSParticipantRole/Participant, Quick sign-in automatic), Region us-east-1. Run after Lab 2 and its Undo.
-Steps run as written: Before you start 1-2, Part 1 steps 1-2 (Incognito), Part 2 steps 1-2, Part 3 steps 1-5 (Ctrl+End, Enter, then the line), Part 4 steps 1-2 (asked about 3 minutes after publishing), Undo steps 1-3 (Ctrl+End, Shift+Home, Delete, Backspace removed the whole line). After Undo the custom instructions end with the Strategic supplier line, and the dataset list showed it modified a few seconds before. The chat answer after Undo was not asked again.
-Numbers seen: before, two cutoffs offered: $100K per invoice 6,918 invoices $2.51B, $1M per invoice 506 invoices $0.80B (114,978 invoices in total). After: 440 large invoices, $633,506,652.25.
-Differences against the old text: before the edit chat no longer picks $100,000 by itself, it shows two cutoffs and asks which to use (Example, Part 1 and the Part 4 table updated). After Save & publish the editor page does not change (the dataset list shows the new modified time).
-Screenshots retaken during this run: lab3-01 to lab3-04 (cropped, no account name or ID).
-2026-12-04 run (Workshop Studio test event, participant role): Part 1 with Incognito, chat now asks "What counts as a large invoice?" with 4 choices (Over $100K, Over $1M, Top 10% by value, Custom amount) and no numbers; Example, Part 1 and the Part 5 table updated, lab3-01 retaken. Part 4 publish, Part 5 about 3 minutes later (no Incognito): 440, $633.5M ($633,506,652.25), lab3-04 retaken. Undo with Ctrl+End, Shift+Home, Delete, Backspace left the Strategic supplier line last.
--->
+Next: [Lab 5 - Monitor data quality in the Silver layer](/long-term/lab-5-data-quality).

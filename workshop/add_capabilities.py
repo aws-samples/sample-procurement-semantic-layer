@@ -90,7 +90,7 @@ LABS = {
          ("quick_agents", "chat that follows the definition"),
          ("quick_eval", "scores the answers before and after the change")],
     ),
-    "long-term/lab-4-data-quality": (
+    "long-term/lab-5-data-quality": (
         4,
         "One data quality configuration for the whole Silver database, and a bad new table caught. "
         "Benefit: wrong data is found before it reaches an answer, with no job per table.",
@@ -101,7 +101,7 @@ LABS = {
          ("cloudshell", "runs the commands"),
          ("iam_roles", "the role the evaluation runs with")],
     ),
-    "long-term/lab-5-governed-metrics": (
+    "long-term/lab-6-governed-metrics": (
         5,
         "A governed metric next to a query written by a language model, and the trace of each answer. "
         "Benefit: one definition of each number, and a record of how it was computed.",
@@ -110,7 +110,7 @@ LABS = {
          ("athena", "runs the SQL on the data"),
          ("secrets", "holds the passwords of the demo users")],
     ),
-    "long-term/lab-6-steward-review": (
+    "long-term/lab-7-steward-review": (
         6,
         "A wrong answer fixed by adding one synonym to a metric. "
         "Benefit: a data steward fixes wrong answers in minutes, with no code and no deploy.",
@@ -118,7 +118,7 @@ LABS = {
          ("cognito", "signs the steward and the analyst in"),
          ("secrets", "holds the passwords of the demo users")],
     ),
-    "long-term/lab-7-roles-and-column-access": (
+    "long-term/lab-8-roles-and-column-access": (
         7,
         "One column denied to the analyst, and an answer that ends in \"Access denied\". "
         "Benefit: one rule next to the data, which is easy to prove to an auditor.",
@@ -127,7 +127,7 @@ LABS = {
          ("cognito", "the users and their groups"),
          ("secrets", "holds the passwords of the demo users")],
     ),
-    "long-term/lab-8-contracts-and-data": (
+    "long-term/lab-9-contracts-and-data": (
         8,
         "The same question in the Playground and in the web app, which reads the contracts and the tables. "
         "Benefit: answers that need documents and data together are complete.",
@@ -139,7 +139,7 @@ LABS = {
          ("bedrock", "the language models behind the answers"),
          ("mcp", "the protocol the agent uses to call the tools")],
     ),
-    "quick-start/lab-11-flows-and-agents": (
+    "quick-start/lab-4-flows-and-agents": (
         11,
         "A procurement check built as a flow from one sentence, and two agents that answer one question together. "
         "Benefit: a repeatable check that anyone can run, and one answer that shows what each agent knows.",
@@ -147,7 +147,7 @@ LABS = {
          ("quick_multiagent", "two agents that Quick brings together in one answer"),
          ("quick_topics", "the Procurement analytics topic that the flow and the agent read")],
     ),
-    "long-term/lab-10-glue-business-context": (
+    "long-term/lab-11-glue-business-context": (
         10,
         "Business terms written into the Glue Data Catalog, attached to the Gold view and its columns, and found by meaning. "
         "Benefit: the definition sits next to the data, and people, BI tools and agents that search the catalog find the right table.",
@@ -169,7 +169,7 @@ LABS = {
          ("bedrock_kb", "parse, chunk and index the PDFs"),
          ("cloudshell", "two steps of the Undo")],
     ),
-    "long-term/lab-9-data-and-documents-context": (
+    "long-term/lab-10-data-and-documents-context": (
         9,
         "Contract concepts added to the ontology and linked to the tables. "
         "Benefit: the join between a PDF and a table is written once, on the contract number, and not guessed on names.",

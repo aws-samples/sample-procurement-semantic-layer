@@ -33,7 +33,10 @@ def tool(name, args):
 
 
 def unwrap(d):
-    return d.get("result", d) if isinstance(d, dict) else d
+    # COA v0.4 typed MCP results add one more {"result": ...} level, so unwrap until the payload
+    while isinstance(d, dict) and isinstance(d.get("result"), dict):
+        d = d["result"]
+    return d
 
 
 METRIC_CHECKS = [  # question, metric, SQL over the Gold view, expected COA tiers

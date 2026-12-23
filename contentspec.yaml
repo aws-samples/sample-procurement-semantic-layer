@@ -21,6 +21,7 @@ awsAccountConfig:
     iamPolicies:
       - static/iam/participant-policy.json
       - static/iam/participant-policy-quick-athena.json
+      - static/iam/participant-policy-context.json
   regionConfiguration:
     minAccessibleRegions: 1
     maxAccessibleRegions: 1

@@ -1,13 +1,13 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: MIT-0
-"""Create the IAM role that AWS Glue Data Quality uses in Lab 4 (idempotent).
+"""Create the IAM role that AWS Glue Data Quality uses in Lab 5 (idempotent).
 
 Role procurement-lt-dq-config:
   - trust: only AWS Glue, only for this account
   - AWSGlueServiceRole, plus read access to the lake bucket and Lake Formation data access
   - permissions boundary procurement-lt-dq-boundary: whatever inline policy is added later,
     the role can do no more than Glue work on the lake bucket and pass itself to Glue
-The pass-role permission is left out on purpose: the participant adds it in Lab 4, Part 1.
+The pass-role permission is left out on purpose: the participant adds it in Lab 5, Part 1.
 """
 import json
 import pathlib
@@ -52,7 +52,7 @@ def ensure_boundary(doc):
         versions = iam.list_policy_versions(PolicyArn=BOUNDARY_ARN)["Versions"]
     except iam.exceptions.NoSuchEntityException:
         iam.create_policy(PolicyName=BOUNDARY, PolicyDocument=body,
-                          Description="Permissions boundary of the Lab 4 role procurement-lt-dq-config")
+                          Description="Permissions boundary of the Lab 5 role procurement-lt-dq-config")
         return
     for old in [x for x in versions if not x["IsDefaultVersion"]]:
         iam.delete_policy_version(PolicyArn=BOUNDARY_ARN, VersionId=old["VersionId"])  # IAM keeps at most 5
@@ -71,7 +71,7 @@ def main():
         iam.put_role_permissions_boundary(RoleName=ROLE, PermissionsBoundary=BOUNDARY_ARN)
     except iam.exceptions.NoSuchEntityException:
         iam.create_role(RoleName=ROLE, AssumeRolePolicyDocument=json.dumps(trust), PermissionsBoundary=BOUNDARY_ARN,
-                        Description="AWS Glue Data Quality, Lab 4. The participant adds the pass-role policy.")
+                        Description="AWS Glue Data Quality, Lab 5. The participant adds the pass-role policy.")
         time.sleep(10)
     iam.attach_role_policy(RoleName=ROLE, PolicyArn=GLUE_SERVICE)
     iam.put_role_policy(RoleName=ROLE, PolicyName="lake-read",

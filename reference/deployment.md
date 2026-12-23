@@ -138,9 +138,9 @@ Run these steps in order, in your own AWS account (R21), Region `us-east-1`. Eac
 | 14 | Quick MCP connector (box 7). Console only, see below | Quick console | 5 min |
 | 15 | Quick space and chat agent (box 2), with the connector attached | `QUICK_USER=Admin/<your Quick user name> python longterm/quick/deploy_quick_lt.py` | 1 min |
 | 16 | Test in Quick: ask flows A, B and D in the chat agent **Procurement assistant** | Quick chat | 5 min |
-| 17 | [Glue Data Catalog data quality monitoring](https://docs.aws.amazon.com/glue/latest/dg/data-quality-catalog-monitoring.html) of the Silver tables (optional, [Lab 4](../content/long-term/lab-4-data-quality/index.en.md)) | Done in the AWS console as the steps of Lab 4. Nothing to run here | 20 min |
+| 17 | [Glue Data Catalog data quality monitoring](https://docs.aws.amazon.com/glue/latest/dg/data-quality-catalog-monitoring.html) of the Silver tables (optional, [Lab 5](../content/long-term/lab-5-data-quality/index.en.md)) | Done in the AWS console as the steps of Lab 5. Nothing to run here | 20 min |
 
-**Plan for a short-lived account (for example 72 hours).** The times in the table add up to about 2 hours 40 minutes, and 90 minutes of that is COA's own deploy in AWS CodeBuild, which needs no attention. Step 5 needs only step 4 before it, so start COA early (steps 4 and 5) and do Day 0 (`make deploy`) and steps 1 to 3 while it builds. Step 17 (Lab 4) is optional and needs only the data lake (step 2).
+**Plan for a short-lived account (for example 72 hours).** The times in the table add up to about 2 hours 40 minutes, and 90 minutes of that is COA's own deploy in AWS CodeBuild, which needs no attention. Step 5 needs only step 4 before it, so start COA early (steps 4 and 5) and do Day 0 (`make deploy`) and steps 1 to 3 while it builds. Step 17 (Lab 5) is optional and needs only the data lake (step 2).
 
 For step 5, the role `coa-deploy-codebuild` needs a trust policy for `codebuild.amazonaws.com` (with an `aws:SourceAccount` condition for your account) and the `AdministratorAccess` policy. COA's deploy creates IAM roles, VPCs and container images.
 

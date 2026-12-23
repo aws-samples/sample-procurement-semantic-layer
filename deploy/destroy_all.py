@@ -42,7 +42,8 @@ SSM parameters /procurement-workshop/created/<name> at create time. Without the 
 | deploy_web.py | DynamoDB, Lambda, IAM, API Gateway, Logs | table procurement-lt-web-questions; function procurement-lt-chat-api, role procurement-lt-chat-api-role; HTTP API procurement-lt-chat-api; log group /aws/lambda/procurement-lt-chat-api |
 | deploy_quick_lt.py (optional) | AWS Quick | spaces procurement-lt-space, procurement-raw-space; agent procurement-lt-assistant; action connector "COA procurement" |
 | Lab 2 (participant) | AWS Quick | dataset "Supplier risk (uploaded)" and FILE data sources supplier_risk.xlsx / supplier_risk.csv |
-| deploy_dq_role.py, Lab 4 (participant) | IAM, Glue | role procurement-lt-dq-config and its boundary policy procurement-lt-dq-boundary; rulesets procurement-lt-fact-invoice-rules, procurement-lt-dim-supplier-rules, and SIMPLE-DataQualityEvaluationConfigManagedRuleset (Glue makes it for the baseline; deleted only when no configuration uses SIMPLE); evaluation configs procurement-lt-silver-baseline, procurement-lt-fact-invoice, procurement-lt-dim-supplier; table lab_new_supplier_invoices (goes with procurement_silver, its files with the bucket) |
+| deploy_dq_role.py, Lab 5 (participant) | IAM, Glue | role procurement-lt-dq-config and its boundary policy procurement-lt-dq-boundary; rulesets procurement-lt-fact-invoice-rules, procurement-lt-dim-supplier-rules, and SIMPLE-DataQualityEvaluationConfigManagedRuleset (Glue makes it for the baseline; deleted only when no configuration uses SIMPLE); evaluation configs procurement-lt-silver-baseline, procurement-lt-fact-invoice, procurement-lt-dim-supplier; table lab_new_supplier_invoices (goes with procurement_silver, its files with the bucket) |
+| deploy_context_kb.py, Lab 12 | Bedrock, IAM | knowledge base procurement-contracts-kb with data source procurement-contracts; roles procurement-lt-kb-contracts, procurement-lt-context-glue-ingestion, procurement-lt-context-kb-ingestion |
 | the stack | CloudWatch Logs, Lake Formation | log groups the stack does not manage itself (/codebuild/<stack>-deploy, /aws/lambda/<stack>-StartFunction-*); the stack's build role in the Lake Formation administrators |
 
 Not deleted: Glue Data Quality results and statistics (no delete API, Glue keeps them 90 days), Athena query
@@ -83,7 +84,8 @@ ACCOUNT, CALLER = _ME["Account"], _ME["Arn"]
 RETRY = Config(retries={"mode": "adaptive", "max_attempts": 10})
 c = {n: S.client(n, config=RETRY) for n in ("ssm", "iam", "s3", "glue", "athena", "stepfunctions", "lambda", "dynamodb",
                               "apigatewayv2", "cloudfront", "cognito-idp", "secretsmanager", "logs", "codebuild",
-                              "cloudformation", "quicksight", "lakeformation", "bedrock-agentcore-control", "ecr")}
+                              "cloudformation", "quicksight", "lakeformation", "bedrock-agentcore-control", "ecr",
+                              "bedrock-agent")}
 NOT_FOUND = {"NoSuchEntity", "NoSuchEntityException", "ResourceNotFoundException", "NoSuchBucket", "404", "NotFound",
              "NotFoundException", "EntityNotFoundException", "ParameterNotFound", "NoSuchDistribution",
              "NoSuchOriginAccessControl", "StateMachineDoesNotExist", "UserNotFoundException",
@@ -513,7 +515,7 @@ def web():
         done("DynamoDB table procurement-lt-web-questions")
 
 
-# ---------- data lake, Day 0 data, Lab 4 ----------
+# ---------- data lake, Day 0 data, Lab 5 ----------
 
 DQ_CONFIGS = ("procurement-lt-silver-baseline", "procurement-lt-fact-invoice", "procurement-lt-dim-supplier")
 DQ_RULESETS = ("procurement-lt-fact-invoice-rules", "procurement-lt-dim-supplier-rules")
@@ -533,7 +535,7 @@ def lab4():
             done(f"Glue data quality ruleset {n}")
     if simple_ruleset_unused():
         g.delete_data_quality_ruleset(Name=SIMPLE_RULESET)
-        done(f"Glue data quality ruleset {SIMPLE_RULESET} (Glue made it for the Lab 4 baseline; no configuration uses it)")
+        done(f"Glue data quality ruleset {SIMPLE_RULESET} (Glue made it for the Lab 5 baseline; no configuration uses it)")
     role("procurement-lt-dq-config")
     policy_arn = f"arn:aws:iam::{ACCOUNT}:policy/procurement-lt-dq-boundary"
     if exists(c["iam"].get_policy, PolicyArn=policy_arn):
@@ -548,7 +550,7 @@ SIMPLE_RULESET = "SIMPLE-DataQualityEvaluationConfigManagedRuleset"
 
 
 def simple_ruleset_unused():
-    """Glue creates this ruleset for the first configuration with the built-in ruleset SIMPLE (Lab 4 baseline).
+    """Glue creates this ruleset for the first configuration with the built-in ruleset SIMPLE (Lab 5 baseline).
     True when it exists and no configuration of the account uses SIMPLE any more."""
     g = c["glue"]
     if not exists(g.get_data_quality_ruleset, Name=SIMPLE_RULESET):
@@ -571,6 +573,32 @@ def workgroup_exists(name):
         if code(e) == "InvalidRequestException" and "not found" in str(e).lower():
             return False
         raise
+
+
+LAB12_KB = "procurement-contracts-kb"
+LAB12_ROLES = ("procurement-lt-kb-contracts", "procurement-lt-context-glue-ingestion", "procurement-lt-context-kb-ingestion")
+
+
+def lab12_kb_ids():
+    return [k["knowledgeBaseId"] for p in c["bedrock-agent"].get_paginator("list_knowledge_bases").paginate()
+            for k in p["knowledgeBaseSummaries"] if k["name"] == LAB12_KB]
+
+
+def lab12():
+    """The knowledge base and the roles of deploy_context_kb.py. What the participant made in Lab 12 goes with its Undo."""
+    ba = c["bedrock-agent"]
+    for kb in lab12_kb_ids():
+        for d in ba.list_data_sources(knowledgeBaseId=kb)["dataSourceSummaries"]:
+            if d["status"] != "DELETING":
+                ba.delete_data_source(knowledgeBaseId=kb, dataSourceId=d["dataSourceId"])
+        # The data source of a managed knowledge base takes more than 6 minutes to delete (22 Dec 2026);
+        # Bedrock accepts the knowledge base delete meanwhile and finishes both.
+        if ba.get_knowledge_base(knowledgeBaseId=kb)["knowledgeBase"]["status"] != "DELETING":
+            ba.delete_knowledge_base(knowledgeBaseId=kb)
+        wait_until(lambda: kb not in lab12_kb_ids(), f"knowledge base {LAB12_KB} deleted", 1800, 30)
+        done(f"Bedrock knowledge base {LAB12_KB} and its data source")
+    for r in LAB12_ROLES:
+        role(r)
 
 
 def lake():
@@ -610,6 +638,9 @@ def start_coa_destroy():
               f"{MARK}coa): kept", flush=True)
         return None
     wait_until(lambda: not [s for s in live_stacks("coa-dev-") if s[1] in BUSY], "COA stacks still changing", 3600, 30)
+    if not CHECK_ONLY:
+        for r in coa_vkg_task_roles():
+            role(r)
     p = subprocess.run(["python3", "longterm/coa/setup_coa_build.py", "--destroy"], executable=sys.executable, cwd=ROOT,
                        capture_output=True, text=True, env=dict(os.environ, AWS_REGION=REGION, AWS_DEFAULT_REGION=REGION,
                                                                 PATH=os.pathsep.join([os.path.dirname(sys.executable), os.environ.get("PATH", "")])))
@@ -636,9 +667,14 @@ def finish_coa(build_id):
             done("COA stacks coa-dev-*")
             break
         if b["buildStatus"] != "SUCCEEDED":
+            # coa-dev-web has a Lambda@Edge function: CloudFront deletes its replicas some time after the
+            # distribution is gone, and until then the stack delete fails ("replicated function"). Wait, then retry.
             failures += 1
-            if failures >= 3:
-                raise RuntimeError(f"COA teardown failed 3 times; see CodeBuild project coa-destroy, build {build_id}")
+            if failures >= 6:
+                raise RuntimeError(f"COA teardown failed 6 times; see CodeBuild project coa-destroy, build {build_id}")
+            print("COA teardown failed (for example Lambda@Edge replicas not yet deleted): starting it again in 20 minutes",
+                  flush=True)
+            time.sleep(1200)
         elif time.time() - start > COA_MAX_WAIT:
             print(f"COA is still waiting for AgentCore after {COA_MAX_WAIT / 3600:g} hours", flush=True)
             sys.exit(3)
@@ -671,6 +707,15 @@ def coa_api_roles():
     out = []
     for page in c["iam"].get_paginator("list_roles").paginate():
         out += [r["RoleName"] for r in page["Roles"] if r["RoleName"].startswith(COA_APIGW_ROLE)]
+    return out
+
+
+def coa_vkg_task_roles():
+    """Roles coa-dev-vkg-task-<namespace id> that COA v0.4 creates at run time for each namespace, outside its
+    stacks. They use the permissions boundary of the stack coa-dev-vkg, so that stack cannot be deleted while they exist."""
+    out = []
+    for page in c["iam"].get_paginator("list_roles").paginate():
+        out += [r["RoleName"] for r in page["Roles"] if r["RoleName"].startswith("coa-dev-vkg-task-")]
     return out
 
 
@@ -791,8 +836,9 @@ def remaining():
     chk(simple_ruleset_unused(), f"Glue DQ ruleset {SIMPLE_RULESET}")
     chk(exists(c["stepfunctions"].describe_state_machine,
                stateMachineArn=f"arn:aws:states:{REGION}:{a}:stateMachine:procurement-lt-etl"), "state machine procurement-lt-etl")
+    chk(lab12_kb_ids(), f"Bedrock knowledge base {LAB12_KB}")
     for r in ("procurement-lt-etl-sfn", "procurement-lt-dq-config", "procurement-lt-agent-runtime", "procurement-lt-gateway-role",
-              "procurement-lt-coa-bridge-role", "procurement-lt-chat-api-role"):
+              "procurement-lt-coa-bridge-role", "procurement-lt-chat-api-role") + LAB12_ROLES:
         chk(exists(iam.get_role, RoleName=r), f"IAM role {r}")
     for f in ("procurement-lt-coa-bridge", "procurement-lt-chat-api"):
         chk(exists(c["lambda"].get_function, FunctionName=f), f"Lambda {f}")
@@ -860,7 +906,7 @@ def remaining():
     if coa_ours():  # the record goes only after COA and what it leaves are deleted
         for p in COA_LOG_PREFIXES:
             left += [f"log group {g['logGroupName']}" for g in c["logs"].describe_log_groups(logGroupNamePrefix=p)["logGroups"]]
-        left += [f"IAM role {r}" for r in coa_api_roles()] + [f"Athena workgroup {w}" for w in coa_workgroups()]
+        left += [f"IAM role {r}" for r in coa_api_roles() + coa_vkg_task_roles()] + [f"Athena workgroup {w}" for w in coa_workgroups()]
     elif live_stacks("coa-dev-"):
         print("COA stacks coa-dev-* exist and the deploy did not create them: kept, not counted")
     if marker("cdk-toolkit"):
@@ -894,8 +940,9 @@ def main():
     if quick_subscribed():
         quick_assets()
     quick_user_and_role()
-    print("\n== Lab 4, data lake, Day 0 data ==", flush=True)
+    print("\n== Lab 5, Lab 12, data lake, Day 0 data ==", flush=True)
     lab4()
+    lab12()
     lake()
     ssm_params()
     print("\n== CloudFront (waits for the distribution to be disabled) ==", flush=True)
