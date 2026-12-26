@@ -20,7 +20,20 @@ weight: 30
 |---|---|
 | Chat says the data has no definition of a "large invoice" and asks you to choose one: over $100K, over $1M, the top 10% by value, or your own amount. | 440 invoice lines above $1 million, $633.5M. Chat says that a large invoice is one invoice line with more than $1 million in spend, "which is how the Procurement analytics topic defines it". |
 
-**AWS capabilities used.**
+**Index of this lab.**
+
+| Part | What is shown |
+|---|---|
+| [Before you start](#before-you-start) | Open the Topic Procurement analytics |
+| [Part 1](#part-1:-ask-before-the-change) | Chat asks what a large invoice is |
+| [Part 2](#part-2:-score-the-answers-before-the-change) | The answers scored before the change |
+| [Part 3](#part-3:-open-the-semantic-layer) | The semantic layer in the Quick screens |
+| [Part 4](#part-4:-add-the-business-term) | The business term "large invoice" written in |
+| [Part 5](#part-5:-ask-again) | Chat uses the new term |
+| [Part 6](#part-6:-score-the-answers-after-the-change) | The answers scored again, higher |
+| [Undo](#undo) | The term removed |
+
+**AWS capabilities used:**
 
 - [AWS Quick datasets on Amazon Athena](https://docs.aws.amazon.com/quick/latest/userguide/create-a-data-set-athena.html): dataset and column descriptions
 - [AWS Quick topics](https://docs.aws.amazon.com/quick/latest/userguide/topics.html): custom instructions that hold the definition
@@ -48,7 +61,7 @@ Chat does not know what "large" means here. In our run it said that "large invoi
 Dataset Evaluation sends your questions to Quick agents that know nothing about your edits except what is published on the dataset. A separate grader compares each answer with the answer you give. You get a score, a reason for each question and a link to each trace.
 
 1. In the left menu, choose **More**, then **Data**, then the tab **Datasets**, then **Procurement spend**, then **Edit dataset**. The data preparation editor opens.
-2. Choose **OUTPUT** (top left). Choose **Run evaluation** (top right, next to **Refine metadata**). A chat panel opens on the left. It asks for the question set.
+2. Choose **OUTPUT** (top left). Choose **Run evaluation** (top right, next to **Refine metadata**). A chat panel opens on the left. If it first asks "Should every question be checked against this dataset?", choose **No, don't set an expected source**. Then it asks for the question set.
 
 ![The OUTPUT tab with the button Run evaluation](/static/images/lab3-05-run-evaluation.png)
 
@@ -116,8 +129,8 @@ Chat answers 440 large invoices and $633.5M (exactly $633,506,652.25), and says 
 
    :code[run]{showCopyAction=true}
 
-   If Quick offers options first, choose **Re-run the same 5 questions**. It runs the same 5 questions and compares with the first run.
-3. Wait for the score. The second run took 1 to 2 minutes in our runs.
+   If Quick offers options first, choose the one that runs the same 5 questions again (for example **Reuse the last 5 questions (recommended)**). It runs the same 5 questions and compares with the first run.
+3. Wait for the score. The second run took 1 to 2 minutes in our runs. Quick can also show a menu with next steps (for example **Show q1 in detail**). You do not need it.
 
 In our run the score after the edit was **5 of 5 correct**. Question 1 changed from wrong to correct: 440 large invoice lines and $633.5M. Quick said that no question got worse.
 
@@ -139,4 +152,4 @@ Read the score with care. Quick says itself that it cannot confirm that your new
 
 The line "Business term - Strategic supplier" that is already in the instructions belongs to the workshop. Leave it.
 
-Next: [Lab 5 - Monitor data quality in the Silver layer](/long-term/lab-5-data-quality).
+Next: [Lab 4 - Flows and agents that work together in Quick](/quick-start/lab-4-flows-and-agents).

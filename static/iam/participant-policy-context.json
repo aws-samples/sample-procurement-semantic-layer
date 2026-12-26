@@ -2,7 +2,7 @@
   "Version": "2012-10-17",
   "Statement": [
     {
-      "Sid": "Lab12AwsContextLists",
+      "Sid": "Lab11AwsContextLists",
       "Effect": "Allow",
       "Action": [
         "context:ListAgentContexts",
@@ -15,7 +15,7 @@
       "Resource": "*"
     },
     {
-      "Sid": "Lab12AwsContextResourcesOfThisAccount",
+      "Sid": "Lab11AwsContextResourcesOfThisAccount",
       "Effect": "Allow",
       "Action": [
         "context:Get*",
@@ -48,7 +48,7 @@
       "Resource": "arn:aws:context:us-east-1:{{.AccountId}}:*"
     },
     {
-      "Sid": "Lab12PassTheGlueIngestionRoleOnlyToGlue",
+      "Sid": "Lab11PassTheGlueIngestionRoleOnlyToGlue",
       "Effect": "Allow",
       "Action": "iam:PassRole",
       "Resource": "arn:aws:iam::{{.AccountId}}:role/procurement-lt-context-glue-ingestion",
@@ -59,7 +59,7 @@
       }
     },
     {
-      "Sid": "Lab12PassTheDocumentsIngestionRoleOnlyToBedrock",
+      "Sid": "Lab11PassTheDocumentsIngestionRoleOnlyToBedrock",
       "Effect": "Allow",
       "Action": "iam:PassRole",
       "Resource": "arn:aws:iam::{{.AccountId}}:role/procurement-lt-context-kb-ingestion",
@@ -70,7 +70,7 @@
       }
     },
     {
-      "Sid": "Lab12SeeTheIngestionRoles",
+      "Sid": "Lab11SeeTheIngestionRoles",
       "Effect": "Allow",
       "Action": "iam:GetRole",
       "Resource": [
@@ -79,7 +79,7 @@
       ]
     },
     {
-      "Sid": "Lab12UseTheContractsKnowledgeBase",
+      "Sid": "Lab11UseTheContractsKnowledgeBase",
       "Effect": "Allow",
       "Action": [
         "bedrock:GetKnowledgeBase",
@@ -94,7 +94,7 @@
       "Resource": "arn:aws:bedrock:us-east-1:{{.AccountId}}:knowledge-base/*"
     },
     {
-      "Sid": "Lab12ListKnowledgeBases",
+      "Sid": "Lab11ListKnowledgeBases",
       "Effect": "Allow",
       "Action": "bedrock:ListKnowledgeBases",
       "Resource": "*"

@@ -17,7 +17,7 @@ You deploy the whole workshop in your own AWS account with one AWS CloudFormatio
 
 Everything is created in the Region **US East (N. Virginia) us-east-1**.
 
-::alert[The deploy runs in AWS CodeBuild with an IAM role that has administrator access, because it creates IAM roles, a VPC and other resources. Use a disposable workshop or sandbox account, not a production account.]{header="Use a sandbox account" type="warning"}
+::alert[The deploy runs in AWS CodeBuild with an IAM role that is limited to the actions the deploy uses, on this account and Region. The deploy creates IAM roles, a VPC and other resources, so use a disposable workshop or sandbox account, not a production account.]{header="Use a sandbox account" type="warning"}
 
 ## Part 1: find your sign-in role and session name
 
@@ -79,7 +79,7 @@ Type the user name exactly as shown, in lower case.
 
 ## What to do next
 
-Start with [Lab 1 - Query data with and without semantic layer](/quick-start/lab-1-semantic-layer).
+Start with [Lab 1 - Analyze data using semantic layer and natural language](/quick-start/lab-1-semantic-layer).
 
 ## If the stack fails
 

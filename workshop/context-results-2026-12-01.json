@@ -1,5 +1,5 @@
 {
-  "lab": "Lab 12 - AWS Context next to COA",
+  "lab": "Lab 11 - AWS Context next to COA",
   "date": "2026-12-01",
   "region": "us-east-1",
   "where": "AWS Context console, Chat with context (AgenticRetrieveStream). Time = the 'Responded in' value shown under each answer.",

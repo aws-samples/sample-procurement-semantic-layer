@@ -20,7 +20,18 @@ weight: 20
 |---|---|
 | Chat answers that it cannot answer: the Topic "has no supplier risk field", and "any number I gave you would be a guess". | $218.4M across 42 suppliers with a High risk level (chat says 299 of the 300 suppliers in the file matched). Chat says how it got the number, and the wording varies between runs. |
 
-**AWS capabilities used.**
+**Index of this lab.**
+
+| Part | What is shown |
+|---|---|
+| [Before you start](#before-you-start) | Download the supplier risk file |
+| [Part 1](#part-1:-upload-the-file) | The file uploaded as a new dataset |
+| [Part 2](#part-2:-describe-the-columns) | Each column described for chat |
+| [Part 3](#part-3:-link-the-file-to-the-procurement-data) | The file linked to the procurement data |
+| [Part 4](#part-4:-ask-the-question) | One question answered from both |
+| [Undo](#undo) | The file, the link and the dataset removed |
+
+**AWS capabilities used:**
 
 - [AWS Quick datasets from a file](https://docs.aws.amazon.com/quick/latest/userguide/create-a-data-set-file.html): the uploaded file becomes a dataset
 - [AWS Quick topics](https://docs.aws.amazon.com/quick/latest/userguide/topics.html): one topic over two datasets, with a relationship between them
@@ -108,7 +119,6 @@ Chat must know that `Supplier` in the file is the same as `supplier_name` in the
 
 | | Answer |
 |---|---|
-| Topic without the file (**Procurement raw data**) | Chat cannot answer: no supplier risk field. It asks for a supplier risk dataset |
 | **Procurement analytics** with the file and the relationship | **$218.4M**, 42 suppliers. Chat describes in its own words how it matched the suppliers, and the wording varies. Chat can also lead with about $222.5M, when it merges names that differ only in case or spaces, and then says that exact names give $218.4M |
 | The same Topic with the file and without the relationship | $218.4M, 42 suppliers. Chat says "I matched each supplier's name in the spend data to the Supplier column in the risk data" |
 
@@ -119,7 +129,7 @@ Without the relationship, chat found the join itself in our run, because the nam
 ## Undo
 
 1. In the left menu, choose **More**, then **Data**, then the tab **Topics**, then **Procurement analytics**.
-2. Open the tab **Relationships** and choose **Edit**. Choose the relationship box on the right of the drawing (`supplier_name` = `Supplier`). Choose **Relationship actions** (the three dots in the box), then **Delete**. Choose **Save**. The page says **There are no relationships**.
+2. Open the tab **Relationships** and choose **Edit**. Choose the relationship box on the right of the drawing (`supplier_name` = `Supplier`). Choose **Relationship actions** (the three dots in the box), then **Delete**. Choose **Save**. The page says **There are no relationships**. A yellow box "Relationships warning" can also appear: it only says that the Topic now has no relationships.
 3. Open the tab **Datasets (2)**. Choose **Dataset actions** (the three dots) on the row of **Supplier risk (uploaded)**, then **Remove**. The tab says **Datasets (1)**. Choose **Publish**, then **Publish** in the window.
 4. Go back to **Data**, tab **Datasets**. On the row of **Supplier risk (uploaded)**, open the menu at the end of the row, then choose **Delete**, then **Delete** in the window.
 

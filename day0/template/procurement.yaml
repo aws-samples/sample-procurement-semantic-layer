@@ -21,7 +21,7 @@ tables:
       month: {type: int, description: Month number (1-12).}
       month_name: {type: string, description: Month name.}
       year_month: {type: string, description: Year and month as YYYY-MM.}
-      fiscal_year: {type: string, description: Fiscal year July-June, labelled by end year (FY2015 = Jul 2014 - Jun 2015)., synonyms: [FY, financial year]}
+      fiscal_year: {type: string, description: "Fiscal year July-June, labelled by end year (FY2015 = Jul 2014 - Jun 2015).", synonyms: [FY, financial year]}
       weekday: {type: string, description: Day of the week.}
 
   dim_company:
@@ -29,7 +29,7 @@ tables:
     columns:
       company_key: {type: string, description: Key that identifies the business unit.}
       company_name: {type: string, description: Business unit name., synonyms: [business unit, department, company, BU, entity]}
-      company_group: {type: string, description: Group of business units (Health and Corrections, Environment and Infrastructure, Administration and Services)., synonyms: [division, segment]}
+      company_group: {type: string, description: "Group of business units (Health and Corrections, Environment and Infrastructure, Administration and Services).", synonyms: [division, segment]}
 
   dim_supplier:
     description: Suppliers (vendors) with diversity flags and payment terms.
@@ -47,17 +47,17 @@ tables:
     description: Spend taxonomy based on UNSPSC (segment > family > class > commodity).
     columns:
       category_key: {type: string, description: UNSPSC commodity code (0 = unclassified).}
-      commodity: {type: string, description: UNSPSC commodity, the most detailed level., synonyms: [item category, commodity]}
+      commodity: {type: string, description: "UNSPSC commodity, the most detailed level.", synonyms: [item category, commodity]}
       class_name: {type: string, description: UNSPSC class., synonyms: [sub-category]}
       family: {type: string, description: UNSPSC family., synonyms: [category family]}
-      segment: {type: string, description: UNSPSC segment, the top level of the taxonomy., synonyms: [category, spend category, spend area]}
+      segment: {type: string, description: "UNSPSC segment, the top level of the taxonomy.", synonyms: [category, spend category, spend area]}
 
   dim_contract:
     description: Contracts (framework agreements). The row NONE stands for off-contract (maverick) purchases.
     columns:
       contract_key: {type: string, description: Key that identifies the contract. NONE means no contract.}
       contract_number: {type: string, description: Contract (agreement) number., synonyms: [agreement, framework agreement, LPA]}
-      contract_type: {type: string, description: How the contract was awarded (statewide contract, competitive, cooperative...).}
+      contract_type: {type: string, description: "How the contract was awarded (statewide contract, competitive, cooperative...)."}
       supplier_key: {type: string, description: Supplier of the contract.}
       start_date: {type: date, description: Contract start date.}
       end_date: {type: date, description: Contract end date.}
@@ -72,7 +72,7 @@ tables:
       supplier_key: {type: string, description: Supplier.}
       category_key: {type: string, description: UNSPSC commodity code.}
       contract_key: {type: string, description: Contract used (NONE = off-contract).}
-      acquisition_type: {type: string, description: Goods or services, IT or non-IT.}
+      acquisition_type: {type: string, description: "Goods or services, IT or non-IT."}
       acquisition_method: {type: string, description: Sourcing method used for the purchase.}
       item_name: {type: string, description: Item or service purchased.}
       order_quantity: {type: decimal, description: Quantity ordered.}
@@ -100,7 +100,7 @@ tables:
       invoice_unit_price: {type: decimal, description: Unit price invoiced (USD).}
       invoice_amount: {type: decimal, description: Invoice line amount in USD.}
       po_amount_matched: {type: decimal, description: PO amount matched to this invoice line (USD).}
-      invoice_status: {type: string, description: Paid, Open or Cancelled.}
+      invoice_status: {type: string, description: "Paid, Open or Cancelled."}
 
 relationships:
   - {from: fact_order.company_key, to: dim_company.company_key}
@@ -218,8 +218,8 @@ gold_views:
       on_contract_spend: {metric: CONTRACT_COVERAGE, description: Spend made under a contract. CONTRACT_COVERAGE = SUM(on_contract_spend) / SUM(spend_amount).}
       maverick_spend: {metric: MAVERICK_SPEND, description: Spend made without a contract. MAVERICK_SPEND = SUM(maverick_spend).}
       contract_status: {description: On contract or Off contract., synonyms: [contract compliance, maverick]}
-      days_to_pay: {metric: DAYS_TO_PAY, description: Days from invoice date to payment date, paid invoices only (empty otherwise). DAYS_TO_PAY = AVG(days_to_pay).}
-      paid_on_time_flag: {metric: ON_TIME_PAYMENT_RATE, description: 1 if a paid invoice was paid by its due date, 0 if late, empty if not paid. ON_TIME_PAYMENT_RATE = AVG(paid_on_time_flag).}
+      days_to_pay: {metric: DAYS_TO_PAY, description: "Days from invoice date to payment date, paid invoices only (empty otherwise). DAYS_TO_PAY = AVG(days_to_pay)."}
+      paid_on_time_flag: {metric: ON_TIME_PAYMENT_RATE, description: "1 if a paid invoice was paid by its due date, 0 if late, empty if not paid. ON_TIME_PAYMENT_RATE = AVG(paid_on_time_flag)."}
       payment_timeliness: {description: "Paid on time, Paid late, Not paid yet or Cancelled.", synonyms: [late payment, payment status]}
       price_variance_amount: {metric: PRICE_VARIANCE, description: Invoice amount minus matched PO amount (positive = billed above PO price). PRICE_VARIANCE = SUM(price_variance_amount).}
       invoice_amount: {from: fact_invoice.invoice_amount, description: Raw invoice line amount including cancelled invoices. Do not use for spend; use spend_amount.}

@@ -43,7 +43,20 @@ sequenceDiagram
   P-->>S: answer, the SQL, and the trace (tier, match, confidence)
 :::
 
-**AWS capabilities used.**
+**Index of this lab.**
+
+| Part | What is shown |
+|---|---|
+| [Before you start](#before-you-start) | Sign in to the COA console as the steward |
+| [Part 1](#part-1:-see-the-governed-metrics) | The governed metrics and their SQL |
+| [Part 2](#part-2:-a-question-that-names-the-metric-goes-to-tier-1) | A metric named: Tier 1, the governed SQL |
+| [Part 3](#part-3:-a-narrower-question-goes-to-tier-2-with-the-definition) | A narrower question: Tier 2, with the definition |
+| [Part 4](#part-4:-a-question-that-names-no-metric) | No metric named: a query written by a model |
+| [Part 5](#part-5:-a-word-coa-does-not-know) | An unknown word: COA asks back |
+| [Undo](#undo) | Nothing changed, nothing to undo |
+| [What you learned](#what-you-learned) | The rules to keep |
+
+**AWS capabilities used:**
 
 - [Context Ontology Accelerator (COA)](https://github.com/aws/context-ontology-accelerator): governed metrics, the Playground and the trace
 - [Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html): the language model that writes SQL when no metric fits
@@ -135,25 +148,24 @@ A metric runs its SQL as it is, so it cannot add "in 2014". The first step of th
 
 This is a different definition: paid invoices only, from the raw table. It is not wrong as SQL, but it is not "spend". A user who reads 3.40 next to the 3.81 of a dashboard sees two numbers for one idea.
 
-## Part 5: a near match can pick the wrong metric
+## Part 5: a word COA does not know
 
 1. Choose **New chat** and ask this question:
 
-   :code[What is the total invoice amount?]{showCopyAction=true}
+   :code[What is our spend leakage?]{showCopyAction=true}
 
-2. Choose **Compiled artifacts**, then **Show trace**.
+2. Choose **Show trace**.
 
-![A fuzzy match returns the number of invoices](/static/images/lab5-07-invoice-amount.png)
+![COA asks back what spend leakage means](/static/images/lab7-01-leakage-asks.png)
 
-The answer is **Invoice Count**: 114978. The question is about an amount, and the answer is a count. The panel says why:
+COA gives no number. It asks back which measure of spend leakage you mean, for example maverick spend, price variance or contract coverage. The trace shows **Resolution**: Follow-up question, and **Confidence** Low.
 
 | What you read | Meaning |
 |---|---|
-| Resolution: Tier 1 - Metric Match | A metric answered, so no LLM checked the meaning. |
-| Confidence: High, "Fuzzy metric near-match: invoice_count (similarity 0.89)" | The label says High, and the text says it is a spelling match. Read the text. |
-| Match metric: "Resolved to invoice_count (fuzzy, confidence 0.889)" | "fuzzy" means the words were close in spelling, not equal. A match by name or synonym says "name" or "synonym" and confidence 1. |
+| Resolution: Follow-up question | No metric has "spend leakage" as its name or synonym, so COA does not know the word. |
+| Confidence: Low, "The question has more than one meaning" | Each user who answers the question back can pick another measure, and get another number. |
 
-"Total invoice amount" is close in spelling to `invoice_count` and is not a name or synonym of any metric. The fix is a synonym on the right metric. [Lab 7](/long-term/lab-7-steward-review) adds it to `spend` and asks this question again.
+Procurement teams use "spend leakage" for spend outside contracts, which is the metric `maverick_spend`. [Lab 7](/long-term/lab-7-steward-review) adds the word to that metric and asks this question again.
 
 ## Undo
 
@@ -168,6 +180,6 @@ This lab only reads. There is nothing to undo. Your questions stay in the Playgr
 | Open **Compiled artifacts** for any number you will repeat | It shows the SQL that produced it |
 | Add synonyms for the words users really type | Each synonym moves a question from "LLM guess" to "governed answer" |
 
-Next: [Lab 7 - Fix a wrong answer as the data steward](/long-term/lab-7-steward-review).
+Next: [Lab 7 - Teach the semantic layer a new business word as the data steward](/long-term/lab-7-steward-review).
 
 Source: [COA serve guide, resolution tiers](https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/serve.md) and [metrics guide](https://github.com/aws/context-ontology-accelerator/blob/main/external-docs/content/metrics.md).

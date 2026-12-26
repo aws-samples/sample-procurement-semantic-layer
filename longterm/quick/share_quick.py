@@ -33,9 +33,7 @@ CONNECTOR_USE = ["quicksight:DescribeActionConnector", "quicksight:ListActionCon
 ASSETS = [
     ("update-data-source-permissions", "DataSourceId", "procurement-day0-athena", DATASOURCE),
     ("update-data-set-permissions", "DataSetId", "procurement-day0-spend", DATASET),
-    ("update-data-set-permissions", "DataSetId", "procurement-day0-raw", DATASET),
     ("update-topic-permissions-v2", "TopicId", "procurement-day0-topic", TOPIC),
-    ("update-topic-permissions-v2", "TopicId", "procurement-day0-raw-topic", TOPIC),
     ("update-dashboard-permissions", "DashboardId", "procurement-day0-dashboard", DASHBOARD),
     ("update-space-permissions", "SpaceId", "procurement-lt-space", SPACE_OWNER_ACTIONS),
     ("update-agent-permissions", "AgentId", "procurement-lt-assistant", AGENT_OWNER_ACTIONS),

@@ -1,24 +1,24 @@
 ---
-title: "Lab 11 - Business context in the Glue Data Catalog"
+title: "Lab 10 - Business context in the Glue Data Catalog"
 weight: 100
 ---
 
 | | |
 |---|---|
-| **Lab** | 11 |
+| **Lab** | 10 |
 | **Prerequisites** | Complete [Getting started](/getting-started). |
 | **Time** | about 25 minutes |
 | **Changes something** | Yes. The Undo at the end removes it |
 
 **What this lab shows.** You write the business words of the procurement team (Maverick spend, Large invoice, Net price variance, Fiscal year July to June) into the AWS Glue Data Catalog, attach them to the Gold view `gold_spend`, its columns and the table `fact_invoice`, and then find the data by business meaning with semantic search. You do all of it in the AWS Glue console.
 
-**Why and when it matters.** Table and column names say little. A new analyst, a BI tool or an AI agent that looks for "spend outside contracts" cannot guess that the answer is the column `maverick_spend`. If the words live only in a wiki, every tool needs its own copy. With a glossary in the catalog, the definition sits next to the data, and one search finds it.
+**Why and when it matters.** An analyst, a BI tool or an AI agent looking for "spend outside contracts" might not guess that the answer is stored in `maverick_spend` column, or might not be aware of this column. With a glossary in the data catalog, the definition sits next to the data, and each search can easily find and use it.
 
 **Example.**
 
 | Without business context | With business context |
 |---|---|
-| Someone asks for the "net price variance" by supplier. The catalog has 3 copies of `fact_invoice` and the view `gold_spend`. Nothing says which column holds the difference between invoiced and ordered price. | The term "Net price variance" is attached to the column `price_variance_amount` of `gold_spend`. A filter on that term on the **Search** page returns the assets that carry it, and the column shows the term. |
+| Someone asks for the "net price variance" by supplier. The catalog has tables and views with the same names, such as `gold_spend` and `fact_invoice`, in more than one database. Nothing says which column holds the difference between invoiced and ordered price. | The term "Net price variance" is attached to the column `price_variance_amount` of `gold_spend`. A filter on that term on the **Search** page returns the assets that carry it, and the column shows the term. |
 
 What happens in this lab:
 
@@ -40,7 +40,19 @@ sequenceDiagram
   G-->>C: exactly the assets that carry the term
 :::
 
-**AWS capabilities used.**
+**Index of this lab.**
+
+| Part | What is shown |
+|---|---|
+| [Before you start](#before-you-start) | Open the Glue console, check auto-discovery |
+| [Part 1](#part-1:-create-the-glossary-and-the-four-terms) | A glossary with four business terms |
+| [Part 2](#part-2:-attach-the-terms-to-the-data) | The terms attached to tables and columns |
+| [Part 3](#part-3:-find-the-data-by-business-meaning) | Data found by business meaning |
+| [Part 4](#part-4:-where-else-the-words-are-visible) | Where else the terms show |
+| [Undo](#undo) | Terms and glossary removed |
+| [What you learned](#what-you-learned) | The rules to keep |
+
+**AWS capabilities used:**
 
 - [Business context in the AWS Glue Data Catalog](https://docs.aws.amazon.com/glue/latest/dg/catalog-business-context-getting-started.html): glossaries and glossary terms in the catalog, in the console **Business context** page
 - [Business glossaries in the Data Catalog](https://docs.aws.amazon.com/glue/latest/dg/catalog-business-glossaries.html): create a glossary and terms, and attach them to a view and its columns

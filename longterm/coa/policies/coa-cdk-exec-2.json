@@ -1,0 +1,204 @@
+{
+ "Version": "2012-10-17",
+ "Statement": [
+  {
+   "Sid": "Wathena",
+   "Effect": "Allow",
+   "Action": [
+    "athena:CreateWorkGroup",
+    "athena:DeleteWorkGroup",
+    "athena:TagResource",
+    "athena:UntagResource",
+    "athena:UpdateWorkGroup"
+   ],
+   "Resource": [
+    "arn:aws:athena:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "Wbedrock",
+   "Effect": "Allow",
+   "Action": [
+    "bedrock:CreateGuardrail",
+    "bedrock:CreateGuardrailVersion",
+    "bedrock:DeleteGuardrail",
+    "bedrock:TagResource",
+    "bedrock:UntagResource",
+    "bedrock:UpdateGuardrail"
+   ],
+   "Resource": [
+    "arn:aws:bedrock:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "Wbedrockagentcore",
+   "Effect": "Allow",
+   "Action": [
+    "bedrock-agentcore:CreateAgentRuntime",
+    "bedrock-agentcore:CreateAgentRuntimeEndpoint",
+    "bedrock-agentcore:CreateMemory",
+    "bedrock-agentcore:CreateWorkloadIdentity",
+    "bedrock-agentcore:DeleteAgentRuntime",
+    "bedrock-agentcore:DeleteAgentRuntimeEndpoint",
+    "bedrock-agentcore:DeleteMemory",
+    "bedrock-agentcore:DeleteResourcePolicy",
+    "bedrock-agentcore:DeleteWorkloadIdentity",
+    "bedrock-agentcore:GatewayAssociateWebACL",
+    "bedrock-agentcore:GatewayDisassociateWebACL",
+    "bedrock-agentcore:GatewayGetWebACLForResource",
+    "bedrock-agentcore:PassCapacityProvider",
+    "bedrock-agentcore:PutResourcePolicy",
+    "bedrock-agentcore:TagResource",
+    "bedrock-agentcore:UntagResource",
+    "bedrock-agentcore:UpdateAgentRuntime",
+    "bedrock-agentcore:UpdateAgentRuntimeEndpoint",
+    "bedrock-agentcore:UpdateMemory",
+    "bedrock-agentcore:UpdateMemoryRecordExpirySpecification"
+   ],
+   "Resource": [
+    "arn:aws:bedrock-agentcore:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "Wcloudfront",
+   "Effect": "Allow",
+   "Action": [
+    "cloudfront:CreateCachePolicy",
+    "cloudfront:CreateConnectionGroup",
+    "cloudfront:CreateDistribution",
+    "cloudfront:CreateFunction",
+    "cloudfront:CreateOriginAccessControl",
+    "cloudfront:CreateResponseHeadersPolicy",
+    "cloudfront:DeleteCachePolicy",
+    "cloudfront:DeleteDistribution",
+    "cloudfront:DeleteFunction",
+    "cloudfront:DeleteOriginAccessControl",
+    "cloudfront:DeleteResponseHeadersPolicy",
+    "cloudfront:PublishFunction",
+    "cloudfront:TagResource",
+    "cloudfront:UntagResource",
+    "cloudfront:UpdateCachePolicy",
+    "cloudfront:UpdateDistribution",
+    "cloudfront:UpdateDistributionWithStagingConfig",
+    "cloudfront:UpdateFunction",
+    "cloudfront:UpdateOriginAccessControl",
+    "cloudfront:UpdateResponseHeadersPolicy"
+   ],
+   "Resource": [
+    "arn:aws:cloudfront::__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "Wcloudwatch",
+   "Effect": "Allow",
+   "Action": [
+    "cloudwatch:DeleteAlarms",
+    "cloudwatch:DeleteDashboards",
+    "cloudwatch:DeleteInsightRules",
+    "cloudwatch:PutDashboard",
+    "cloudwatch:PutManagedInsightRules",
+    "cloudwatch:PutMetricAlarm",
+    "cloudwatch:TagResource",
+    "cloudwatch:UntagResource"
+   ],
+   "Resource": [
+    "arn:aws:cloudwatch:__REGION__:__ACCOUNT__:*",
+    "arn:aws:cloudwatch::__ACCOUNT__:dashboard/coa-*",
+    "arn:aws:cloudwatch::__ACCOUNT__:dashboard/procurement-*"
+   ]
+  },
+  {
+   "Sid": "Wcognitoidp",
+   "Effect": "Allow",
+   "Action": [
+    "cognito-idp:AddCustomAttributes",
+    "cognito-idp:AssociateWebACL",
+    "cognito-idp:CreateGroup",
+    "cognito-idp:CreateIdentityProvider",
+    "cognito-idp:CreateResourceServer",
+    "cognito-idp:CreateUserPool",
+    "cognito-idp:CreateUserPoolClient",
+    "cognito-idp:CreateUserPoolDomain",
+    "cognito-idp:DeleteGroup",
+    "cognito-idp:DeleteIdentityProvider",
+    "cognito-idp:DeleteResourceServer",
+    "cognito-idp:DeleteUserPool",
+    "cognito-idp:DeleteUserPoolClient",
+    "cognito-idp:DeleteUserPoolDomain",
+    "cognito-idp:DisassociateWebACL",
+    "cognito-idp:SetUserPoolMfaConfig",
+    "cognito-idp:TagResource",
+    "cognito-idp:UntagResource",
+    "cognito-idp:UpdateGroup",
+    "cognito-idp:UpdateIdentityProvider",
+    "cognito-idp:UpdateResourceServer",
+    "cognito-idp:UpdateUserPool",
+    "cognito-idp:UpdateUserPoolClient",
+    "cognito-idp:UpdateUserPoolDomain"
+   ],
+   "Resource": [
+    "arn:aws:cognito-idp:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "Wdatazone",
+   "Effect": "Allow",
+   "Action": [
+    "datazone:AddEntityOwner",
+    "datazone:AddPolicyGrant",
+    "datazone:CreateDomain",
+    "datazone:CreateFormType",
+    "datazone:CreateProject",
+    "datazone:CreateProjectMembership",
+    "datazone:CreateProjectProfile",
+    "datazone:CreateUserProfile",
+    "datazone:DeleteDomain",
+    "datazone:DeleteFormType",
+    "datazone:DeleteProject",
+    "datazone:DeleteProjectMembership",
+    "datazone:DeleteProjectProfile",
+    "datazone:RemoveEntityOwner",
+    "datazone:RemovePolicyGrant",
+    "datazone:TagResource",
+    "datazone:UntagResource",
+    "datazone:UpdateDomain",
+    "datazone:UpdateProject",
+    "datazone:UpdateProjectProfile",
+    "datazone:UpdateUserProfile"
+   ],
+   "Resource": [
+    "arn:aws:datazone:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "Wdynamodb",
+   "Effect": "Allow",
+   "Action": [
+    "dynamodb:AssociateTableReplica",
+    "dynamodb:BatchWriteItem",
+    "dynamodb:CreateTable",
+    "dynamodb:CreateTableReplica",
+    "dynamodb:DeleteItem",
+    "dynamodb:DeleteResourcePolicy",
+    "dynamodb:DeleteTable",
+    "dynamodb:DisableKinesisStreamingDestination",
+    "dynamodb:EnableKinesisStreamingDestination",
+    "dynamodb:ImportTable",
+    "dynamodb:PutItem",
+    "dynamodb:PutResourcePolicy",
+    "dynamodb:Scan",
+    "dynamodb:TagResource",
+    "dynamodb:UntagResource",
+    "dynamodb:UpdateContinuousBackups",
+    "dynamodb:UpdateContributorInsights",
+    "dynamodb:UpdateItem",
+    "dynamodb:UpdateKinesisStreamingDestination",
+    "dynamodb:UpdateTable",
+    "dynamodb:UpdateTimeToLive"
+   ],
+   "Resource": [
+    "arn:aws:dynamodb:__REGION__:__ACCOUNT__:*"
+   ]
+  }
+ ]
+}

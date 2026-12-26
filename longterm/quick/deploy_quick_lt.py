@@ -19,8 +19,6 @@ ACCOUNT = json.loads(subprocess.run(["aws", "sts", "get-caller-identity"], captu
 SPACE_ID = "procurement-lt-space"
 AGENT_ID = "procurement-lt-assistant"
 TOPIC_ID = "procurement-day0-topic"
-RAW_SPACE_ID = "procurement-raw-space"
-RAW_TOPIC_ID = "procurement-day0-raw-topic"
 CONNECTOR_NAME = "COA procurement"
 
 
@@ -79,23 +77,6 @@ def connector_arn():
     return None
 
 
-def raw_space():
-    """Space "Procurement raw data" with the raw Topic, for Lab 1 Part 1.
-
-    Quick chat reads Topics through Spaces (Add context > Spaces), so each Topic of Lab 1 needs a Space.
-    """
-    topic_arn = f"arn:aws:quicksight:{REGION}:{ACCOUNT}:topic/{RAW_TOPIC_ID}"
-    if "__error__" in qs("describe-space", {"AwsAccountId": ACCOUNT, "SpaceId": RAW_SPACE_ID}, check=False):
-        qs("create-space", {"AwsAccountId": ACCOUNT, "SpaceId": RAW_SPACE_ID, "Name": "Procurement raw data",
-                            "Description": "Lab 1 Part 1: the raw invoice Topic, no semantic layer."})
-    if topic_arn not in json.dumps(qs("list-space-resources", {"AwsAccountId": ACCOUNT, "SpaceId": RAW_SPACE_ID}, check=False)):
-        qs("update-space-resources", {"AwsAccountId": ACCOUNT, "SpaceId": RAW_SPACE_ID,
-                                      "AddResources": [{"ResourceType": "TOPIC", "ResourceDetails": {"resourceArn": topic_arn}}]})
-    qs("update-space-permissions", {"AwsAccountId": ACCOUNT, "SpaceId": RAW_SPACE_ID,
-                                    "GrantPermissions": [{"Principal": OWNER, "Actions": SPACE_OWNER_ACTIONS}]})
-    print(f"space {RAW_SPACE_ID} with topic {RAW_TOPIC_ID}")
-
-
 def main():
     topic_arn = f"arn:aws:quicksight:{REGION}:{ACCOUNT}:topic/{TOPIC_ID}"
     if "__error__" in qs("describe-space", {"AwsAccountId": ACCOUNT, "SpaceId": SPACE_ID}, check=False):
@@ -106,7 +87,6 @@ def main():
         qs("update-space-resources", {"AwsAccountId": ACCOUNT, "SpaceId": SPACE_ID,
                                       "AddResources": [{"ResourceType": "TOPIC", "ResourceDetails": {"resourceArn": topic_arn}}]})
     print(f"space {SPACE_ID} with topic {TOPIC_ID}")
-    raw_space()
     conn = connector_arn()
     prompt = {"NewPrompt": {"Identity": "Procurement assistant", "Tone": "Clear and factual",
                             "ResponseLength": "Concise", "OutputStyle": "Business", "CustomInstructions": INSTRUCTIONS}}

@@ -26,7 +26,7 @@ def main():
     failures += check(bool(failed) == (int(bad[0][0]) > 0),
                       f"fact_invoice: {len(failed)} failed rule(s); Athena finds {bad[0][0]} paid-before-invoice lines")
     _, hist = athena_rows("SELECT count(*) FROM information_schema.tables WHERE table_schema = 'procurement_quality'", SILVER_DB)
-    if hist[0][0] != "0":  # Part 6 is switched on
+    if hist[0][0] != "0":  # the optional history of Part 7 ("Keep a history") is switched on
         _, n = athena_rows("SELECT count(*) FROM procurement_quality.rule_results WHERE table_name = 'fact_invoice' "
                            "AND rule_result = 'Failed'", "procurement_quality")
         failures += check(int(n[0][0]) >= 1, f"history: rule_results holds {n[0][0]} failed invoice rule row(s)")

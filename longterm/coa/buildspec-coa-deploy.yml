@@ -53,7 +53,14 @@ phases:
         done
       - ./scripts/install-pnpm.sh
       - ./scripts/smithy-generate.sh
-      - npx -y aws-cdk@2 bootstrap "aws://$(aws sts get-caller-identity --query Account --output text)/$AWS_DEFAULT_REGION"
+      # The CloudFormation execution role of CDK gets the scoped policies coa-cdk-exec-N (made by setup_coa_build.py),
+      # not the default AdministratorAccess.
+      - |
+        ACCT=$(aws sts get-caller-identity --query Account --output text)
+        EXEC_POLICIES=$(aws iam list-policies --scope Local --query "Policies[?starts_with(PolicyName,'coa-cdk-exec-')].Arn" --output text | tr '\t' ',')
+        if [ -z "$EXEC_POLICIES" ]; then echo "the policies coa-cdk-exec-N do not exist: run setup_coa_build.py"; exit 1; fi
+        echo "CDK execution policies: $EXEC_POLICIES"
+        npx -y aws-cdk@2 bootstrap "aws://$ACCT/$AWS_DEFAULT_REGION" --cloudformation-execution-policies "$EXEC_POLICIES"
       # AWS creates its managed key alias/aws/dynamodb the first time a table uses it. In a new account the
       # COA stack coa-dev-authnz can create its table in the same second and fail with "Key ... does not
       # exist". A table that uses the key once, before the deploy, creates it in time.

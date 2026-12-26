@@ -6,7 +6,6 @@
 # "Specific data", asks the lab questions and saves a screenshot per answer plus the full chat text.
 #
 # Examples:
-#   ./chat_lab_test.sh raw "Procurement raw data (no semantic layer)"
 #   ./chat_lab_test.sh sem "Procurement analytics"
 #
 # Needs: playwright-cli (PLAYWRIGHT_CLI), AWS CLI v2, quicksight:GenerateEmbedUrlForRegisteredUser.

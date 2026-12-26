@@ -111,7 +111,7 @@ Run these steps in order, in your own AWS account (R21), Region `us-east-1`. Eac
 
 | Need | Why |
 |---|---|
-| Administrator role in the account | The scripts create IAM roles, Cognito clients and AgentCore resources |
+| A role that can create IAM roles, Cognito clients and AgentCore resources in the account | The scripts create IAM roles, Cognito clients and AgentCore resources |
 | AWS Quick Enterprise, with an Author Pro or Admin Pro user | Chat agents, spaces and MCP connectors |
 | Amazon Bedrock access to Anthropic Claude and Cohere Embed models | COA and the procurement agent |
 | Day 0 deployed (`make deploy`) | The Quick Topic and datasets (boxes 4 to 6) |
@@ -142,9 +142,9 @@ Run these steps in order, in your own AWS account (R21), Region `us-east-1`. Eac
 
 **Plan for a short-lived account (for example 72 hours).** The times in the table add up to about 2 hours 40 minutes, and 90 minutes of that is COA's own deploy in AWS CodeBuild, which needs no attention. Step 5 needs only step 4 before it, so start COA early (steps 4 and 5) and do Day 0 (`make deploy`) and steps 1 to 3 while it builds. Step 17 (Lab 5) is optional and needs only the data lake (step 2).
 
-For step 5, the role `coa-deploy-codebuild` needs a trust policy for `codebuild.amazonaws.com` (with an `aws:SourceAccount` condition for your account) and the `AdministratorAccess` policy. COA's deploy creates IAM roles, VPCs and container images.
+For step 5, the role `coa-deploy-codebuild` needs a trust policy for `codebuild.amazonaws.com` (with an `aws:SourceAccount` condition for your account) and the scoped policies in `longterm/coa/policies` (`setup_coa_build.py` creates the role and puts them on it). COA's deploy creates IAM roles, VPCs and container images.
 
-**Security note.** `AdministratorAccess` on `coa-deploy-codebuild` and on the workshop stack's build role is for a short-lived workshop or sandbox account only. In production, replace it with a least-privilege policy that lists only the actions the COA deployment needs, and delete the roles when the deploy is done.
+**Security note.** None of the deploy roles has `AdministratorAccess`. The stack's build role has three managed policies (`BuildPolicy1` to `BuildPolicy3` in `deploy/workshop.yaml`). The role `coa-deploy-codebuild` has two inline policies (`coa-deploy-1`, `coa-deploy-2`). The CloudFormation execution role that `cdk bootstrap` creates has five managed policies (`coa-cdk-exec-1` to `coa-cdk-exec-5`), passed with `--cloudformation-execution-policies` in `longterm/coa/buildspec-coa-deploy.yml`, so CDK keeps no Administrator role. The policy files are in `longterm/coa/policies`. They list the actions that a real deploy and destroy called (read from CloudTrail) and the permissions that the CloudFormation handlers of the COA resource types declare, on resources of your account in us-east-1. Amazon OpenSearch Serverless security and access policy actions are limited to collections named `coa-*` (condition key `aoss:collection`), and collection and collection group changes to ARNs of your account in us-east-1. `aoss:CreateCollection`, `aoss:CreateCollectionGroup` and the `aoss:BatchGet*` reads stay on `*` because they have no resource type in IAM ([Service Authorization Reference for Amazon OpenSearch Serverless](https://docs.aws.amazon.com/service-authorization/latest/reference/list_opensearchserverless.html)). IAM actions are limited to the names `procurement-*`, `coa-*` and `cdk-*`, and `iam:PassRole` to the services that take the roles. The roles can still create IAM roles with those names, so use them in a workshop or sandbox account and delete the roles when the deploy is done (the destroy script does).
 
 ### Step 14: create the Quick MCP connector
 

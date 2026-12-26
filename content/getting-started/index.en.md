@@ -22,4 +22,4 @@ You need a web browser. Nothing else: every lab works in the AWS console, in AWS
 | [Lab 1](/quick-start/lab-1-semantic-layer), [Lab 2](/quick-start/lab-2-upload-file), [Lab 3](/quick-start/lab-3-edit-semantic-layer) | AWS Quick |
 | [Lab 5](/long-term/lab-5-data-quality) | AWS console (AWS Glue) |
 | [Lab 6](/long-term/lab-6-governed-metrics), [Lab 7](/long-term/lab-7-steward-review), [Lab 8](/long-term/lab-8-roles-and-column-access) | COA console |
-| [Lab 9](/long-term/lab-9-contracts-and-data), [Lab 10](/long-term/lab-10-data-and-documents-context) | COA console and web app |
+| [Lab 9](/long-term/lab-9-data-and-documents) | COA console and web app |

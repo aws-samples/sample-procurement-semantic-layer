@@ -1,0 +1,272 @@
+{
+ "Version": "2012-10-17",
+ "Statement": [
+  {
+   "Sid": "ReadOnly",
+   "Effect": "Allow",
+   "Action": [
+    "acm:Describe*",
+    "acm:List*",
+    "application-autoscaling:Describe*",
+    "application-autoscaling:List*",
+    "athena:GetWorkGroup",
+    "athena:List*",
+    "bedrock-agentcore:GetAgentRuntime",
+    "bedrock-agentcore:GetAgentRuntimeEndpoint",
+    "bedrock-agentcore:GetMemory",
+    "bedrock-agentcore:GetResourcePolicy",
+    "bedrock-agentcore:List*",
+    "bedrock:GetGuardrail",
+    "bedrock:List*",
+    "cloudfront:Describe*",
+    "cloudfront:GetCachePolicy",
+    "cloudfront:GetConnectionGroup",
+    "cloudfront:GetDistribution",
+    "cloudfront:GetDistributionConfig",
+    "cloudfront:GetFunction",
+    "cloudfront:GetOriginAccessControl",
+    "cloudfront:GetResponseHeadersPolicy",
+    "cloudfront:GetVpcOrigin",
+    "cloudfront:List*",
+    "cloudwatch:Describe*",
+    "cloudwatch:GetDashboard",
+    "cloudwatch:GetMetricData",
+    "cloudwatch:List*",
+    "cognito-idp:Describe*",
+    "cognito-idp:GetGroup",
+    "cognito-idp:GetUserPoolMfaConfig",
+    "cognito-idp:GetWebACLForResource",
+    "cognito-idp:List*",
+    "datazone:GetDomain",
+    "datazone:GetFormType",
+    "datazone:GetGroupProfile",
+    "datazone:GetProject",
+    "datazone:GetProjectProfile",
+    "datazone:GetUserProfile",
+    "datazone:List*",
+    "dynamodb:Describe*",
+    "dynamodb:GetItem",
+    "dynamodb:GetResourcePolicy",
+    "dynamodb:List*",
+    "dynamodb:Query",
+    "ec2:Describe*",
+    "ec2:GetSecurityGroupsForVpc",
+    "ec2:GetVerifiedAccessInstanceWebAcl",
+    "ecr:BatchGetImage",
+    "ecr:Describe*",
+    "ecr:GetDownloadUrlForLayer",
+    "ecr:GetLifecyclePolicy",
+    "ecr:GetRepositoryPolicy",
+    "ecr:List*",
+    "ecs:Describe*",
+    "ecs:List*",
+    "elasticloadbalancing:Describe*",
+    "elasticloadbalancing:GetLoadBalancerWebACL",
+    "events:Describe*",
+    "events:List*",
+    "iam:GetAccountSummary",
+    "iam:GetPolicy",
+    "iam:GetPolicyVersion",
+    "iam:GetRole",
+    "iam:GetRolePolicy",
+    "iam:List*",
+    "kms:GetKeyPolicy",
+    "kms:GetKeyRotationStatus",
+    "kms:List*",
+    "lambda:GetAccountSettings",
+    "lambda:GetCodeSigningConfig",
+    "lambda:GetEventSourceMapping",
+    "lambda:GetFunction",
+    "lambda:GetFunctionCodeSigningConfig",
+    "lambda:GetFunctionConfiguration",
+    "lambda:GetFunctionEventInvokeConfig",
+    "lambda:GetFunctionRecursionConfig",
+    "lambda:GetFunctionScalingConfig",
+    "lambda:GetLayerVersion",
+    "lambda:GetPolicy",
+    "lambda:GetProvisionedConcurrencyConfig",
+    "lambda:GetRuntimeManagementConfig",
+    "lambda:List*",
+    "logs:Describe*",
+    "logs:GetDataProtectionPolicy",
+    "logs:List*",
+    "rds:Describe*",
+    "rds:List*",
+    "route53:GetChange",
+    "route53:GetHostedZone",
+    "route53:List*",
+    "s3:GetAccelerateConfiguration",
+    "s3:GetAnalyticsConfiguration",
+    "s3:GetBucketAbac",
+    "s3:GetBucketAcl",
+    "s3:GetBucketCors",
+    "s3:GetBucketDefaultStorageClass",
+    "s3:GetBucketLocation",
+    "s3:GetBucketLogging",
+    "s3:GetBucketMetadataTableConfiguration",
+    "s3:GetBucketNotification",
+    "s3:GetBucketObjectLockConfiguration",
+    "s3:GetBucketOwnershipControls",
+    "s3:GetBucketPolicy",
+    "s3:GetBucketPublicAccessBlock",
+    "s3:GetBucketTagging",
+    "s3:GetBucketVersioning",
+    "s3:GetBucketWebsite",
+    "s3:GetEncryptionConfiguration",
+    "s3:GetIntelligentTieringConfiguration",
+    "s3:GetInventoryConfiguration",
+    "s3:GetLifecycleConfiguration",
+    "s3:GetMetricsConfiguration",
+    "s3:GetObjectVersion",
+    "s3:GetReplicationConfiguration",
+    "s3:ListBucket",
+    "s3:ListBucketMultipartUploads",
+    "s3:ListMultipartUploadParts",
+    "s3:ListTagsForResource",
+    "scheduler:GetSchedule",
+    "scheduler:GetScheduleGroup",
+    "scheduler:List*",
+    "secretsmanager:Describe*",
+    "secretsmanager:GetRandomPassword",
+    "servicediscovery:GetNamespace",
+    "servicediscovery:GetOperation",
+    "servicediscovery:GetService",
+    "servicediscovery:GetServiceAttributes",
+    "servicediscovery:List*",
+    "servicequotas:GetServiceQuota",
+    "sns:GetDataProtectionPolicy",
+    "sns:GetTopicAttributes",
+    "sns:List*",
+    "sqs:GetQueueAttributes",
+    "sqs:GetQueueUrl",
+    "sqs:List*",
+    "ssm:List*",
+    "states:Describe*",
+    "states:List*",
+    "wafv2:GetLoggingConfiguration",
+    "wafv2:GetPermissionPolicy",
+    "wafv2:GetWebACL",
+    "wafv2:GetWebACLForResource",
+    "wafv2:List*"
+   ],
+   "Resource": "*",
+   "Condition": {
+    "StringEquals": {
+     "aws:RequestedRegion": "__REGION__"
+    }
+   }
+  },
+  {
+   "Sid": "NoResourceLevel",
+   "Effect": "Allow",
+   "Action": [
+    "ecs:DeregisterTaskDefinition",
+    "kms:CreateKey",
+    "kms:ListAliases",
+    "route53:CreateHostedZone"
+   ],
+   "Resource": "*",
+   "Condition": {
+    "StringEquals": {
+     "aws:RequestedRegion": "__REGION__"
+    }
+   }
+  },
+  {
+   "Sid": "OpenSearchServerlessPoliciesOfWorkshopCollections",
+   "Effect": "Allow",
+   "Action": [
+    "aoss:CreateAccessPolicy",
+    "aoss:CreateSecurityPolicy",
+    "aoss:DeleteAccessPolicy",
+    "aoss:DeleteSecurityPolicy",
+    "aoss:GetAccessPolicy",
+    "aoss:GetSecurityPolicy",
+    "aoss:UpdateAccessPolicy",
+    "aoss:UpdateSecurityPolicy"
+   ],
+   "Resource": "*",
+   "Condition": {
+    "StringLike": {
+     "aoss:collection": "coa-*"
+    }
+   }
+  },
+  {
+   "Sid": "OpenSearchServerlessPoliciesOfWorkshopIndexes",
+   "Effect": "Allow",
+   "Action": [
+    "aoss:CreateAccessPolicy",
+    "aoss:DeleteAccessPolicy",
+    "aoss:GetAccessPolicy",
+    "aoss:UpdateAccessPolicy"
+   ],
+   "Resource": "*",
+   "Condition": {
+    "StringLike": {
+     "aoss:index": "coa-*"
+    }
+   }
+  },
+  {
+   "Sid": "OpenSearchServerlessCollectionsOfThisAccount",
+   "Effect": "Allow",
+   "Action": [
+    "aoss:AddCollectionToCollectionGroup",
+    "aoss:DeleteCollection",
+    "aoss:DeleteCollectionGroup",
+    "aoss:ListTagsForResource",
+    "aoss:TagResource",
+    "aoss:UntagResource",
+    "aoss:UpdateCollection",
+    "aoss:UpdateCollectionGroup"
+   ],
+   "Resource": [
+    "arn:aws:aoss:__REGION__:__ACCOUNT__:collection/*",
+    "arn:aws:aoss:__REGION__:__ACCOUNT__:collection-group/*"
+   ]
+  },
+  {
+   "Sid": "OpenSearchServerlessCreateAndRead",
+   "Effect": "Allow",
+   "Action": [
+    "aoss:BatchGetCollection",
+    "aoss:BatchGetCollectionGroup",
+    "aoss:CreateCollection",
+    "aoss:CreateCollectionGroup"
+   ],
+   "Resource": "*"
+  },
+  {
+   "Sid": "Wacm",
+   "Effect": "Allow",
+   "Action": [
+    "acm:AddTagsToCertificate",
+    "acm:DeleteCertificate",
+    "acm:RemoveTagsFromCertificate",
+    "acm:RequestCertificate",
+    "acm:UpdateCertificateOptions"
+   ],
+   "Resource": [
+    "arn:aws:acm:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "Wapplicationautoscaling",
+   "Effect": "Allow",
+   "Action": [
+    "application-autoscaling:DeleteScalingPolicy",
+    "application-autoscaling:DeleteScheduledAction",
+    "application-autoscaling:DeregisterScalableTarget",
+    "application-autoscaling:PutScalingPolicy",
+    "application-autoscaling:PutScheduledAction",
+    "application-autoscaling:RegisterScalableTarget",
+    "application-autoscaling:TagResource",
+    "application-autoscaling:UntagResource"
+   ],
+   "Resource": [
+    "arn:aws:application-autoscaling:__REGION__:__ACCOUNT__:*"
+   ]
+  }
+ ]
+}

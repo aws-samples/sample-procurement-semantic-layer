@@ -1,12 +1,12 @@
 ---
-title: "Lab 12 - AWS Context next to COA"
+title: "Lab 11 - AWS Context next to COA"
 weight: 120
 ---
 
 | | |
 |---|---|
-| **Lab** | 12 |
-| **Prerequisites** | Complete [Getting started](/getting-started). You need the COA console address and the steward user. The lab compares with the answers of Labs 6, 9 and 10: you do not need to run them again. |
+| **Lab** | 11 |
+| **Prerequisites** | Complete [Getting started](/getting-started). You need the COA console address and the steward user. The lab compares with the answers of Labs 6 and 9: you do not need to run them again. |
 | **Time** | about 60 minutes, with waits of about 10 minutes (graph build) and about 30 minutes (grounding proposals) |
 | **Changes something** | Yes. It creates an agent context, two connections and an ontology, and it turns on AWS Glue auto-discovery. The Undo at the end removes them. The knowledge base of the contract PDFs and the IAM roles that AWS Context uses come with the workshop deploy |
 
@@ -32,7 +32,24 @@ flowchart LR
   AC --> C[Chat with context:<br/>SQL on the tables +<br/>passages of the PDFs,<br/>with sources]
 :::
 
-**AWS capabilities used.**
+**Index of this lab.**
+
+| Part | What is shown |
+|---|---|
+| [Before you start](#before-you-start) | Sign in, get the steward user |
+| [Part 1](#part-1:-download-the-ontology-from-coa) | The COA ontology downloaded |
+| [Part 2](#part-2:-connect-the-glue-data-catalog) | AWS Context connected to the Glue tables |
+| [Part 3](#part-3:-import-the-coa-ontology-and-read-the-warnings) | The COA ontology imported, with warnings |
+| [Part 4](#part-4:-connect-the-contract-pdfs) | AWS Context connected to the contract PDFs |
+| [Part 5](#part-5:-create-the-agent-context) | The agent context created |
+| [Part 6](#part-6:-ask-the-three-questions) | Three questions before the definitions |
+| [Part 7](#part-7:-give-aws-context-the-workshop-definitions) | The workshop definitions added, answers again |
+| [Part 8](#part-8:-review-the-grounding-proposals) | Grounding proposals reviewed |
+| [Part 9](#part-9:-compare-with-coa) | AWS Context and COA compared |
+| [Undo](#undo) | Everything of the lab removed |
+| [What you learned](#what-you-learned) | The rules to keep |
+
+**AWS capabilities used:**
 
 - [AWS Context](https://docs.aws.amazon.com/context/latest/userguide/what-is.html): the agent context, its graph and the console chat
 - [AWS Glue tables as an AWS Context source](https://docs.aws.amazon.com/context/latest/userguide/glue-data-catalog-source.html): the connection to the Glue tables
@@ -58,8 +75,8 @@ flowchart LR
 
 1. Open the COA console address. Choose **Sign in** and sign in as the steward.
 2. In the left menu, under **Ontology**, choose **Explorer**. Choose the tab **Ontologies**.
-3. Choose **Procurement induction**. The page **Induced Ontology** opens. It shows 8 classes, one per table or view. If you ran Lab 10, it also has the classes from the contract documents (13 classes in our run), and the numbers later in this lab are higher.
-4. Choose **Download .ttl**. Your browser saves the file `Procurement_induction.ttl` (about 60 KB, or about 170 KB after Lab 10). This is the COA ontology in Turtle, the format that AWS Context imports.
+3. Choose **Procurement induction**. The page **Induced Ontology** opens. It shows 8 classes, one per table or view. If you ran Lab 9, it also has the classes from the contract documents (13 classes in our run), and the numbers later in this lab are higher.
+4. Choose **Download .ttl**. Your browser saves the file `Procurement_induction.ttl` (about 60 KB, or about 170 KB after Lab 9). This is the COA ontology in Turtle, the format that AWS Context imports.
 
 ![The COA ontology with the button Download .ttl](/static/images/lab12-01-coa-download.png)
 
@@ -318,11 +335,11 @@ These links play the role that the R2RML mappings play in COA: they say which co
 
 Each cell gives the runs out of 3 that match Athena (20 December 2026, COA v0.4.1).
 
-| Question | AWS Context alone | AWS Context with the workshop definitions | COA (Labs 6, 9, 10) |
+| Question | AWS Context alone | AWS Context with the workshop definitions | COA (Labs 6 and 9) |
 |---|---|---|---|
 | What is our total spend? | 0/3: 3,890,228,814.68 USD, cancelled invoices included (15 to 21 s) | 3/3: 3,806,379,404.24 USD (9 s) | 3/3: 3,806,379,404.24 USD from the governed metric spend, Tier 1 in the Playground ([Lab 6](/long-term/lab-6-governed-metrics), 5 to 10 s) |
-| Which contracts offer an early payment discount, and how much did we spend on each? | 0/3: 10 of 10 contracts; spend includes cancelled lines (26 to 36 s) | 3/3: 10 of 10; spend equal to `gold_spend` to the cent (23 to 38 s) | 3/3: 10 contracts, spend joined on the contract number by the workshop agent, for example River Point Manufacturing Company 28,035,944 USD ([Lab 10](/long-term/lab-10-data-and-documents-context), 40 to 96 s) |
-| Which suppliers are paid later than the payment terms in their contract documents? | 0/3: late lines counted, 11 to 19 PDFs read (44 to 60 s) | Dictionary only: 0/3, 3 to 16 contracts checked (34 to 44 s). With retrieval instructions: 3/3, 17 of 20 late by average days, all 20 PDFs read (37 to 46 s) | 3/3: 17 of 20 late by the workshop agent, for example Amber Ledge Services 53.2 days against Net 15 ([Lab 9](/long-term/lab-9-contracts-and-data), 52 to 168 s) |
+| Which contracts offer an early payment discount, and how much did we spend on each? | 0/3: 10 of 10 contracts; spend includes cancelled lines (26 to 36 s) | 3/3: 10 of 10; spend equal to `gold_spend` to the cent (23 to 38 s) | 3/3: 10 contracts, spend joined on the contract number by the workshop agent, for example River Point Manufacturing Company 28,035,944 USD ([Lab 9](/long-term/lab-9-data-and-documents), 40 to 96 s) |
+| Which suppliers are paid later than the payment terms in their contract documents? | 0/3: late lines counted, 11 to 19 PDFs read (44 to 60 s) | Dictionary only: 0/3, 3 to 16 contracts checked (34 to 44 s). With retrieval instructions: 3/3, 17 of 20 late by average days, all 20 PDFs read (37 to 46 s) | 3/3: 17 of 20 late by the workshop agent, for example Amber Ledge Services 53.2 days against Net 15 ([Lab 9](/long-term/lab-9-data-and-documents), 52 to 168 s) |
 
 Why the answers differ:
 

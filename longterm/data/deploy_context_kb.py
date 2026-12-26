@@ -1,9 +1,9 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: MIT-0
-"""Create what Lab 12 (AWS Context) uses but a participant may not create: IAM roles and the knowledge base (idempotent).
+"""Create what Lab 11 (AWS Context) uses but a participant may not create: IAM roles and the knowledge base (idempotent).
 
 The AWS Context console can create these roles itself, but that needs iam:CreateRole, which a workshop
-participant does not get. So the deploy creates them with fixed names, and Lab 12 picks them:
+participant does not get. So the deploy creates them with fixed names, and Lab 11 picks them:
   - procurement-lt-kb-contracts: service role of the knowledge base. Trust: Amazon Bedrock, this account,
     this knowledge base. Reads only s3://procurement-lt-<account>/documents/contracts/.
   - knowledge base procurement-contracts-kb (Amazon Bedrock managed knowledge base, managed embeddings) with
@@ -97,13 +97,13 @@ def wait(get, ok, what, timeout=900):
 def main():
     b = bucket()
     kb_trust_any = trust("bedrock.amazonaws.com", f"arn:aws:bedrock:{REGION}:{ACCOUNT}:knowledge-base/*")
-    kb_role = ensure_role(KB_ROLE, kb_trust_any, kb_role_policy(b), "Lab 12: service role of the knowledge base procurement-contracts-kb")
+    kb_role = ensure_role(KB_ROLE, kb_trust_any, kb_role_policy(b), "Lab 11: service role of the knowledge base procurement-contracts-kb")
     kb_id = find_kb()
     if not kb_id:
         for attempt in range(6):  # a new role can take a minute before Bedrock accepts it
             try:
                 kb_id = ba.create_knowledge_base(
-                    name=KB_NAME, roleArn=kb_role, description="Lab 12: the 20 contract PDFs of the workshop",
+                    name=KB_NAME, roleArn=kb_role, description="Lab 11: the 20 contract PDFs of the workshop",
                     knowledgeBaseConfiguration={"type": "MANAGED", "managedKnowledgeBaseConfiguration": {"embeddingModelType": "MANAGED"}},
                 )["knowledgeBase"]["knowledgeBaseId"]
                 break
@@ -115,7 +115,7 @@ def main():
     wait(lambda: ba.get_knowledge_base(knowledgeBaseId=kb_id)["knowledgeBase"]["status"], ("ACTIVE",), "knowledge base")
     kb_arn = f"arn:aws:bedrock:{REGION}:{ACCOUNT}:knowledge-base/{kb_id}"
     # now that the ID is known, the service role trusts only this knowledge base
-    ensure_role(KB_ROLE, trust("bedrock.amazonaws.com", kb_arn), kb_role_policy(b), "Lab 12: service role of the knowledge base procurement-contracts-kb")
+    ensure_role(KB_ROLE, trust("bedrock.amazonaws.com", kb_arn), kb_role_policy(b), "Lab 11: service role of the knowledge base procurement-contracts-kb")
     ds = [d for d in ba.list_data_sources(knowledgeBaseId=kb_id)["dataSourceSummaries"] if d["name"] == DS_NAME]
     if ds:
         ds_id = ds[0]["dataSourceId"]
@@ -134,9 +134,9 @@ def main():
         wait(lambda: ba.get_ingestion_job(knowledgeBaseId=kb_id, dataSourceId=ds_id, ingestionJobId=job)["ingestionJob"]["status"],
              ("COMPLETE",), "sync of the contract PDFs", timeout=1800)
     ensure_role(GLUE_INGEST, trust("glue.amazonaws.com", [CATALOG, CATALOG + "/*"]), glue_ingest_policy(),
-                "Lab 12: AWS Glue sends the Data Catalog metadata to AWS Context")
+                "Lab 11: AWS Glue sends the Data Catalog metadata to AWS Context")
     ensure_role(KB_INGEST, trust("bedrock.amazonaws.com", kb_arn), kb_ingest_policy(kb_arn),
-                "Lab 12: Amazon Bedrock sends the knowledge base content to AWS Context")
+                "Lab 11: Amazon Bedrock sends the knowledge base content to AWS Context")
     print(f"knowledge base {KB_NAME} {kb_id}, data source {ds_id} synced; roles {KB_ROLE}, {GLUE_INGEST}, {KB_INGEST}")
 
 

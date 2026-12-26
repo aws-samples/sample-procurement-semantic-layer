@@ -10,9 +10,7 @@ The solution creates these resources in one AWS account, Region US East (N. Virg
 |---|---|
 | Dashboard: Procurement analytics dashboard | `https://us-east-1.quicksight.aws.amazon.com/sn/account/<quick account name>/dashboards/procurement-day0-dashboard` |
 | Dataset: Procurement spend, with the semantic layer | `https://us-east-1.quicksight.aws.amazon.com/sn/account/<quick account name>/data-sets/procurement-day0-spend` |
-| Dataset: Procurement raw data (no semantic layer) | `https://us-east-1.quicksight.aws.amazon.com/sn/account/<quick account name>/data-sets/procurement-day0-raw` |
 | Topic: Procurement analytics | `https://us-east-1.quicksight.aws.amazon.com/sn/account/<quick account name>/topics/procurement-day0-topic` |
-| Topic: Procurement raw data (no semantic layer) | `https://us-east-1.quicksight.aws.amazon.com/sn/account/<quick account name>/topics/procurement-day0-raw-topic` |
 | Chat | `https://us-east-1.quicksight.aws.amazon.com/sn/account/<quick account name>/start` |
 | Chat agent: Procurement assistant (box 2) | `https://us-east-1.quicksight.aws.amazon.com/sn/account/<quick account name>/start`, then pick **Procurement assistant** in the agent list |
 | MCP connector: COA procurement (box 7) | `https://us-east-1.quicksight.aws.amazon.com/sn/account/<quick account name>/start`, then **Connectors** |
@@ -53,5 +51,5 @@ The Lab 2 file is not uploaded after a deploy. Upload it with [Lab 2](../content
 
 | Source | Link |
 |---|---|
-| California State purchase orders FY2012 to FY2015 (public open data) | [data.ca.gov](https://data.ca.gov/dataset/purchase-order-data) |
+| California State purchase orders, fiscal years 2014 and 2015 (public open data) | [data.ca.gov](https://data.ca.gov/dataset/purchase-order-data) |
 | Lab 2 file `supplier_risk.xlsx` | [Download](../labs/lab-2-upload-file/supplier_risk.xlsx) |

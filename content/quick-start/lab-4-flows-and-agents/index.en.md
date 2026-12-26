@@ -20,7 +20,18 @@ weight: 40
 |---|---|
 | You ask chat, copy the supplier list into a document, and look up the payment policy yourself. | Run the flow: 10 suppliers, flagged against a $100,000 limit, with a summary, in about 70 seconds. Ask the two agents: one combined answer that shows what each contributed, in about 1 to 2 minutes. |
 
-**AWS capabilities used.**
+**Index of this lab.**
+
+| Part | What is shown |
+|---|---|
+| [Before you start](#before-you-start) | Open AWS Quick |
+| [Part 1](#part-1:-build-the-flow-in-chat) | A flow built from one sentence in chat |
+| [Part 2](#part-2:-run-the-flow) | The flow run: 10 suppliers flagged |
+| [Part 3](#part-3:-two-agents-that-work-together) | Two agents that answer one question together |
+| [Part 4](#part-4:-undo) | The flow and the agents removed |
+| [What you learned](#what-you-learned) | The rules to keep |
+
+**AWS capabilities used:**
 
 - [AWS Quick flows](https://docs.aws.amazon.com/quick/latest/userguide/working-with-flows.html): the flow, built and run from chat
 - [AWS Quick agents that work together](https://aws.amazon.com/blogs/machine-learning/new-in-aws-quick-more-capable-flows-an-updated-web-experience-and-agents-that-work-together/): two agents that Quick brings together in one answer

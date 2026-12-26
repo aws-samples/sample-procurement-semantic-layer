@@ -1,0 +1,263 @@
+{
+ "Version": "2012-10-17",
+ "Statement": [
+  {
+   "Sid": "Wkms",
+   "Effect": "Allow",
+   "Action": [
+    "kms:CreateAlias",
+    "kms:DeleteAlias",
+    "kms:DisableKey",
+    "kms:DisableKeyRotation",
+    "kms:EnableKey",
+    "kms:EnableKeyRotation",
+    "kms:PutKeyPolicy",
+    "kms:ScheduleKeyDeletion",
+    "kms:TagResource",
+    "kms:UntagResource",
+    "kms:UpdateAlias",
+    "kms:UpdateKeyDescription"
+   ],
+   "Resource": [
+    "arn:aws:kms:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "Wlambda",
+   "Effect": "Allow",
+   "Action": [
+    "lambda:AddPermission",
+    "lambda:AssociateRuntimeAlias",
+    "lambda:CreateEventSourceMapping",
+    "lambda:CreateFunction",
+    "lambda:DeleteEventSourceMapping",
+    "lambda:DeleteFunction",
+    "lambda:DeleteFunctionCodeSigningConfig",
+    "lambda:DeleteFunctionConcurrency",
+    "lambda:DeleteFunctionEventInvokeConfig",
+    "lambda:DeleteLayerVersion",
+    "lambda:DeleteProvisionedConcurrencyConfig",
+    "lambda:EnableReplication",
+    "lambda:PassCapacityProvider",
+    "lambda:PublishLayerVersion",
+    "lambda:PublishVersion",
+    "lambda:PutFunctionCodeSigningConfig",
+    "lambda:PutFunctionConcurrency",
+    "lambda:PutFunctionEventInvokeConfig",
+    "lambda:PutFunctionRecursionConfig",
+    "lambda:PutFunctionScalingConfig",
+    "lambda:PutProvisionedConcurrencyConfig",
+    "lambda:PutRuntimeManagementConfig",
+    "lambda:RemovePermission",
+    "lambda:TagResource",
+    "lambda:UntagResource",
+    "lambda:UpdateEventSourceMapping",
+    "lambda:UpdateFunctionCode",
+    "lambda:UpdateFunctionConfiguration",
+    "lambda:UpdateFunctionEventInvokeConfig"
+   ],
+   "Resource": [
+    "arn:aws:lambda:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "Wlogs",
+   "Effect": "Allow",
+   "Action": [
+    "logs:AssociateKmsKey",
+    "logs:CreateLogDelivery",
+    "logs:CreateLogGroup",
+    "logs:CreateLogStream",
+    "logs:DeleteDataProtectionPolicy",
+    "logs:DeleteIndexPolicy",
+    "logs:DeleteLogDelivery",
+    "logs:DeleteLogGroup",
+    "logs:DeleteMetricFilter",
+    "logs:DeleteResourcePolicy",
+    "logs:DeleteRetentionPolicy",
+    "logs:DisassociateKmsKey",
+    "logs:PutBearerTokenAuthentication",
+    "logs:PutDataProtectionPolicy",
+    "logs:PutIndexPolicy",
+    "logs:PutLogEvents",
+    "logs:PutLogGroupDeletionProtection",
+    "logs:PutMetricFilter",
+    "logs:PutResourcePolicy",
+    "logs:PutRetentionPolicy",
+    "logs:TagResource",
+    "logs:UntagResource"
+   ],
+   "Resource": [
+    "arn:aws:logs:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "Wrds",
+   "Effect": "Allow",
+   "Action": [
+    "rds:AddRoleToDBCluster",
+    "rds:AddTagsToResource",
+    "rds:CreateDBCluster",
+    "rds:CreateDBClusterParameterGroup",
+    "rds:CreateDBClusterSnapshot",
+    "rds:CreateDBInstance",
+    "rds:CreateDBSnapshot",
+    "rds:CreateDBSubnetGroup",
+    "rds:DeleteDBCluster",
+    "rds:DeleteDBClusterParameterGroup",
+    "rds:DeleteDBInstance",
+    "rds:DeleteDBSubnetGroup",
+    "rds:ModifyDBCluster",
+    "rds:ModifyDBClusterParameterGroup",
+    "rds:ModifyDBInstance",
+    "rds:ModifyDBSubnetGroup",
+    "rds:RebootDBInstance",
+    "rds:RemoveFromGlobalCluster",
+    "rds:RemoveRoleFromDBCluster",
+    "rds:RemoveTagsFromResource",
+    "rds:ResetDBClusterParameterGroup",
+    "rds:RestoreDBClusterFromSnapshot",
+    "rds:RestoreDBClusterToPointInTime"
+   ],
+   "Resource": [
+    "arn:aws:rds:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "Wroute53",
+   "Effect": "Allow",
+   "Action": [
+    "route53:AssociateVPCWithHostedZone",
+    "route53:ChangeResourceRecordSets",
+    "route53:ChangeTagsForResource",
+    "route53:CreateQueryLoggingConfig",
+    "route53:DeleteHostedZone",
+    "route53:DeleteQueryLoggingConfig",
+    "route53:DisassociateVPCFromHostedZone",
+    "route53:UpdateHostedZoneComment",
+    "route53:UpdateHostedZoneFeatures",
+    "route53:UpdateHostedZoneTier"
+   ],
+   "Resource": [
+    "arn:aws:route53:::hostedzone/*"
+   ]
+  },
+  {
+   "Sid": "Ws3",
+   "Effect": "Allow",
+   "Action": [
+    "s3:AbortMultipartUpload",
+    "s3:CreateBucket",
+    "s3:CreateBucketMetadataTableConfiguration",
+    "s3:DeleteBucket",
+    "s3:DeleteBucketMetadataTableConfiguration",
+    "s3:DeleteBucketPolicy",
+    "s3:DeleteBucketWebsite",
+    "s3:DeleteObject",
+    "s3:GetObject",
+    "s3:PutAccelerateConfiguration",
+    "s3:PutAnalyticsConfiguration",
+    "s3:PutBucketAbac",
+    "s3:PutBucketAcl",
+    "s3:PutBucketCors",
+    "s3:PutBucketDefaultStorageClass",
+    "s3:PutBucketLogging",
+    "s3:PutBucketNotification",
+    "s3:PutBucketObjectLockConfiguration",
+    "s3:PutBucketOwnershipControls",
+    "s3:PutBucketPolicy",
+    "s3:PutBucketPublicAccessBlock",
+    "s3:PutBucketTagging",
+    "s3:PutBucketVersioning",
+    "s3:PutBucketWebsite",
+    "s3:PutEncryptionConfiguration",
+    "s3:PutIntelligentTieringConfiguration",
+    "s3:PutInventoryConfiguration",
+    "s3:PutLifecycleConfiguration",
+    "s3:PutMetricsConfiguration",
+    "s3:PutObject",
+    "s3:PutObjectAcl",
+    "s3:PutReplicationConfiguration",
+    "s3:TagResource",
+    "s3:UntagResource",
+    "s3:UpdateBucketMetadataAnnotationTableConfiguration",
+    "s3:UpdateBucketMetadataInventoryTableConfiguration",
+    "s3:UpdateBucketMetadataJournalTableConfiguration"
+   ],
+   "Resource": [
+    "arn:aws:s3:::procurement-*-__ACCOUNT__",
+    "arn:aws:s3:::cdk-*-__ACCOUNT__-__REGION__",
+    "arn:aws:s3:::coa-*",
+    "arn:aws:s3:::bedrock-agentcore-codebuild-sources-__ACCOUNT__-__REGION__"
+   ]
+  },
+  {
+   "Sid": "Wscheduler",
+   "Effect": "Allow",
+   "Action": [
+    "scheduler:CreateSchedule",
+    "scheduler:CreateScheduleGroup",
+    "scheduler:DeleteSchedule",
+    "scheduler:DeleteScheduleGroup",
+    "scheduler:TagResource",
+    "scheduler:UntagResource",
+    "scheduler:UpdateSchedule"
+   ],
+   "Resource": [
+    "arn:aws:scheduler:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "Wsecretsmanager",
+   "Effect": "Allow",
+   "Action": [
+    "secretsmanager:CreateSecret",
+    "secretsmanager:DeleteSecret",
+    "secretsmanager:GetSecretValue",
+    "secretsmanager:PutSecretValue",
+    "secretsmanager:RemoveRegionsFromReplication",
+    "secretsmanager:ReplicateSecretToRegions",
+    "secretsmanager:RotateSecret",
+    "secretsmanager:TagResource",
+    "secretsmanager:UntagResource",
+    "secretsmanager:UpdateSecret"
+   ],
+   "Resource": [
+    "arn:aws:secretsmanager:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "Wservicediscovery",
+   "Effect": "Allow",
+   "Action": [
+    "servicediscovery:CreatePrivateDnsNamespace",
+    "servicediscovery:CreateService",
+    "servicediscovery:DeleteNamespace",
+    "servicediscovery:DeleteService",
+    "servicediscovery:TagResource",
+    "servicediscovery:UntagResource",
+    "servicediscovery:UpdatePrivateDnsNamespace"
+   ],
+   "Resource": [
+    "arn:aws:servicediscovery:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "Wsns",
+   "Effect": "Allow",
+   "Action": [
+    "sns:CreateTopic",
+    "sns:DeleteTopic",
+    "sns:PutDataProtectionPolicy",
+    "sns:SetTopicAttributes",
+    "sns:Subscribe",
+    "sns:TagResource",
+    "sns:Unsubscribe",
+    "sns:UntagResource"
+   ],
+   "Resource": [
+    "arn:aws:sns:__REGION__:__ACCOUNT__:*"
+   ]
+  }
+ ]
+}

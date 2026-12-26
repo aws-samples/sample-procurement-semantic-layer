@@ -1,6 +1,6 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: MIT-0
-"""Lab 5, Part 6 (optional): keep every data quality result as Apache Iceberg tables in Athena.
+"""Optional extra for Lab 5, Part 7 ("Keep a history"): keep every data quality result as Apache Iceberg tables in Athena.
 
   python enable_history.py          create database procurement_quality, switch on result writing in the three
                                     configurations, and run each key table once so the tables fill now

@@ -39,22 +39,49 @@ ACCOUNT = aws("sts", "get-caller-identity")["Account"]
 ROLE = f"arn:aws:iam::{ACCOUNT}:role/{ROLE_NAME}"
 
 
+POLICY_DIR = Path(__file__).with_name("policies")
+
+
+def policy_doc(path):
+    """A policy file of this folder with the account and Region filled in."""
+    return path.read_text().replace("__ACCOUNT__", ACCOUNT).replace("__REGION__", REGION)
+
+
+def ensure_policies():
+    """Least-privilege policies, made from the CloudTrail of a real deploy and destroy.
+    coa-deploy-N: inline policies of the role coa-deploy-codebuild (the CDK command line, the bootstrap, the COA teardown).
+    coa-cdk-exec-N: managed policies that `cdk bootstrap --cloudformation-execution-policies` gives to the CloudFormation
+    execution role of CDK, in place of its default AdministratorAccess (the buildspec lists them)."""
+    for f in sorted(POLICY_DIR.glob("coa-deploy-*.json")):
+        aws("iam", "put-role-policy", "--role-name", ROLE_NAME, "--policy-name", f.stem, "--policy-document", policy_doc(f))
+    for f in sorted(POLICY_DIR.glob("coa-cdk-exec-*.json")):
+        arn = f"arn:aws:iam::{ACCOUNT}:policy/{f.stem}"
+        if aws("iam", "get-policy", "--policy-arn", arn, check=False) is None:
+            aws("iam", "create-policy", "--policy-name", f.stem, "--policy-document", policy_doc(f))
+            continue
+        for v in aws("iam", "list-policy-versions", "--policy-arn", arn)["Versions"]:
+            if not v["IsDefaultVersion"]:
+                aws("iam", "delete-policy-version", "--policy-arn", arn, "--version-id", v["VersionId"])
+        aws("iam", "create-policy-version", "--policy-arn", arn, "--policy-document", policy_doc(f), "--set-as-default")
+
+
 def ensure_role():
     """CodeBuild role for COA's own deploy script. COA's CDK app creates IAM roles, a VPC and
-    container images, so the role has AdministratorAccess.
+    container images. The role and the CloudFormation execution role of CDK have scoped policies
+    (longterm/coa/policies), not AdministratorAccess.
 
-    SECURITY NOTE: for a disposable workshop or sandbox account only. Do not reuse this role in
-    production: replace AdministratorAccess with a least-privilege policy for the COA deployment."""
+    shortcut: the policies list the actions one real deploy and destroy used (CloudTrail), on resources of this
+    account and Region; IAM actions are limited to the names coa-*, cdk-* and procurement-*. They still let the role
+    create IAM roles with those names. For production, add a permissions boundary and review the list."""
     if aws("iam", "get-role", "--role-name", ROLE_NAME, check=False) is None:
         trust = {"Version": "2012-10-17", "Statement": [{
             "Effect": "Allow", "Principal": {"Service": "codebuild.amazonaws.com"}, "Action": "sts:AssumeRole",
             "Condition": {"StringEquals": {"aws:SourceAccount": ACCOUNT}}}]}
         aws("iam", "create-role", "--role-name", ROLE_NAME, "--assume-role-policy-document", json.dumps(trust))
-        aws("iam", "attach-role-policy", "--role-name", ROLE_NAME,
-            "--policy-arn", "arn:aws:iam::aws:policy/AdministratorAccess")
         print(f"created role {ROLE_NAME}")
-        import time
-        time.sleep(15)  # IAM propagation before CodeBuild uses the role
+    ensure_policies()
+    import time
+    time.sleep(15)  # IAM propagation before CodeBuild uses the role
 
 
 def admin_arn():

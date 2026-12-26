@@ -66,8 +66,8 @@ def L(key):
 LABS = {
     "quick-start/lab-1-semantic-layer": (
         1,
-        "The same six business questions answered twice, with and without the semantic layer. "
-        "Benefit: every user gets the same definition of spend, overbilling, supplier count and fiscal year.",
+        "Six business questions asked in plain words, with no SQL, each answered with one number and the rule it uses. "
+        "Benefit: an analyst starts on unknown data in minutes, and every user gets the same definition of spend, overbilling, supplier count and fiscal year.",
         [("quick_agents", "chat that answers the questions"),
          ("quick_topics", "the semantic layer: descriptions, synonyms, metrics and business rules"),
          ("athena_views", "the data and the business rules, as views"),
@@ -112,8 +112,8 @@ LABS = {
     ),
     "long-term/lab-7-steward-review": (
         6,
-        "A wrong answer fixed by adding one synonym to a metric. "
-        "Benefit: a data steward fixes wrong answers in minutes, with no code and no deploy.",
+        "Two procurement words that COA does not know: one added as a synonym, one written as a new metric. "
+        "Benefit: every user and agent gets the same answer to their own words, fixed by a data steward in minutes, with no code and no deploy. ",
         [("coa", "the steward console, where metrics and synonyms are edited"),
          ("cognito", "signs the steward and the analyst in"),
          ("secrets", "holds the passwords of the demo users")],
@@ -127,18 +127,6 @@ LABS = {
          ("cognito", "the users and their groups"),
          ("secrets", "holds the passwords of the demo users")],
     ),
-    "long-term/lab-9-contracts-and-data": (
-        8,
-        "The same question in the Playground and in the web app, which reads the contracts and the tables. "
-        "Benefit: answers that need documents and data together are complete.",
-        [("agentcore", "the agent behind the web app"),
-         ("agentcore_gateway", "the tools of the agent, which call COA"),
-         ("coa", "the Playground, the tools and the trace"),
-         ("opensearch", "searches the contract documents"),
-         ("athena", "reads the payment tables"),
-         ("bedrock", "the language models behind the answers"),
-         ("mcp", "the protocol the agent uses to call the tools")],
-    ),
     "quick-start/lab-4-flows-and-agents": (
         11,
         "A procurement check built as a flow from one sentence, and two agents that answer one question together. "
@@ -147,7 +135,7 @@ LABS = {
          ("quick_multiagent", "two agents that Quick brings together in one answer"),
          ("quick_topics", "the Procurement analytics topic that the flow and the agent read")],
     ),
-    "long-term/lab-11-glue-business-context": (
+    "long-term/lab-10-glue-business-context": (
         10,
         "Business terms written into the Glue Data Catalog, attached to the Gold view and its columns, and found by meaning. "
         "Benefit: the definition sits next to the data, and people, BI tools and agents that search the catalog find the right table.",
@@ -156,8 +144,8 @@ LABS = {
          ("glue_search", "find data by meaning, and filter on a term"),
          ("cloudshell", "runs the commands")],
     ),
-    "long-term/lab-12-aws-context-next-to-coa": (
-        12,
+    "long-term/lab-11-aws-context-next-to-coa": (
+        11,
         "AWS Context connected to the same tables and contract PDFs, loaded with the COA ontology, and asked the three workshop questions. "
         "Benefit: you see which answers come right by themselves, which need your definitions, and how AWS Context and COA compare. Runs in your own account only.",
         [("context", "the agent context, its graph and the console chat"),
@@ -169,11 +157,14 @@ LABS = {
          ("bedrock_kb", "parse, chunk and index the PDFs"),
          ("cloudshell", "two steps of the Undo")],
     ),
-    "long-term/lab-10-data-and-documents-context": (
+    "long-term/lab-9-data-and-documents": (
         9,
-        "Contract concepts added to the ontology and linked to the tables. "
-        "Benefit: the join between a PDF and a table is written once, on the contract number, and not guessed on names.",
-        [("coa", "ontology induction and the bridge between documents and tables"),
+        "One question in the Playground and in the web app agent, then contract concepts added to the ontology and linked to the tables. "
+        "Benefit: answers that need documents and data are complete, and the join between a PDF and a table is written once, on the contract number, not guessed on names.",
+        [("coa", "the Playground, the tools, the trace, ontology induction and the bridge between documents and tables"),
+         ("agentcore_gateway", "the tools of the agent, which call COA"),
+         ("athena", "reads the payment and spend tables"),
+         ("mcp", "the protocol the agent uses to call the tools"),
          ("neptune", "stores the ontology as a knowledge graph"),
          ("bedrock", "the language model that proposes the classes"),
          ("opensearch", "searches the contract documents"),
@@ -182,7 +173,7 @@ LABS = {
     ),
 }
 
-MARK = "**AWS capabilities used.**"
+MARK = "**AWS capabilities used:**"
 BLOCK_RE = re.compile(r"\*\*AWS capabilities used\.\*\*\n\n(?:- .*\n)+\n")
 
 

@@ -1,0 +1,208 @@
+{
+ "Version": "2012-10-17",
+ "Statement": [
+  {
+   "Sid": "Wsqs",
+   "Effect": "Allow",
+   "Action": [
+    "sqs:CreateQueue",
+    "sqs:DeleteQueue",
+    "sqs:SetQueueAttributes",
+    "sqs:TagQueue",
+    "sqs:UntagQueue"
+   ],
+   "Resource": [
+    "arn:aws:sqs:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "Wssm",
+   "Effect": "Allow",
+   "Action": [
+    "ssm:AddTagsToResource",
+    "ssm:DeleteParameter",
+    "ssm:GetParameter",
+    "ssm:GetParameters",
+    "ssm:PutParameter",
+    "ssm:RemoveTagsFromResource"
+   ],
+   "Resource": [
+    "arn:aws:ssm:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "Wstates",
+   "Effect": "Allow",
+   "Action": [
+    "states:CreateStateMachine",
+    "states:DeleteStateMachine",
+    "states:TagResource",
+    "states:UntagResource",
+    "states:UpdateStateMachine"
+   ],
+   "Resource": [
+    "arn:aws:states:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "Wwafv2",
+   "Effect": "Allow",
+   "Action": [
+    "wafv2:AssociateWebACL",
+    "wafv2:CreateWebACL",
+    "wafv2:DeleteLoggingConfiguration",
+    "wafv2:DeleteWebACL",
+    "wafv2:DisassociateWebACL",
+    "wafv2:PutLoggingConfiguration",
+    "wafv2:PutPermissionPolicy",
+    "wafv2:TagResource",
+    "wafv2:UntagResource",
+    "wafv2:UpdateWebACL"
+   ],
+   "Resource": [
+    "arn:aws:wafv2:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "CdkAssetsRead",
+   "Effect": "Allow",
+   "Action": [
+    "s3:GetBucketLocation",
+    "s3:GetObject",
+    "s3:GetObjectVersion",
+    "s3:ListBucket"
+   ],
+   "Resource": [
+    "arn:aws:s3:::cdk-*-assets-__ACCOUNT__-__REGION__",
+    "arn:aws:s3:::cdk-*-assets-__ACCOUNT__-__REGION__/*"
+   ]
+  },
+  {
+   "Sid": "ApiGatewayStageWebAcl",
+   "Effect": "Allow",
+   "Action": [
+    "apigateway:SetWebACL"
+   ],
+   "Resource": [
+    "arn:aws:apigateway:__REGION__::/restapis/*/stages/*"
+   ]
+  },
+  {
+   "Sid": "CustomResourceInvoke",
+   "Effect": "Allow",
+   "Action": [
+    "lambda:InvokeFunction"
+   ],
+   "Resource": [
+    "arn:aws:lambda:__REGION__:__ACCOUNT__:function:coa-*"
+   ]
+  },
+  {
+   "Sid": "EcrImagePull",
+   "Effect": "Allow",
+   "Action": [
+    "ecr:BatchCheckLayerAvailability",
+    "ecr:BatchGetImage",
+    "ecr:GetDownloadUrlForLayer"
+   ],
+   "Resource": [
+    "arn:aws:ecr:__REGION__:__ACCOUNT__:repository/cdk-*"
+   ]
+  },
+  {
+   "Sid": "KmsForServices",
+   "Effect": "Allow",
+   "Action": [
+    "kms:CreateGrant",
+    "kms:Decrypt",
+    "kms:DescribeKey",
+    "kms:Encrypt",
+    "kms:GenerateDataKey"
+   ],
+   "Resource": "*",
+   "Condition": {
+    "StringLike": {
+     "kms:ViaService": [
+      "dynamodb.__REGION__.amazonaws.com",
+      "rds.__REGION__.amazonaws.com",
+      "ec2.__REGION__.amazonaws.com",
+      "lambda.__REGION__.amazonaws.com",
+      "s3.__REGION__.amazonaws.com",
+      "logs.__REGION__.amazonaws.com",
+      "sqs.__REGION__.amazonaws.com",
+      "secretsmanager.__REGION__.amazonaws.com"
+     ]
+    }
+   }
+  },
+  {
+   "Sid": "ServiceLinkedRoles",
+   "Effect": "Allow",
+   "Action": [
+    "iam:CreateServiceLinkedRole"
+   ],
+   "Resource": "*",
+   "Condition": {
+    "StringEquals": {
+     "iam:AWSServiceName": [
+      "logger.cloudfront.amazonaws.com",
+      "network.bedrock-agentcore.amazonaws.com",
+      "observability.aoss.amazonaws.com",
+      "ops.apigateway.amazonaws.com",
+      "replicator.lambda.amazonaws.com",
+      "runtime-identity.bedrock-agentcore.amazonaws.com",
+      "ecs.application-autoscaling.amazonaws.com",
+      "ecs.amazonaws.com",
+      "rds.amazonaws.com",
+      "elasticloadbalancing.amazonaws.com",
+      "servicediscovery.amazonaws.com"
+     ]
+    }
+   }
+  },
+  {
+   "Sid": "ApiGateway",
+   "Effect": "Allow",
+   "Action": [
+    "apigateway:DELETE",
+    "apigateway:GET",
+    "apigateway:PATCH",
+    "apigateway:POST",
+    "apigateway:PUT"
+   ],
+   "Resource": [
+    "arn:aws:apigateway:__REGION__::/*"
+   ]
+  },
+  {
+   "Sid": "IamPassRole",
+   "Effect": "Allow",
+   "Action": [
+    "iam:PassRole"
+   ],
+   "Resource": [
+    "arn:aws:iam::__ACCOUNT__:role/procurement-*",
+    "arn:aws:iam::__ACCOUNT__:role/coa-*",
+    "arn:aws:iam::__ACCOUNT__:role/cdk-*",
+    "arn:aws:iam::__ACCOUNT__:role/service-role/aws-quicksight-service-role-v0"
+   ],
+   "Condition": {
+    "StringEquals": {
+     "iam:PassedToService": [
+      "lambda.amazonaws.com",
+      "states.amazonaws.com",
+      "ecs-tasks.amazonaws.com",
+      "bedrock.amazonaws.com",
+      "bedrock-agentcore.amazonaws.com",
+      "apigateway.amazonaws.com",
+      "events.amazonaws.com",
+      "scheduler.amazonaws.com",
+      "datazone.amazonaws.com",
+      "cloudformation.amazonaws.com",
+      "ecs.amazonaws.com"
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -210,7 +210,7 @@ def induce(c, ns, ids):
         _, job = c.call("POST", f"/namespaces/{ns}/induce", {
             "datasource_ids": [ids["Procurement Silver tables"], ids["Procurement Gold views"]],
             # The same prefix the COA console sends (web-app OntologyPage.tsx). Another prefix blocks the
-            # console's document induction and bridge (Lab 10) from merging into this ontology.
+            # console's document induction and bridge (Lab 9) from merging into this ontology.
             "ontology_uri_prefix": f"http://coa.amazon.com/namespace/{ns}/ontology/induced#",
             "strategy": "table_to_ontology", "label": "Procurement induction"})
         job_id = job.get("job_id") or job.get("jobId")

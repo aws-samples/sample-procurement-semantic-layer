@@ -12,7 +12,7 @@ weight: 40
 
 **What this lab shows.** The [Context Ontology Accelerator](https://github.com/aws/context-ontology-accelerator) (COA) checks every request against the role of the person who asks. The check uses [Cedar](https://docs.cedarpolicy.com/) policies. You sign in as two users, see that the same question gives the same answer but the screens differ, then deny one column to the analyst. The analyst asks again and gets "Access denied". The steward is not affected.
 
-**Why and when it matters.** Procurement data holds names and prices that not every team may see. A rule that lives in one place, next to the data, is easier to prove to an auditor than a rule copied into each report. Without it, the choice is to hide the whole table or to trust that nobody asks.
+**Why and when it matters.** Procurement data holds names and prices that not every team may be entitled to see. A rule that lives in one place, next to the data, is easier to set up, maintain and prove to an auditor than a rule copied into each report (for example).
 
 **Example.** The analyst asks for the 3 suppliers with the highest spend. The answer is Glade Trail Equipment (96.4 million USD), SLATE FERRY SYSTEMS INC (76.9 million USD) and River Point Manufacturing Company (45.0 million USD). You deny the column `supplier_name` of the table `gold_spend` for the analyst. The same question now ends with "Access denied". The question "What is our total spend?" still works, with 3.81 billion USD, because it does not read that column.
 
@@ -21,7 +21,17 @@ weight: 40
 | The analyst reads the supplier name in every answer. | The analyst gets "Access denied" for any question that reads `supplier_name`. |
 | To hide the name, you hide the whole table, and the analyst loses total spend too. | Total spend (3.81 billion USD) still works. Only the denied column is closed. |
 
-**AWS capabilities used.**
+**Index of this lab.**
+
+| Part | What is shown |
+|---|---|
+| [Before you start](#before-you-start) | Get the steward and analyst users |
+| [Part 1](#part-1:-see-what-each-role-sees) | What each role can see in COA |
+| [Part 2](#part-2:-deny-one-column-to-the-analyst) | One column denied to the analyst |
+| [Part 3](#part-3:-ask-again-as-the-analyst) | The analyst gets "Access denied" |
+| [Undo](#undo) | The column allowed again |
+
+**AWS capabilities used:**
 
 - [Context Ontology Accelerator (COA)](https://github.com/aws/context-ontology-accelerator): roles and the column denylist
 - [Cedar policies](https://docs.cedarpolicy.com/): the policy language that checks every request
@@ -141,4 +151,4 @@ Check it: sign in as the analyst, open **Playground** and ask the question from 
 
 ![Analyst: the three suppliers are back](/static/images/lab7-12-undone.png)
 
-Next: [Lab 9 - Answers that need documents and data together](/long-term/lab-9-contracts-and-data).
+Next: [Lab 9 - Answers from documents and data together](/long-term/lab-9-data-and-documents).

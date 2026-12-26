@@ -10,11 +10,11 @@ weight: 10
 | **Time** | about 40 minutes, with two waits of about 3 minutes |
 | **Changes something** | Yes. The last part undoes it |
 
-**What this lab shows.** [AWS Glue Data Catalog data quality monitoring](https://docs.aws.amazon.com/glue/latest/dg/data-quality-catalog-monitoring.html) watches a whole database from one configuration. It profiles every table, including tables that are added later, and it checks your own rules on the tables that matter. You set it up once, and every run is stored with the table.
+**What this lab shows.** [AWS Glue Data Catalog data quality monitoring](https://docs.aws.amazon.com/glue/latest/dg/data-quality-catalog-monitoring.html) watches a whole database using one single configuration. It profiles each table, including tables that are added later, and it checks tables against your own rules. You set it up once, and every run is stored with the table.
 
-**Why and when it matters.** Semantic layer is designed to help providing consistent answers, giving the same values for the same request, every time. This is true also for wrong data in the underlying tables. If a Silver table has missing suppliers, negative amounts or payments before the invoice, every chat/agent answer and dashboard consistently show the (incorrect) data based on what's on the tables.
+**Why and when it matters.** Semantic layer is designed to help provide consistent answers, giving the same values for the same request, every time. If the underlying data is not correct, then users will consistently get not correct results. This can happen for example if a Silver table has missing suppliers, negative amounts or payments before the invoice.
 
-Without monitoring, admins and users will detect the issue only when a user questions a number. With monitoring, you can find incorrect data before a user gets a wrong answer, additionally, no one has to write nor maintain a job per table.
+Without monitoring, admins and users will detect the issue only when a user encounters and reports the issue. With monitoring, admin and data users can be notified of incorrect data before users, or AI agents, are impacted. Additionally, no one has to write nor maintain a job per table.
 
 **Example.** Two real problems in the sample data.
 
@@ -49,7 +49,21 @@ sequenceDiagram
   U->>C: open the table, Data quality: score, failed rule, run details
 :::
 
-**AWS capabilities used.**
+**Index of this lab.**
+
+| Part | What is shown |
+|---|---|
+| [Before you start](#before-you-start) | Open CloudShell and the Glue console |
+| [Part 1](#part-1:-let-the-role-pass-itself-to-glue) | The Lab 5 role allowed to pass itself to Glue |
+| [Part 2](#part-2:-save-the-rules-of-the-two-key-tables) | Rules saved for the two key tables |
+| [Part 3](#part-3:-switch-the-monitoring-on) | Monitoring switched on, first scores |
+| [Part 4](#part-4:-read-the-results-in-the-glue-console) | The results in the Glue console |
+| [Part 5](#part-5:-find-the-bad-lines) | The bad lines found in Athena |
+| [Part 6](#part-6:-a-new-table-is-covered-by-itself) | A new table checked with no new setup |
+| [Part 7](#part-7:-use-the-results) | Ways to use the results |
+| [Undo](#undo) | Rules, monitoring and the test table removed |
+
+**AWS capabilities used:**
 
 - [Data quality monitoring for catalogs and databases](https://docs.aws.amazon.com/glue/latest/dg/data-quality-catalog-monitoring.html): one configuration that evaluates every table, including later ones
 - [Data Quality Definition Language (DQDL)](https://docs.aws.amazon.com/glue/latest/dg/dqdl.html): the rules you write for the key tables

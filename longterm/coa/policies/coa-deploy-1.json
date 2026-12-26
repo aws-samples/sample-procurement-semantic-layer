@@ -1,0 +1,272 @@
+{
+ "Version": "2012-10-17",
+ "Statement": [
+  {
+   "Sid": "ReadOnly",
+   "Effect": "Allow",
+   "Action": [
+    "bedrock-agentcore:GetAgentRuntime",
+    "bedrock:List*",
+    "cloudformation:Describe*",
+    "cloudformation:GetTemplate",
+    "cloudformation:GetTemplateSummary",
+    "cloudformation:List*",
+    "datazone:GetDomain",
+    "dynamodb:Describe*",
+    "ec2:Describe*",
+    "ecr-public:GetAuthorizationToken",
+    "ecr:Describe*",
+    "ecr:GetLifecyclePolicy",
+    "ecr:GetRepositoryPolicy",
+    "ecr:List*",
+    "ecs:Describe*",
+    "ecs:List*",
+    "glue:GetCatalogs",
+    "glue:GetConnections",
+    "iam:GetAccountSummary",
+    "iam:GetPolicy",
+    "iam:GetPolicyVersion",
+    "iam:GetRole",
+    "iam:GetRolePolicy",
+    "iam:List*",
+    "lakeformation:List*",
+    "lambda:GetAccountSettings",
+    "route53:List*",
+    "s3:GetAccelerateConfiguration",
+    "s3:GetAnalyticsConfiguration",
+    "s3:GetBucketAbac",
+    "s3:GetBucketCors",
+    "s3:GetBucketDefaultStorageClass",
+    "s3:GetBucketLogging",
+    "s3:GetBucketMetadataTableConfiguration",
+    "s3:GetBucketNotification",
+    "s3:GetBucketObjectLockConfiguration",
+    "s3:GetBucketOwnershipControls",
+    "s3:GetBucketPolicy",
+    "s3:GetBucketPublicAccessBlock",
+    "s3:GetBucketVersioning",
+    "s3:GetBucketWebsite",
+    "s3:GetEncryptionConfiguration",
+    "s3:GetIntelligentTieringConfiguration",
+    "s3:GetInventoryConfiguration",
+    "s3:GetLifecycleConfiguration",
+    "s3:GetMetricsConfiguration",
+    "s3:GetReplicationConfiguration",
+    "s3:ListTagsForResource",
+    "servicediscovery:List*",
+    "servicequotas:GetServiceQuota",
+    "ssm:List*"
+   ],
+   "Resource": "*",
+   "Condition": {
+    "StringEquals": {
+     "aws:RequestedRegion": "__REGION__"
+    }
+   }
+  },
+  {
+   "Sid": "Wbedrockagentcore",
+   "Effect": "Allow",
+   "Action": [
+    "bedrock-agentcore:DeleteAgentRuntime",
+    "bedrock-agentcore:DeleteWorkloadIdentity"
+   ],
+   "Resource": [
+    "arn:aws:bedrock-agentcore:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "Wcloudformation",
+   "Effect": "Allow",
+   "Action": [
+    "cloudformation:CreateChangeSet",
+    "cloudformation:DeleteStack",
+    "cloudformation:ExecuteChangeSet"
+   ],
+   "Resource": [
+    "arn:aws:cloudformation:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "Wdatazone",
+   "Effect": "Allow",
+   "Action": [
+    "datazone:DeleteDomain"
+   ],
+   "Resource": [
+    "arn:aws:datazone:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "Wdynamodb",
+   "Effect": "Allow",
+   "Action": [
+    "dynamodb:CreateTable",
+    "dynamodb:DeleteTable"
+   ],
+   "Resource": [
+    "arn:aws:dynamodb:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "Wec2",
+   "Effect": "Allow",
+   "Action": [
+    "ec2:CreateTags",
+    "ec2:DeleteSecurityGroup"
+   ],
+   "Resource": [
+    "arn:aws:ec2:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "Wecr",
+   "Effect": "Allow",
+   "Action": [
+    "ecr:BatchDeleteImage",
+    "ecr:CreateRepository",
+    "ecr:DeleteLifecyclePolicy",
+    "ecr:DeleteRepository",
+    "ecr:DeleteRepositoryPolicy",
+    "ecr:PutLifecyclePolicy",
+    "ecr:SetRepositoryPolicy"
+   ],
+   "Resource": [
+    "arn:aws:ecr:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "Wecs",
+   "Effect": "Allow",
+   "Action": [
+    "ecs:DeleteService",
+    "ecs:UpdateService"
+   ],
+   "Resource": [
+    "arn:aws:ecs:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "IamManage",
+   "Effect": "Allow",
+   "Action": [
+    "iam:CreatePolicy",
+    "iam:CreateRole",
+    "iam:DeletePolicy",
+    "iam:DeletePolicyVersion",
+    "iam:DeleteRole",
+    "iam:DeleteRolePolicy",
+    "iam:PutRolePolicy",
+    "iam:TagPolicy",
+    "iam:TagRole",
+    "iam:UpdateAssumeRolePolicy"
+   ],
+   "Resource": [
+    "arn:aws:iam::__ACCOUNT__:role/procurement-*",
+    "arn:aws:iam::__ACCOUNT__:role/coa-*",
+    "arn:aws:iam::__ACCOUNT__:role/cdk-*",
+    "arn:aws:iam::__ACCOUNT__:role/aws-quicksight-service-role-v0",
+    "arn:aws:iam::__ACCOUNT__:role/service-role/aws-quicksight-service-role-v0",
+    "arn:aws:iam::__ACCOUNT__:policy/procurement-*",
+    "arn:aws:iam::__ACCOUNT__:policy/coa-*"
+   ]
+  },
+  {
+   "Sid": "IamAttachKnownPolicies",
+   "Effect": "Allow",
+   "Action": [
+    "iam:AttachRolePolicy",
+    "iam:DetachRolePolicy"
+   ],
+   "Resource": [
+    "arn:aws:iam::__ACCOUNT__:role/procurement-*",
+    "arn:aws:iam::__ACCOUNT__:role/coa-*",
+    "arn:aws:iam::__ACCOUNT__:role/cdk-*",
+    "arn:aws:iam::__ACCOUNT__:role/aws-quicksight-service-role-v0",
+    "arn:aws:iam::__ACCOUNT__:role/service-role/aws-quicksight-service-role-v0",
+    "arn:aws:iam::__ACCOUNT__:policy/procurement-*",
+    "arn:aws:iam::__ACCOUNT__:policy/coa-*"
+   ],
+   "Condition": {
+    "ArnLike": {
+     "iam:PolicyARN": [
+      "arn:aws:iam::__ACCOUNT__:policy/coa-*",
+      "arn:aws:iam::__ACCOUNT__:policy/procurement-*",
+      "arn:aws:iam::aws:policy/service-role/AWSGlueServiceRole",
+      "arn:aws:iam::aws:policy/service-role/AWSQuicksightAthenaAccess",
+      "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole",
+      "arn:aws:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole",
+      "arn:aws:iam::aws:policy/service-role/AmazonAPIGatewayPushToCloudWatchLogs",
+      "arn:aws:iam::aws:policy/SageMakerStudioAdminIAMConsolePolicy",
+      "arn:aws:iam::aws:policy/ReadOnlyAccess",
+      "arn:aws:iam::aws:policy/AWSCloudFormationReadOnlyAccess"
+     ]
+    }
+   }
+  },
+  {
+   "Sid": "Wlogs",
+   "Effect": "Allow",
+   "Action": [
+    "logs:CreateLogGroup",
+    "logs:CreateLogStream"
+   ],
+   "Resource": [
+    "arn:aws:logs:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "Wroute53",
+   "Effect": "Allow",
+   "Action": [
+    "route53:ChangeResourceRecordSets"
+   ],
+   "Resource": [
+    "arn:aws:route53:::hostedzone/*"
+   ]
+  },
+  {
+   "Sid": "Ws3",
+   "Effect": "Allow",
+   "Action": [
+    "s3:CreateBucket",
+    "s3:DeleteBucket",
+    "s3:PutBucketPolicy",
+    "s3:PutBucketPublicAccessBlock",
+    "s3:PutBucketVersioning",
+    "s3:PutEncryptionConfiguration",
+    "s3:PutLifecycleConfiguration"
+   ],
+   "Resource": [
+    "arn:aws:s3:::procurement-*-__ACCOUNT__",
+    "arn:aws:s3:::cdk-*-__ACCOUNT__-__REGION__",
+    "arn:aws:s3:::coa-*",
+    "arn:aws:s3:::bedrock-agentcore-codebuild-sources-__ACCOUNT__-__REGION__"
+   ]
+  },
+  {
+   "Sid": "Wservicediscovery",
+   "Effect": "Allow",
+   "Action": [
+    "servicediscovery:DeleteService",
+    "servicediscovery:DeregisterInstance"
+   ],
+   "Resource": [
+    "arn:aws:servicediscovery:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "Wssm",
+   "Effect": "Allow",
+   "Action": [
+    "ssm:DeleteParameter",
+    "ssm:GetParameter",
+    "ssm:GetParameters",
+    "ssm:PutParameter"
+   ],
+   "Resource": [
+    "arn:aws:ssm:__REGION__:__ACCOUNT__:*"
+   ]
+  }
+ ]
+}

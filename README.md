@@ -41,7 +41,7 @@ Specifically, there are 4 options to use the semantic layer:
 
 One AWS CloudFormation stack deploys everything in your AWS account. The stack deployment takes about 1.5 hours.
 
-> **Warning.** The deploy creates resources that generate costs in your AWS account while they exist, and it runs in AWS CodeBuild with an IAM role that has administrator access, because it creates IAM roles, a VPC and other resources. It's recommended to first test and evaluate it using a sandbox AWS account, not a production account. Another option is to test and evaluate the semantic layer in an AWS Workshop session. See [Delete the deployment](#delete-the-deployment) at the end for undeploy instructions.
+> **Warning.** The deploy creates resources that generate costs in your AWS account while they exist, and it runs in AWS CodeBuild with an IAM role that has least-privilege policies (`BuildPolicy1` to `BuildPolicy3` in `deploy/workshop.yaml`), limited to this account and `us-east-1`. The role can still create IAM roles named `procurement-*`, `coa-*` and `cdk-*`. It's recommended to first test and evaluate it using a sandbox AWS account, not a production account. Another option is to test and evaluate the semantic layer in an AWS Workshop session. See [Delete the deployment](#delete-the-deployment) at the end for undeploy instructions.
 
 ### What you need
 
@@ -49,7 +49,7 @@ One AWS CloudFormation stack deploys everything in your AWS account. The stack d
 |---|---|
 | An AWS account and a role with administrator access | The stack creates IAM roles, data lake permissions, AWS Quick assets, COA and AgentCore resources |
 | AWS Quick in the account, or no Quick subscription yet | If the account has no Quick subscription, the stack creates one (Enterprise edition), which has a monthly cost per user. [Quick pricing](https://aws.amazon.com/quick/pricing/) |
-| Amazon Bedrock access to Anthropic Claude Sonnet 4.6, Claude Sonnet 5, Claude Haiku 4.5 and Cohere Embed v4 in `us-east-1` | COA and the procurement agent call these models |
+| Amazon Bedrock access to Anthropic Claude Sonnet 4.6, Claude Sonnet 5, Claude Sonnet 5.5, Claude Haiku 4.5, Claude Haiku 5.5, Claude Opus 5.5 and Cohere Embed v4 in `us-east-1` | COA and the procurement agent call these models |
 | Room in `us-east-1` for one more VPC, Internet gateway and Elastic IP | COA creates its own network |
 
 Everything is created in the Region US East (N. Virginia), `us-east-1`.

@@ -191,8 +191,6 @@ def refresh(acct, dataset_id=None):
 
 
 TOPIC_ID = "procurement-day0-topic"
-RAW_DATASET_ID = "procurement-day0-raw"
-RAW_TOPIC_ID = "procurement-day0-raw-topic"
 # Quick accepts only these two sets for a topic. An older list with refresh actions is refused,
 # and then nobody but the creator sees the topic.
 TOPIC_ACTIONS = [
@@ -265,13 +263,6 @@ def main():
     ensure_dataset(acct, ds_arn, tpl)
     refresh(acct)
     ensure_topic(acct, tpl)
-    # Lab baseline: same data, no semantic layer
-    ensure_dataset(acct, ds_arn, tpl, view="raw_invoices", dataset_id=RAW_DATASET_ID,
-                   name="Procurement raw data (no semantic layer)", label="raw_invoices", semantic=False)
-    refresh(acct, RAW_DATASET_ID)
-    ensure_topic(acct, tpl, topic_id=RAW_TOPIC_ID, dataset_id=RAW_DATASET_ID,
-                 name="Procurement raw data (no semantic layer)", dataset_name="raw_invoices",
-                 description="Invoice lines joined with company, supplier and category.", semantic=False)
 
 
 if __name__ == "__main__":

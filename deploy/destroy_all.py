@@ -20,7 +20,7 @@ SSM parameters /procurement-workshop/created/<name> at create time. Without the 
 | run_all.py, setup_coa_build.py | CodeBuild, IAM, CloudWatch Logs | projects coa-deploy, coa-destroy; role coa-deploy-codebuild; log groups /codebuild/coa-deploy, /codebuild/coa-destroy |
 | COA deploy.sh (buildspec-coa-deploy.yml) | CloudFormation | stacks coa-dev-* (COA's own teardown scripts/destroy.sh deletes them; record coa) |
 | COA at run time | CloudWatch Logs, IAM, Athena, API Gateway | what the coa-dev-* stacks leave: log groups /aws/lambda/coa-dev-*, /aws/bedrock-agentcore/runtimes/coa_dev_*, /ecs/coa-dev-*, /aws/ecs/containerinsights/coa-dev-*, coa-dev-*; role coa-dev-api-RestApiCloudWatchRole* and the account setting of API Gateway that points to it; Athena workgroups coa-dev-* (one per COA namespace) (record coa) |
-| COA deploy.sh | CloudFormation, S3, ECR, SSM | stack CDKToolkit, bucket cdk-hnb659fds-assets-<account>-us-east-1, repository cdk-hnb659fds-container-assets-<account>-us-east-1 (record cdk-toolkit) |
+| COA deploy.sh | CloudFormation, S3, ECR, SSM, IAM | stack CDKToolkit, IAM policies coa-cdk-exec-1 to 5 (the scoped policies of its CloudFormation execution role), bucket cdk-hnb659fds-assets-<account>-us-east-1, repository cdk-hnb659fds-container-assets-<account>-us-east-1 (record cdk-toolkit) |
 | day0 deploy_data.py | S3 | bucket procurement-day0-<account> |
 | day0 deploy_data.py | Athena | workgroup procurement-day0 |
 | day0 deploy_data.py | Glue, Lake Formation | database procurement_day0 (tables, views gold_spend, raw_invoices; grants go with it) |
@@ -43,7 +43,7 @@ SSM parameters /procurement-workshop/created/<name> at create time. Without the 
 | deploy_quick_lt.py (optional) | AWS Quick | spaces procurement-lt-space, procurement-raw-space; agent procurement-lt-assistant; action connector "COA procurement" |
 | Lab 2 (participant) | AWS Quick | dataset "Supplier risk (uploaded)" and FILE data sources supplier_risk.xlsx / supplier_risk.csv |
 | deploy_dq_role.py, Lab 5 (participant) | IAM, Glue | role procurement-lt-dq-config and its boundary policy procurement-lt-dq-boundary; rulesets procurement-lt-fact-invoice-rules, procurement-lt-dim-supplier-rules, and SIMPLE-DataQualityEvaluationConfigManagedRuleset (Glue makes it for the baseline; deleted only when no configuration uses SIMPLE); evaluation configs procurement-lt-silver-baseline, procurement-lt-fact-invoice, procurement-lt-dim-supplier; table lab_new_supplier_invoices (goes with procurement_silver, its files with the bucket) |
-| deploy_context_kb.py, Lab 12 | Bedrock, IAM | knowledge base procurement-contracts-kb with data source procurement-contracts; roles procurement-lt-kb-contracts, procurement-lt-context-glue-ingestion, procurement-lt-context-kb-ingestion |
+| deploy_context_kb.py, Lab 11 | Bedrock, IAM | knowledge base procurement-contracts-kb with data source procurement-contracts; roles procurement-lt-kb-contracts, procurement-lt-context-glue-ingestion, procurement-lt-context-kb-ingestion |
 | the stack | CloudWatch Logs, Lake Formation | log groups the stack does not manage itself (/codebuild/<stack>-deploy, /aws/lambda/<stack>-StartFunction-*); the stack's build role in the Lake Formation administrators |
 
 Not deleted: Glue Data Quality results and statistics (no delete API, Glue keeps them 90 days), Athena query
@@ -585,7 +585,7 @@ def lab12_kb_ids():
 
 
 def lab12():
-    """The knowledge base and the roles of deploy_context_kb.py. What the participant made in Lab 12 goes with its Undo."""
+    """The knowledge base and the roles of deploy_context_kb.py. What the participant made in Lab 11 goes with its Undo."""
     ba = c["bedrock-agent"]
     for kb in lab12_kb_ids():
         for d in ba.list_data_sources(knowledgeBaseId=kb)["dataSourceSummaries"]:
@@ -744,6 +744,20 @@ def coa_leftovers():
         done(f"Athena workgroup {wg}")
 
 
+def cdk_exec_policies():
+    """The scoped policies of the CDK CloudFormation execution role (setup_coa_build.py makes coa-cdk-exec-1..9)."""
+    iam = c["iam"]
+    for i in range(1, 10):
+        arn = f"arn:aws:iam::{ACCOUNT}:policy/coa-cdk-exec-{i}"
+        if not exists(iam.get_policy, PolicyArn=arn):
+            continue
+        for v in iam.list_policy_versions(PolicyArn=arn)["Versions"]:
+            if not v["IsDefaultVersion"]:
+                iam.delete_policy_version(PolicyArn=arn, VersionId=v["VersionId"])
+        iam.delete_policy(PolicyArn=arn)
+        done(f"IAM policy coa-cdk-exec-{i}")
+
+
 def cdk_toolkit():
     if not marker("cdk-toolkit"):
         return
@@ -765,6 +779,7 @@ def cdk_toolkit():
         if stack_status("CDKToolkit"):
             raise RuntimeError("CDKToolkit: DELETE_FAILED, see its events in CloudFormation")
         done("CloudFormation stack CDKToolkit")
+    cdk_exec_policies()
     drop_marker("cdk-toolkit")
 
 
@@ -911,6 +926,8 @@ def remaining():
         print("COA stacks coa-dev-* exist and the deploy did not create them: kept, not counted")
     if marker("cdk-toolkit"):
         chk(stack_status("CDKToolkit"), "stack CDKToolkit")
+        for i in range(1, 10):
+            chk(exists(iam.get_policy, PolicyArn=f"arn:aws:iam::{a}:policy/coa-cdk-exec-{i}"), f"IAM policy coa-cdk-exec-{i}")
         chk(exists(c["s3"].head_bucket, Bucket=f"cdk-hnb659fds-assets-{a}-{REGION}"), "CDK assets bucket")
     if marker("quick-service-role"):
         chk(exists(iam.get_role, RoleName="aws-quicksight-service-role-v0"), "IAM role aws-quicksight-service-role-v0")
@@ -940,7 +957,7 @@ def main():
     if quick_subscribed():
         quick_assets()
     quick_user_and_role()
-    print("\n== Lab 5, Lab 12, data lake, Day 0 data ==", flush=True)
+    print("\n== Lab 5, Lab 11, data lake, Day 0 data ==", flush=True)
     lab4()
     lab12()
     lake()

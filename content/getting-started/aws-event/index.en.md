@@ -43,8 +43,8 @@ The two users are:
 
 | User | Used in |
 |---|---|
-| `steward@procurement-demo.example` | The COA console, Labs 6 to 8 and 10 |
-| `analyst@procurement-demo.example` | The COA console and the web app, Labs 8 to 10 |
+| `steward@procurement-demo.example` | The COA console, Labs 6 to 9 and 11 |
+| `analyst@procurement-demo.example` | The COA console and the web app, Labs 8 and 9 |
 
 Type the user names exactly as shown, in lower case.
 
@@ -71,7 +71,7 @@ Labs 1 to 4 run in AWS Quick. You are already signed in to it, with the same rol
 
 ## What to do next
 
-Start with [Lab 1 - Query data with and without semantic layer](/quick-start/lab-1-semantic-layer).
+Start with [Lab 1 - Analyze data using semantic layer and natural language](/quick-start/lab-1-semantic-layer).
 
 ## When the event ends
 

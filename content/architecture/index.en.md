@@ -47,7 +47,7 @@ The call path: Quick chat → AgentCore Gateway (user sign-in through Amazon Cog
 | Procurement agent | AgentCore Runtime, models in Amazon Bedrock | The CloudFront web app, other agents | COA MCP server through AgentCore Gateway |
 | Desktop assistants (Quick desktop, Cursor and others) | The user's laptop | Analysts and developers | COA MCP server |
 
-Planned: the pipeline writes each metric from `procurement.yaml` to both the Quick dataset and COA. Each number is defined once, in git.
+The deploy writes each metric from `day0/template/procurement.yaml` to both the Quick dataset and COA. Each number is defined once, in git.
 
 ## Quick start architecture
 
@@ -72,7 +72,7 @@ flowchart TB
   end
   subgraph BUILD["Build and deploy"]
     GIT["11 · git<br/>procurement.yaml<br/>ui_edits.yaml"]
-    PIPE["12 · AWS CodePipeline<br/>+ AWS CodeBuild<br/>deploys boxes 4 to 10"]
+    PIPE["12 · AWS CodeBuild<br/>deploys boxes 4 to 10"]
   end
   U --> CHAT
   U --> DASH
@@ -102,7 +102,7 @@ SPICE is the copy of the data that Quick keeps in memory. Quick answers from SPI
 | A3 | 4 → 6 | The user opens the Topic **Procurement analytics**, adds the new dataset, joins `supplier_name` (box 5) to `Supplier` (box 6), and publishes. | Quick Topic screen, **Relationships** tab |
 | A4 | 1 → 2 → 4 → 5 + 6 | The user asks in chat: "What is our total spend with high-risk suppliers?" The Topic joins both datasets and answers. | Quick chat, answer computed on SPICE |
 | A5 | 4 + 6 → 11 | `export_ui_edits.py` reads the screen edits and writes them to `ui_edits.yaml` in git. | Quick APIs `DescribeTopic` and `DescribeDataSet`, then git commit |
-| A6 | 11 → 12 → 4 | The next deploy applies `ui_edits.yaml`, so the screen edits are kept. The deploy stops if an edit is missing from git. | CodePipeline starts CodeBuild, which runs `make deploy`. Quick API `UpdateTopic` |
+| A6 | 11 → 12 → 4 | The next deploy applies `ui_edits.yaml`, so the screen edits are kept. The deploy stops if an edit is missing from git. | CodeBuild runs `make deploy` (`day0/pipeline/setup_pipeline.py` can add an AWS CodePipeline that starts it on each push). Quick API `UpdateTopic` |
 
 ### Flow B: a business user asks a question in Quick
 

@@ -40,7 +40,7 @@ If the wait command stops after its time limit while the delete is still running
 Some things stay on purpose. None of them runs a server or a database, so they do not add hourly charges. After a few days, the Cost Explorer check above confirms it.
 
 - **Account-level things that were there before the workshop.** The AWS Quick subscription, the Quick service role, your Quick user, COA and the CDK bootstrap stack (`CDKToolkit`, with its bucket and image repository) are deleted only when the workshop deployed them. If they existed before, they stay.
-- **History that AWS keeps.** AWS Glue Data Quality results and statistics have no delete option. Glue keeps them for 90 days. Amazon Athena query history and AWS CloudTrail events stay as well.
+- **History that AWS keeps.** AWS Glue Data Quality results and statistics have no delete option. Glue keeps the statistics for up to two years ([AWS Glue Data Quality limits](https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html#data-quality-limits)). Amazon Athena query history and AWS CloudTrail events stay as well.
 - **Settings and roles.** The AWS Quick SPICE purchase mode stays on automatic. The Amazon Bedrock AgentCore service-linked roles stay. [Amazon CloudWatch Transaction Search](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Transaction-Search.html), an account setting, stays on if the deploy turned it on.
 - **Network interfaces of COA.** Bedrock AgentCore keeps the network interfaces of the COA runtimes for up to about 8 hours after it deletes them. COA's network stack stays until they are gone. The delete command above waits for this.
 

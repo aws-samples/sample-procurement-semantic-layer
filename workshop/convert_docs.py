@@ -28,8 +28,7 @@ PAGES = {
     "lab-6-governed-metrics.md": ("long-term/lab-6-governed-metrics", 20, None),
     "lab-7-steward-review.md": ("long-term/lab-7-steward-review", 30, None),
     "lab-8-roles-and-column-access.md": ("long-term/lab-8-roles-and-column-access", 40, None),
-    "lab-9-contracts-and-data.md": ("long-term/lab-9-contracts-and-data", 50, None),
-    "lab-10-data-and-documents-context.md": ("long-term/lab-10-data-and-documents-context", 60, None),
+    "lab-9-data-and-documents.md": ("long-term/lab-9-data-and-documents", 50, None),
     "prerequisites-temporary-account.md": ("getting-started/aws-event", 10, "At an AWS event"),
     "prerequisites-own-account.md": ("getting-started/self-service", 20, "In your own AWS account"),
 }

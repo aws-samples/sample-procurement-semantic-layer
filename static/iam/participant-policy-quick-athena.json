@@ -59,7 +59,7 @@
         "quicksight:PassDataSet",
         "quicksight:PassDataSource"
       ],
-      "Resource": "arn:aws:quicksight:*:{{.AccountId}}:*"
+      "Resource": "arn:aws:quicksight:us-east-1:{{.AccountId}}:*"
     },
     {
       "Sid": "AthenaRunQueriesInWorkshopWorkgroups",

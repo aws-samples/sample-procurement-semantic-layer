@@ -185,7 +185,7 @@ MODELS = [("us.anthropic.claude-sonnet-4-6", "converse"), ("us.anthropic.claude-
 
 
 def enable_models():
-    """Call each Bedrock model once with the administrator role of this build. A model that comes from AWS
+    """Call each Bedrock model once with the build role of this deploy. A model that comes from AWS
     Marketplace (Cohere Embed) is subscribed on its first call. COA calls it later with a role that may not
     subscribe, and then the contract scan fails 70 minutes into the deploy. Subscribing takes a few minutes."""
     import boto3
@@ -246,7 +246,7 @@ def deploy():
     step("Data lake", [sys.executable, "longterm/data/deploy_lake.py"])
     step("Test the data lake", [sys.executable, "longterm/tests/test_lake.py"])
     step("Lab 5 role for Glue Data Quality", [sys.executable, "longterm/data/deploy_dq_role.py"])
-    step("Lab 12 knowledge base and roles for AWS Context", [sys.executable, "longterm/data/deploy_context_kb.py"])
+    step("Lab 11 knowledge base and roles for AWS Context", [sys.executable, "longterm/data/deploy_context_kb.py"])
     if coa_build:
         wait_build(coa_build)
     step("Identity", [sys.executable, "longterm/identity/setup_identity.py"])

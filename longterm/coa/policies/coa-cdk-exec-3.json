@@ -1,0 +1,231 @@
+{
+ "Version": "2012-10-17",
+ "Statement": [
+  {
+   "Sid": "Wec2",
+   "Effect": "Allow",
+   "Action": [
+    "ec2:AcceptAddressTransfer",
+    "ec2:AllocateAddress",
+    "ec2:AssignPrivateNatGatewayAddress",
+    "ec2:AssociateAddress",
+    "ec2:AssociateNatGatewayAddress",
+    "ec2:AssociateRouteTable",
+    "ec2:AssociateSubnetCidrBlock",
+    "ec2:AssociateVerifiedAccessInstanceWebAcl",
+    "ec2:AttachInternetGateway",
+    "ec2:AttachVpnGateway",
+    "ec2:AuthorizeSecurityGroupEgress",
+    "ec2:AuthorizeSecurityGroupIngress",
+    "ec2:CreateFlowLogs",
+    "ec2:CreateInternetGateway",
+    "ec2:CreateNatGateway",
+    "ec2:CreateNetworkInterface",
+    "ec2:CreateRoute",
+    "ec2:CreateRouteTable",
+    "ec2:CreateSecurityGroup",
+    "ec2:CreateSubnet",
+    "ec2:CreateTags",
+    "ec2:CreateVpc",
+    "ec2:CreateVpcEncryptionControl",
+    "ec2:CreateVpcEndpoint",
+    "ec2:CreateVpcEndpointServiceConfiguration",
+    "ec2:DeleteFlowLogs",
+    "ec2:DeleteInternetGateway",
+    "ec2:DeleteNatGateway",
+    "ec2:DeleteRoute",
+    "ec2:DeleteRouteTable",
+    "ec2:DeleteSecurityGroup",
+    "ec2:DeleteSubnet",
+    "ec2:DeleteTags",
+    "ec2:DeleteVpc",
+    "ec2:DeleteVpcEndpointServiceConfigurations",
+    "ec2:DeleteVpcEndpoints",
+    "ec2:DetachInternetGateway",
+    "ec2:DetachVpnGateway",
+    "ec2:DisassociateAddress",
+    "ec2:DisassociateNatGatewayAddress",
+    "ec2:DisassociateRouteTable",
+    "ec2:DisassociateSubnetCidrBlock",
+    "ec2:DisassociateVerifiedAccessInstanceWebAcl",
+    "ec2:ModifySubnetAttribute",
+    "ec2:ModifyVpcAttribute",
+    "ec2:ModifyVpcEndpoint",
+    "ec2:ModifyVpcEndpointServiceConfiguration",
+    "ec2:ModifyVpcEndpointServicePayerResponsibility",
+    "ec2:ModifyVpcEndpointServicePermissions",
+    "ec2:ModifyVpcTenancy",
+    "ec2:ReleaseAddress",
+    "ec2:ReplaceRoute",
+    "ec2:ReplaceRouteTableAssociation",
+    "ec2:RevokeSecurityGroupEgress",
+    "ec2:RevokeSecurityGroupIngress",
+    "ec2:UnassignPrivateNatGatewayAddress",
+    "ec2:UpdateSecurityGroupRuleDescriptionsEgress",
+    "ec2:UpdateSecurityGroupRuleDescriptionsIngress",
+    "ec2:ValidateSecurityGroupQuotasForInterface"
+   ],
+   "Resource": [
+    "arn:aws:ec2:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "Wecr",
+   "Effect": "Allow",
+   "Action": [
+    "ecr:CreateRepository",
+    "ecr:DeleteLifecyclePolicy",
+    "ecr:DeleteRepository",
+    "ecr:DeleteRepositoryPolicy",
+    "ecr:PutImageScanningConfiguration",
+    "ecr:PutImageTagMutability",
+    "ecr:PutLifecyclePolicy",
+    "ecr:SetRepositoryPolicy",
+    "ecr:TagResource",
+    "ecr:UntagResource"
+   ],
+   "Resource": [
+    "arn:aws:ecr:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "Wecs",
+   "Effect": "Allow",
+   "Action": [
+    "ecs:CreateCluster",
+    "ecs:CreateService",
+    "ecs:DeleteCluster",
+    "ecs:DeleteService",
+    "ecs:PutAccountSetting",
+    "ecs:PutAccountSettingDefault",
+    "ecs:PutClusterCapacityProviders",
+    "ecs:RegisterTaskDefinition",
+    "ecs:StopServiceDeployment",
+    "ecs:TagResource",
+    "ecs:UntagResource",
+    "ecs:UpdateCluster",
+    "ecs:UpdateClusterSettings",
+    "ecs:UpdateService"
+   ],
+   "Resource": [
+    "arn:aws:ecs:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "Welasticloadbalancing",
+   "Effect": "Allow",
+   "Action": [
+    "elasticloadbalancing:AddTags",
+    "elasticloadbalancing:CreateListener",
+    "elasticloadbalancing:CreateLoadBalancer",
+    "elasticloadbalancing:CreateRule",
+    "elasticloadbalancing:CreateTargetGroup",
+    "elasticloadbalancing:CreateWebACLAssociation",
+    "elasticloadbalancing:DeleteListener",
+    "elasticloadbalancing:DeleteLoadBalancer",
+    "elasticloadbalancing:DeleteRule",
+    "elasticloadbalancing:DeleteTargetGroup",
+    "elasticloadbalancing:DeleteWebACLAssociation",
+    "elasticloadbalancing:DeregisterTargets",
+    "elasticloadbalancing:ModifyCapacityReservation",
+    "elasticloadbalancing:ModifyIpPools",
+    "elasticloadbalancing:ModifyListener",
+    "elasticloadbalancing:ModifyListenerAttributes",
+    "elasticloadbalancing:ModifyLoadBalancerAttributes",
+    "elasticloadbalancing:ModifyRule",
+    "elasticloadbalancing:ModifyTargetGroup",
+    "elasticloadbalancing:ModifyTargetGroupAttributes",
+    "elasticloadbalancing:RegisterTargets",
+    "elasticloadbalancing:RemoveTags",
+    "elasticloadbalancing:SetIpAddressType",
+    "elasticloadbalancing:SetRulePriorities",
+    "elasticloadbalancing:SetSecurityGroups",
+    "elasticloadbalancing:SetSubnets",
+    "elasticloadbalancing:SetWebACL"
+   ],
+   "Resource": [
+    "arn:aws:elasticloadbalancing:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "Wevents",
+   "Effect": "Allow",
+   "Action": [
+    "events:DeleteRule",
+    "events:PutRule",
+    "events:PutTargets",
+    "events:RemoveTargets",
+    "events:TagResource",
+    "events:UntagResource"
+   ],
+   "Resource": [
+    "arn:aws:events:__REGION__:__ACCOUNT__:*"
+   ]
+  },
+  {
+   "Sid": "IamManage",
+   "Effect": "Allow",
+   "Action": [
+    "iam:CreatePolicy",
+    "iam:CreatePolicyVersion",
+    "iam:CreateRole",
+    "iam:DeletePolicy",
+    "iam:DeletePolicyVersion",
+    "iam:DeleteRole",
+    "iam:DeleteRolePermissionsBoundary",
+    "iam:DeleteRolePolicy",
+    "iam:PutRolePermissionsBoundary",
+    "iam:PutRolePolicy",
+    "iam:TagPolicy",
+    "iam:TagRole",
+    "iam:UntagPolicy",
+    "iam:UntagRole",
+    "iam:UpdateAssumeRolePolicy",
+    "iam:UpdateRole",
+    "iam:UpdateRoleDescription"
+   ],
+   "Resource": [
+    "arn:aws:iam::__ACCOUNT__:role/procurement-*",
+    "arn:aws:iam::__ACCOUNT__:role/coa-*",
+    "arn:aws:iam::__ACCOUNT__:role/cdk-*",
+    "arn:aws:iam::__ACCOUNT__:role/aws-quicksight-service-role-v0",
+    "arn:aws:iam::__ACCOUNT__:role/service-role/aws-quicksight-service-role-v0",
+    "arn:aws:iam::__ACCOUNT__:policy/procurement-*",
+    "arn:aws:iam::__ACCOUNT__:policy/coa-*"
+   ]
+  },
+  {
+   "Sid": "IamAttachKnownPolicies",
+   "Effect": "Allow",
+   "Action": [
+    "iam:AttachRolePolicy",
+    "iam:DetachRolePolicy"
+   ],
+   "Resource": [
+    "arn:aws:iam::__ACCOUNT__:role/procurement-*",
+    "arn:aws:iam::__ACCOUNT__:role/coa-*",
+    "arn:aws:iam::__ACCOUNT__:role/cdk-*",
+    "arn:aws:iam::__ACCOUNT__:role/aws-quicksight-service-role-v0",
+    "arn:aws:iam::__ACCOUNT__:role/service-role/aws-quicksight-service-role-v0",
+    "arn:aws:iam::__ACCOUNT__:policy/procurement-*",
+    "arn:aws:iam::__ACCOUNT__:policy/coa-*"
+   ],
+   "Condition": {
+    "ArnLike": {
+     "iam:PolicyARN": [
+      "arn:aws:iam::__ACCOUNT__:policy/coa-*",
+      "arn:aws:iam::__ACCOUNT__:policy/procurement-*",
+      "arn:aws:iam::aws:policy/service-role/AWSGlueServiceRole",
+      "arn:aws:iam::aws:policy/service-role/AWSQuicksightAthenaAccess",
+      "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole",
+      "arn:aws:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole",
+      "arn:aws:iam::aws:policy/service-role/AmazonAPIGatewayPushToCloudWatchLogs",
+      "arn:aws:iam::aws:policy/SageMakerStudioAdminIAMConsolePolicy",
+      "arn:aws:iam::aws:policy/ReadOnlyAccess",
+      "arn:aws:iam::aws:policy/AWSCloudFormationReadOnlyAccess"
+     ]
+    }
+   }
+  }
+ ]
+}
